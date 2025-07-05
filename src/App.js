@@ -1,25 +1,36 @@
-import logo from './logo.svg';
+import { useState } from 'react';
+import FileUpload from './components/FileUpload';
+import FeedbackDisplay from './components/FeedbackDisplay';
 import './App.css';
 
-function App() {
+export default function App() {
+  const [feedback, setFeedback] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleFileSelect = (file) => {
+    setIsLoading(true);
+    console.log("Selected file:", file.name);
+    
+    // Simulate API processing
+    setTimeout(() => {
+      setFeedback(`
+        ✅ Strong points:
+        - Clear problem statement
+        - Good literature review
+        
+        ❌ Needs improvement:
+        - Add more recent references (2023-2024)
+        - Explain methodology in more detail
+      `);
+      setIsLoading(false);
+    }, 3000);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <h1>IEEE Paper Feedback System</h1>
+      <FileUpload onFileSelect={handleFileSelect} />
+      <FeedbackDisplay feedback={feedback} isLoading={isLoading} />
     </div>
   );
 }
-
-export default App;
