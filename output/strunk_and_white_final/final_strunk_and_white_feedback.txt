@@ -1,0 +1,240 @@
+Sentence: “The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The word "also" is redundant when used with "remain" and "but." The conjunction "but" already signals a contrasting point, and "remain" implies continued existence. "Also" adds little additional meaning and can be omitted for concision.
+– Suggestion: "The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency."
+– Severity: 🟨 Style
+
+Sentence: “Smart wearable devices have become increasingly prevalent in modern society.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The abstract primarily uses the present tense ("explores", "show", "remain") to describe the paper's scope, results, and challenges. This sentence introduces the present perfect tense ("have become"), which, while grammatically correct and understandable, deviates from a consistent single tense for the summary.
+– Suggestion: To maintain a consistent present tense throughout the summary, consider rephrasing to "Smart wearable devices are increasingly prevalent in modern society."
+– Severity: 🟨 Style
+
+Sentence: “This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The first sentence, intended as the topic sentence for the abstract, uses the pronoun "their" without a clear antecedent established *before* it in the paragraph. The subject ("Smart wearable devices") is introduced in the *second* sentence, making the initial topic sentence unclear and less effective at immediately establishing the paragraph's main subject. A strong topic sentence should introduce the main idea clearly from the outset.
+– Suggestion: Reorder the sentences to introduce "Smart wearable devices" before discussing "their impact." For example: "Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency."
+– Severity: 🟨 Style
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Place a comma before 'and' or 'but' introducing an independent clause**
+– Why it’s wrong: The conjunction 'and' connects two elements in a compound object ("Dr. Mei Lin" and "the National Science Council"), not two independent clauses. The second part, "the National Science Council for providing partial funding for the hardware components," is not an independent clause because it lacks a finite verb and cannot stand alone as a complete sentence.
+– Suggestion: Remove the comma before 'and'.
+– Severity: 🟥 Critical
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two reasons for thanks, "her support for the prototype validation" and "providing partial funding for the hardware components," are not expressed in perfectly parallel grammatical forms. The first uses a noun phrase ("her support"), while the second uses a gerund phrase ("providing").
+– Suggestion: To achieve better parallelism, express both ideas using gerunds: "We thank Dr. Mei Lin for supporting the prototype validation, and the National Science Council for providing partial funding for the hardware components."
+– Severity: 🟨 Style
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The word "providing" is redundant. The phrase "for partial funding" conveys the same meaning more concisely.
+– Suggestion: Change "for providing partial funding" to "for partial funding".
+– Severity: 🟨 Style
+
+Sentence: “Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The sentence describes the historical progression of wearables by mixing past simple ("began") and present perfect ("have since evolved"). While grammatically correct for describing an action that started in the past and continues to the present, a strict interpretation of "keep to one tense" in a summary suggests maintaining a single primary tense for consistency.
+– Suggestion: To maintain a more consistent present tense, especially if the summary's primary focus is the current state, consider rephrasing. For example: "Wearables, originally consumer electronics focused on fitness, now include medical-grade sensors."
+– Severity: 🟨 Style improvement
+– **Removed**: This rule suggests a minor stylistic preference. The original sentence is grammatically correct and clearly conveys the evolution of wearables, which is appropriate for a background section. Changing the tense would alter the nuance from an ongoing process to a current state, which may not be the author's intent. It's not a critical clarity or grammar issue.
+
+Sentence: “However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings. Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph begins with a topic sentence that introduces a specific problem: the lack of standardized frameworks for assessing the long-term impact of wearables. However, the subsequent sentences shift focus to providing general background on wearables (their evolution and capabilities) rather than elaborating on the initial problem or its implications. The final sentence, which highlights the devices' detection capabilities, does not conform to the initial topic sentence's focus on the *assessment challenge*. The paragraph introduces a problem but then doesn't fully develop it, instead pivoting to descriptive information about the devices.
+– Suggestion: To ensure conformity, the paragraph should either fully develop the initial topic of the "lack of standardized frameworks" (e.g., by discussing its reasons, implications, or potential solutions) or the topic sentence should be revised to better reflect the actual content of the paragraph, which primarily introduces wearables and their capabilities. For example, if the intent is to introduce wearables, a revised topic sentence could be: "Wearables, initially consumer electronics focused on fitness, have significantly evolved to include medical-grade sensors and demonstrate capabilities in detecting health irregularities." The discussion about the lack of frameworks could then be introduced in a subsequent paragraph.
+– Severity: 🟨 Style improvement
+
+Sentence: “However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.”
+– Rule: **Misuse of "However"**
+– Why it’s wrong: The sentence begins with "However," implying a contrast with a preceding statement or idea. As this is the first sentence of the provided "Relevant Text" for the "Background" section, there is no immediate prior context within the snippet for "However" to refer to, making its use abrupt and potentially confusing. If this is the very first sentence of the entire "Background" section, it is a stylistic error.
+– Suggestion: Rephrase the sentence to remove "However" or ensure there is appropriate preceding context. For example, "There is a lack of standardized frameworks for assessing their long-term impact in clinical settings." or "Despite their growing use, there is a lack of standardized frameworks..."
+– Severity: 🟨 Style improvement
+
+Sentence: “However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The phrase "need to be addressed" uses the passive voice. This construction makes the sentence less direct and omits the agent responsible for addressing the issues.
+– Suggestion: “However, we need to address issues such as interoperability, power consumption, and user comfort before large-scale deployment is feasible.” (Or specify the agent, e.g., "researchers need to address...")
+– Severity: 🟨 Style
+
+Sentence: “However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph begins by highlighting challenges to deployment ("However, issues... need to be addressed") but concludes by stating a general benefit of wearable technology ("Wearable technology is transforming healthcare..."). The concluding statement does not reinforce or summarize the initial topic of challenges, thus failing to conform to the beginning. This creates a disjointed paragraph that lacks a unified focus.
+– Suggestion: To conform to the rule, the paragraph should maintain a consistent focus. If the topic is challenges, the concluding sentence should relate to the implications of these challenges. Alternatively, the two distinct ideas (challenges and transformation) should be separated into two paragraphs, each with its own clear topic sentence and conforming conclusion. For example, if the paragraph is about challenges, the ending could be: "Addressing these issues is paramount for the successful and widespread integration of wearable technology into healthcare."
+– Severity: 🟨 Style
+
+Sentence: “Future work should include cellular fallback or mesh networking options. Moreover, data transmission might be unstable in areas with interference. Although the framework performs well, some limitations exist. The device lacks the capability for ECG-level diagnostics.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph begins by discussing "future work," but the subsequent sentences immediately shift to discussing "current limitations" and "challenges" of the existing framework. The initial sentence does not effectively serve as a topic sentence for the entire paragraph's content, and the paragraph does not conclude in a manner that conforms to its opening statement about future directions. This creates a disjointed flow and violates the principle of paragraph unity.
+– Suggestion: Separate the distinct ideas into their own paragraphs, each with a clear topic sentence. For example:
+"Future work should include cellular fallback or mesh networking options."
+"Although the framework performs well, some limitations exist. Data transmission might be unstable in areas with interference. The device lacks the capability for ECG-level diagnostics."
+– Severity: 🟨 Style
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "real-time" is largely redundant when a specific, short latency value (1.2s) is provided, as the value itself conveys the real-time performance. "Within 1.2s" also implies the real-time nature of the response.
+– Suggestion: “We evaluated accuracy (97% heart rate detection), latency (1.2s), and battery life (lasted 32 hours).”
+– Severity: 🟨 Style
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Omit needless words**
+– Why it’s wrong: The verb "lasted" is redundant as "battery life" already denotes the duration of operation.
+– Suggestion: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (32 hours).”
+– Severity: 🟨 Style
+
+Sentence: “Many reported high satisfaction but some complained about strap discomfort.”
+– Rule: **Place a comma before 'and' or 'but' introducing an independent clause**
+– Why it’s wrong: The conjunction 'but' connects two independent clauses ("Many reported high satisfaction" and "some complained about strap discomfort"). A comma is required before 'but' when it introduces an independent clause.
+– Suggestion: “Many reported high satisfaction, but some complained about strap discomfort.”
+– Severity: 🟥 Critical
+
+Sentence: “User feedback was collected through questionnaires.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("was collected"), which obscures the actor performing the action.
+– Suggestion: Rephrase to identify the actor. For example: "We collected user feedback through questionnaires."
+– Severity: 🟨 Style
+
+Sentence: “Our results demonstrate feasibility for short-term health monitoring.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The first sentence uses the present tense ("demonstrate") to state a finding, while the subsequent sentences in this summary section consistently use the past tense ("was collected," "evaluated," "reported," "complained") to describe the evaluation process and specific results. This creates an inconsistent tense usage within the summary.
+– Suggestion: Change "demonstrate" to the past tense "demonstrated" to maintain consistency with the rest of the summary, which describes completed actions and findings.
+– Severity: 🟥 Critical
+
+Sentence: “Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal. The device was tested on 10 users in real-world scenarios. We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor.”
+– Rule: **Avoid a succession of loose sentences**
+– Why it’s wrong: All four sentences in this section are structured as loose sentences, meaning the main clause appears at the beginning, followed by modifiers or subordinate clauses. This consistent structure across multiple sentences creates a succession of similar grammatical patterns, which can lead to a monotonous or choppy reading experience and lacks stylistic variation.
+– Suggestion: To improve flow and readability, vary the sentence structure. Consider combining some sentences, starting sentences with introductory phrases or subordinate clauses, or using periodic sentences (where the main clause comes at the end). For example: "After data was collected for a 24-hour period and uploaded to our cloud platform, clinicians were able to view dashboards via a web portal. Tested on 10 users in real-world scenarios, the device utilized a prototype built with an Arduino Nano BLE board, integrated with a MAX30102 sensor."
+– Severity: 🟨 Style
+
+Sentence: “The device was tested on 10 users in real-world scenarios.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("was tested"), which makes the subject (the device) the receiver of the action rather than the performer. This obscures the agent who performed the testing.
+– Suggestion: "We tested the device on 10 users in real-world scenarios."
+– Severity: 🟨 Style
+
+Sentence: “Data was collected for a 24-hour period and uploaded to our cloud platform.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("was collected" and implicitly "was uploaded"), which makes "Data" the receiver of the action rather than the performer. This obscures the agent who performed the collection and upload.
+– Suggestion: "We collected data for a 24-hour period and uploaded it to our cloud platform."
+– Severity: 🟨 Style
+
+Sentence: “The device was tested on 10 users in real-world scenarios.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph's opening sentence establishes the topic as the *construction* of the prototype ("We built a prototype..."). However, the final sentence describes the *testing* phase, which, while part of the overall implementation, does not directly conform to or conclude the initial topic of building. This creates a slight disconnect in the paragraph's unity.
+– Suggestion: To improve conformity, either broaden the initial topic sentence to encompass the entire implementation process (e.g., "Our implementation involved the development, data management, and testing of a prototype.") or ensure the final sentence directly relates back to the initial topic of building.
+– Severity: 🟨 Style
+
+Sentence: “The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.”
+– Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
+– Why it’s wrong: While the paragraph serves as an introduction, it presents its sub-topics (paper structure, motivation, contribution, and general background on wearables) in a jumbled order. The background information on wearables (sentences 4 and 5) is introduced after the paper's specific aims and structure (sentences 1, 2, and 3). This lack of logical flow within the paragraph weakens its coherence and makes it less effective as a unified unit of composition, as the "topic" of the paragraph (the introduction) is not developed in a clear, progressive manner.
+– Suggestion: Reorder the sentences to establish a more logical flow. Start with the general background on wearable technology, then introduce the motivation and contribution of the paper, and finally outline the paper's structure.
+   Example reordering: "In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities."
+– Severity: 🟨 Style
+
+Sentence: “The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: This rule is redundant. The primary issue of the paragraph is its jumbled internal structure, which is addressed by the "Make the paragraph the unit of composition" rule. Once the content is logically reordered, crafting an appropriate topic sentence and ensuring conformity becomes a more straightforward task. The reordering suggested by the first rule implicitly guides the writer towards a better topic sentence and overall paragraph coherence.
+– Suggestion: (Removed)
+– Severity: ❌ Removed (Redundant with "Make the paragraph the unit of composition")
+
+Sentence: “Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.”
+– Rule: **Put statements in positive form**
+– Why it’s wrong: The phrase "don’t fully integrate" uses a negative construction ("don't") to describe a partial or incomplete action. Stating what *is* rather than what *is not* often leads to more direct and emphatic prose.
+– Suggestion: Rephrase to state the condition positively. For example, "Despite rapid adoption, many healthcare systems integrate wearable data incompletely." or "Despite rapid adoption, many healthcare systems have incomplete integration of wearable data."
+– Severity: 🟨 Style
+
+Sentence: “One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality. Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.”
+– Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
+– Why it’s wrong: This single paragraph introduces three distinct problems related to wearable data in healthcare: data format inconsistency/regulatory oversight, patient non-compliance/data quality, and healthcare system integration issues. While all are "problems," they represent separate facets or sub-topics that could benefit from individual focus.
+– Suggestion: Break this paragraph into multiple paragraphs, with each paragraph addressing one specific problem or aspect of the problem. For example, one paragraph could discuss data format and regulatory challenges, another could focus on patient adherence and its impact on data quality, and a third could address the integration challenges within healthcare systems.
+– Severity: 🟨 Style
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.”
+– Rule: **Capitalization**
+– Why it’s wrong: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Sleep," "Tracking," and "Smartwatches" are not proper nouns.
+– Suggestion: Change “Improving Sleep Tracking via Smartwatches” to “Improving sleep tracking via smartwatches”.
+– Severity: 🟨 Style
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 623–630, Mar. 45–52, 2022. 22, no.”
+– Rule: **Capitalization**
+– Why it’s wrong: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Wearable," "Health," and "Devices" are not proper nouns.
+– Suggestion: Change “Trends in Wearable Health Devices” to “Trends in wearable health devices”.
+– Severity: 🟨 Style
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 22, no. ACM Health, pp. 623–630, Mar. 2020.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+– Suggestion: Place the comma inside the closing quotation mark: “Trends in Wearable Health Devices,”
+– Severity: 🟨 Style
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+– Suggestion: Place the comma inside the closing quotation mark: “Improving Sleep Tracking via Smartwatches,”
+– Severity: 🟨 Style
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 623–630, Mar. 45–52, 2022. ACM Health, pp. 2020.”
+– Rule: **References Formatting and Citation Rules**
+– Why it’s wrong: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
+– Suggestion: Each reference must follow a complete and consistent format. If this refers to two separate publications, they must be listed as two distinct references. If it's a single publication, the details (journal name, volume, issue, page numbers, month, year) must be presented clearly and correctly according to IEEE style. For example, a journal article typically follows: Author(s), “Title,” *Abbrev. Title of Periodical*, vol. *volume*, no. *issue*, pp. *pages*, month, year.
+– Severity: 🟥 Critical
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. 22, no.”
+– Rule: **References Formatting and Citation Rules**
+– Why it’s wrong: The reference format is incomplete. The publication details for the proceedings ("Proc. 22, no.") are insufficient to identify the source. It is missing the full conference name, location, year, and specific page or article numbers.
+– Suggestion: The reference must be completed with all necessary information for a conference proceeding, typically including: Author(s), “Title,” in *Proc. Full Name of Conference*, City, State/Country, Year, pp. *pages* or Art. no. *article number*.
+– Severity: 🟥 Critical
+
+Sentence: “The system aims to provide real-time alerts while minimizing energy usage.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two main objectives of the system, "to provide real-time alerts" and "minimizing energy usage," are not expressed in parallel grammatical form. One is an infinitive phrase, and the other is a participial phrase.
+– Suggestion: "The system aims to provide real-time alerts and minimize energy usage." (This makes "provide" and "minimize" parallel verbs following "aims to.")
+– Severity: 🟨 Style
+
+Sentence: “The system aims to provide real-time alerts while minimizing energy usage.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "aims to provide" is often a weak and wordy substitute for a more direct verb. In a system overview, stating what the system *does* or *is designed to do* is more concise and impactful than stating what it "aims to" do.
+– Suggestion: "The system provides real-time alerts while minimizing energy usage." or "The system is designed to provide real-time alerts while minimizing energy usage."
+– Severity: 🟨 Style
+– **Removed**: This rule was removed because the "Express co-ordinate ideas in similar form" rule addresses a more critical structural and clarity issue (parallelism) in the sentence. While "aims to provide" is wordy, the lack of parallelism makes the sentence grammatically awkward. Prioritizing the structural correction is more impactful for overall sentence quality.
+
+Sentence: “Data is encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses passive voice constructions ("is encrypted," "transmitted," "analyzed"), which makes the subject of the action unclear. While sometimes acceptable, active voice generally makes writing more direct and concise.
+– Suggestion: "The system encrypts and transmits data via Bluetooth Low Energy (BLE), then analyzes it using lightweight algorithms."
+– Severity: 🟨 Style
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The word "only" is redundant when used with "intermittently." "Intermittently" already implies that activation is not continuous, thus it "only" occurs at certain times.
+– Suggestion: Remove "only." "Battery life is extended using duty-cycled sampling, which activates sensors intermittently."
+– Severity: 🟨 Style
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("is extended") where the active voice would be clearer and more direct. The agent performing the action (duty-cycled sampling) is presented as a prepositional phrase rather than the subject of the verb.
+– Suggestion: “Duty-cycled sampling extends battery life, and it only activates sensors intermittently.”
+– Severity: 🟨 Style
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Avoid a succession of loose sentences**
+– Why it’s wrong: This sentence, along with the preceding and following sentences, is structured as a loose sentence (main clause first, followed by modifiers). A succession of such sentences can lead to a monotonous rhythm and less varied emphasis in the prose.
+– Suggestion: To improve flow and vary sentence structure, consider rephrasing one or more sentences. For example, this sentence could be rephrased as: "By using duty-cycled sampling, which only activates sensors intermittently, battery life is extended."
+– Severity: 🟨 Style
+– Reason for removal: The "Use the active voice" rule provides a more fundamental and impactful structural improvement to the sentence, making it clearer and more direct. This improvement also inherently varies the sentence structure, thus addressing the spirit of "avoiding loose sentences" more effectively for this specific instance. The "loose sentences" rule is more about overall paragraph rhythm, and its suggested fix here is less impactful than the active voice change.
+
+Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The sentence describes two primary functions/components of the device but presents them in non-parallel grammatical structures. "to measure pulse" is an infinitive phrase, while "combined with accelerometers for activity tracking" is a participial phrase. For coordinate ideas (the two ways the device functions), a consistent grammatical form should be used.
+– Suggestion: "The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity." OR "The device uses photoplethysmography (PPG) for pulse measurement and accelerometers for activity tracking."
+– Severity: 🟨 Style
+
+Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: This sentence uses past tense ("applied"), while the subsequent sentences in this section describe the device's current functionality using present tense ("uses," "is extended," "activates"). For consistency in a summary of the technical approach, a single tense should be maintained throughout the section.
+– Suggestion: Consider rephrasing this sentence to align with the present tense used for the device's description, e.g., "A hybrid filtering algorithm *is applied* to remove noise from motion artifacts." Alternatively, if the focus is on the development process, ensure all sentences use past tense.
+– Severity: 🟨 Style
+

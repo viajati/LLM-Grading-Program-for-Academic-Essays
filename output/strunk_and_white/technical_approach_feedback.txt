@@ -1,0 +1,140 @@
+## Strunk & White Feedback — Technical_Approach
+
+No violations of **Put statements in positive form**.
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The word "only" is redundant. The phrase "activates sensors intermittently" already implies that the activation is not continuous or constant. Removing "only" does not diminish the clarity or meaning of the sentence.
+– Suggestion: “Battery life is extended using duty-cycled sampling, which activates sensors intermittently.”
+– Severity: 🟨 Style improvement
+
+No violations of **Avoid a succession of loose sentences**.
+
+Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two primary functions of the device (measuring pulse and tracking activity) are not expressed in parallel grammatical structures. "To measure pulse" is an infinitive phrase indicating purpose, while "combined with accelerometers for activity tracking" is a participial phrase introducing an additional component and its purpose. For coordinate ideas, a consistent grammatical form enhances clarity and conciseness.
+– Suggestion: "The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity." OR "The device uses photoplethysmography (PPG) for pulse measurement and accelerometers for activity tracking."
+– Severity: 🟨 Style improvement
+
+No violations of **Keep related words together**.
+
+No violations of **Misuse of "Worth while"**.
+
+No violations of **Misuse of "Would"**.
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("is extended"). The subject ("Battery life") is receiving the action, rather than performing it. While the agent (duty-cycled sampling) is mentioned, rephrasing in the active voice makes the sentence more direct and concise.
+– Suggestion: “Duty-cycled sampling extends battery life, as it only activates sensors intermittently.” or “We extend battery life using duty-cycled sampling, which only activates sensors intermittently.”
+– Severity: 🟨 Style improvement
+
+Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts. The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking. Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The first sentence uses the past tense ("We applied") to describe an action, while the subsequent sentences use the present tense ("The device uses", "is extended", "activates") to describe the current characteristics and functions of the device. In a summary of a technical approach, maintaining a consistent tense throughout (e.g., all present tense for system description) enhances coherence.
+– Suggestion: Rephrase the first sentence to align with the present tense used for the device's description. For example: "A hybrid filtering algorithm *is applied* to remove noise from motion artifacts." or "The system *applies* a hybrid filtering algorithm to remove noise from motion artifacts."
+– Severity: 🟨 Style improvement
+
+No violations of **Place the emphatic words of a sentence at the end**.
+
+No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph begins by introducing the device's core sensing technologies (PPG and accelerometers for pulse and activity tracking). While the second sentence elaborates on signal processing, the final sentence introduces a new, distinct technical aspect (battery life extension through duty-cycled sampling) that does not directly conform to or conclude the initial topic of measurement and tracking. The ending does not circle back to or summarize the main idea introduced at the beginning of the paragraph.
+– Suggestion: To improve conformity, either broaden the initial topic sentence to encompass all technical aspects discussed (e.g., "The device integrates advanced sensing, signal processing, and power management strategies...") or consider splitting the content into separate paragraphs if the topics are distinct enough (e.g., one for sensing/processing, another for power management).
+– Severity: 🟨 Style improvement
+
+No violations of **Do not break sentences in two**.
+
+No violations of **A participial phrase at the beginning of a sentence must refer to the grammatical subject**.
+
+No violations of **Divide words at line-ends in accordance with their formation and pronunciation**.
+
+No violations of **Form the possessive singular of nouns with 's**.
+
+No violations of **Use a comma after each term in a series of three or more with a single conjunction**.
+
+No violations of **Enclose parenthetic expressions between commas**.
+
+No violations of **Place a comma before 'and' or 'but' introducing an independent clause**.
+
+No violations of **Do not join independent clauses solely by a comma**.
+
+No violations of **Proper Headings**.
+
+No violations of **Proper use of Numerals**.
+
+No violations of **Proper Use of Parentheses**.
+
+No violations of **References**.
+
+No violations of **Titles**.
+
+No violations of **Misuse of "Certainly"**.
+
+No violations of **Misuse of "Claim" (verb)**.
+
+No violations of **Misuse of "Compare"**.
+
+No violations of **Misuse of "Consider"**.
+
+No violations of **Misuse of "Dependable"**.
+
+No violations of **Misuse of "Effect"**.
+
+No violations of **Misuse of "One of the most"**.
+
+No violations of **Misuse of "People"**.
+
+No violations of **Misuse of "Phase"**.
+
+No violations of **Misuse of "Possess"**.
+
+No violations of **Misuse of "Respective, respectively"**.
+
+No violations of **Misuse of "So"**.
+
+No violations of **Misuse of "Sort of"**.
+
+No violations of **Misuse of "State"**.
+
+No violations of **Misuse of "Student body"**.
+
+No violations of **Misuse of "System"**.
+
+No violations of **Misuse of "Thanking you in advance"**.
+
+No violations of **Misuse of "They"**.
+
+No violations of **Misuse of "Very"**.
+
+No violations of **Misuse of "Viewpoint"**.
+
+No violations of **Misuse of "While"**.
+
+No violations of **Misuse of "Whom"**.
+
+No violations of **Misuse of "Worth while"**.
+
+No violations of **Misuse of "Would"**.
+
+Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two purposes, "to measure pulse" (an infinitive phrase) and "for activity tracking" (a prepositional phrase), are not expressed in parallel grammatical form, even though they serve similar functions for different components.
+– Suggestion: To achieve parallelism, either use two infinitive phrases or two prepositional phrases.
+    *   Option 1 (Infinitive phrases): "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers to track activity."
+    *   Option 2 (Prepositional phrases): "The device uses photoplethysmography (PPG) for pulse measurement, combined with accelerometers for activity tracking."
+– Severity: 🟨 Style improvement
+
+No violations of **Misuse of "As to whether"**.
+
+No violations of **Misuse of "Factor"**.
+
+No violations of **Misuse of "Fix"**.
+
+No violations of **Misuse of "He is a man who..."**.
+
+No violations of **Misuse of "However"**.
+
+No violations of **Misuse of "Literal, literally"**.
+

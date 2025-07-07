@@ -1,0 +1,13 @@
+## Strunk & White Feedback — Problem_Statement
+
+Sentence: “Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.”
+– Rule: **Put statements in positive form**
+– Why it’s wrong: The phrase "don’t fully integrate" uses a negative construction ("don't") to describe a partial or incomplete action. Stating what *is* rather than what *is not* often leads to more direct and emphatic prose.
+– Suggestion: Rephrase to state the condition positively. For example, "Despite rapid adoption, many healthcare systems integrate wearable data incompletely." or "Despite rapid adoption, many healthcare systems have incomplete integration of wearable data."
+– Severity: 🟨 Style
+
+Sentence: “One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality. Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.”
+– Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
+– Why it’s wrong: This single paragraph introduces three distinct problems related to wearable data in healthcare: data format inconsistency/regulatory oversight, patient non-compliance/data quality, and healthcare system integration issues. While all are "problems," they represent separate facets or sub-topics that could benefit from individual focus.
+– Suggestion: Break this paragraph into multiple paragraphs, with each paragraph addressing one specific problem or aspect of the problem. For example, one paragraph could discuss data format and regulatory challenges, another could focus on patient adherence and its impact on data quality, and a third could address the integration challenges within healthcare systems.
+– Severity: 🟨 Style

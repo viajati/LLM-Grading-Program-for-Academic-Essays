@@ -1,0 +1,25 @@
+## Strunk & White Feedback — Implementation
+
+Sentence: “Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal. The device was tested on 10 users in real-world scenarios. We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor.”
+– Rule: **Avoid a succession of loose sentences**
+– Why it’s wrong: All four sentences in this section are structured as loose sentences, meaning the main clause appears at the beginning, followed by modifiers or subordinate clauses. This consistent structure across multiple sentences creates a succession of similar grammatical patterns, which can lead to a monotonous or choppy reading experience and lacks stylistic variation.
+– Suggestion: To improve flow and readability, vary the sentence structure. Consider combining some sentences, starting sentences with introductory phrases or subordinate clauses, or using periodic sentences (where the main clause comes at the end). For example: "After data was collected for a 24-hour period and uploaded to our cloud platform, clinicians were able to view dashboards via a web portal. Tested on 10 users in real-world scenarios, the device utilized a prototype built with an Arduino Nano BLE board, integrated with a MAX30102 sensor."
+– Severity: 🟨 Style
+
+Sentence: “The device was tested on 10 users in real-world scenarios.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("was tested"), which makes the subject (the device) the receiver of the action rather than the performer. This obscures the agent who performed the testing.
+– Suggestion: "We tested the device on 10 users in real-world scenarios."
+– Severity: 🟨 Style
+
+Sentence: “Data was collected for a 24-hour period and uploaded to our cloud platform.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("was collected" and implicitly "was uploaded"), which makes "Data" the receiver of the action rather than the performer. This obscures the agent who performed the collection and upload.
+– Suggestion: "We collected data for a 24-hour period and uploaded it to our cloud platform."
+– Severity: 🟨 Style
+
+Sentence: “The device was tested on 10 users in real-world scenarios.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph's opening sentence establishes the topic as the *construction* of the prototype ("We built a prototype..."). However, the final sentence describes the *testing* phase, which, while part of the overall implementation, does not directly conform to or conclude the initial topic of building. This creates a slight disconnect in the paragraph's unity.
+– Suggestion: To improve conformity, either broaden the initial topic sentence to encompass the entire implementation process (e.g., "Our implementation involved the development, data management, and testing of a prototype.") or ensure the final sentence directly relates back to the initial topic of building.
+– Severity: 🟨 Style

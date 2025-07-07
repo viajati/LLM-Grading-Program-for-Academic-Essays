@@ -1,0 +1,20 @@
+Here's the refined Strunk & White feedback for the "System_Overview" section:
+
+Sentence: “The system aims to provide real-time alerts while minimizing energy usage.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two main objectives of the system, "to provide real-time alerts" and "minimizing energy usage," are not expressed in parallel grammatical form. One is an infinitive phrase, and the other is a participial phrase.
+– Suggestion: "The system aims to provide real-time alerts and minimize energy usage." (This makes "provide" and "minimize" parallel verbs following "aims to.")
+– Severity: 🟨 Style
+
+Sentence: “The system aims to provide real-time alerts while minimizing energy usage.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "aims to provide" is often a weak and wordy substitute for a more direct verb. In a system overview, stating what the system *does* or *is designed to do* is more concise and impactful than stating what it "aims to" do.
+– Suggestion: "The system provides real-time alerts while minimizing energy usage." or "The system is designed to provide real-time alerts while minimizing energy usage."
+– Severity: 🟨 Style
+– **Removed**: This rule was removed because the "Express co-ordinate ideas in similar form" rule addresses a more critical structural and clarity issue (parallelism) in the sentence. While "aims to provide" is wordy, the lack of parallelism makes the sentence grammatically awkward. Prioritizing the structural correction is more impactful for overall sentence quality.
+
+Sentence: “Data is encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses passive voice constructions ("is encrypted," "transmitted," "analyzed"), which makes the subject of the action unclear. While sometimes acceptable, active voice generally makes writing more direct and concise.
+– Suggestion: "The system encrypts and transmits data via Bluetooth Low Energy (BLE), then analyzes it using lightweight algorithms."
+– Severity: 🟨 Style

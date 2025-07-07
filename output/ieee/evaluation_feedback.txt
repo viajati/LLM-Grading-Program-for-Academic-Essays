@@ -1,0 +1,74 @@
+## IEEE Feedback — Evaluation
+
+No violations of **Spelling (American English Standards)**.
+
+No violations of **Plurals**.
+
+No violations of **Hyphenation Rules**.
+
+No violations of **Use of En Dash, Em Dash, and Two-Em Dash**.
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Grammar: Agreement and Parallel Structure**
+– Why it’s wrong: The parenthetical descriptions for the evaluated items lack parallel structure. "97% heart rate detection" and "real-time within 1.2s" are noun/adjective phrases, while "lasted 32 hours" is a verb phrase.
+– Suggestion: Rephrase "lasted 32 hours" to be a noun or adjective phrase to match the other items. For example: "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (32-hour duration)." or "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasting 32 hours)."
+– Severity: 🟨 Style improvement
+
+No violations of **Contractions in Technical Writing**.
+
+No violations of **Capitalization**.
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Hyphenation Consistency and Standards**
+– Why it’s wrong: The compound adjective "real-time" is not hyphenated. When "real-time" functions as a compound modifier (e.g., describing the nature of latency), it should be hyphenated according to IEEE style.
+– Suggestion: Change "real-time" to "real-time".
+– Severity: 🟨 Style improvement
+
+No violations of **Ranges With Units**.
+
+Sentence: “Many reported high satisfaction but some complained about strap discomfort.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: A comma is missing before the coordinating conjunction "but" when it connects two independent clauses.
+– Suggestion: Add a comma before "but" to correctly separate the two independent clauses: "Many reported high satisfaction, but some complained about strap discomfort."
+– Severity: 🟨 Style improvement
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Hyphenation and Compound Words**
+– Why it’s wrong: "real-time" is used as a compound adjective modifying "latency" (implicitly). According to Rule 2, compound adjectives before nouns should be hyphenated.
+– Suggestion: Change "real-time" to "real-time".
+– Severity: 🟨 Style improvement
+
+No violations of **Words Often Confused**.
+
+Sentence: “VII. User feedback was collected through questionnaires. Many reported high satisfaction but some complained about strap discomfort. Our results demonstrate feasibility for short-term health monitoring. Evaluation”
+– Rule: **Text Section Headings**
+– Why it’s wrong: The text provided for the heading mixes the section number, descriptive content, and the actual section title. Primary headings should consist only of the Roman numeral and the section title (in all caps), and be centered. The descriptive text should be part of the section's content, not the heading.
+– Suggestion: The heading should be formatted as "VII. EVALUATION" (centered, with the title in all caps). The text "User feedback was collected through questionnaires. Many reported high satisfaction but some complained about strap discomfort. Our results demonstrate feasibility for short-term health monitoring." should be moved to the content of the section.
+– Severity: 🟥 Critical
+
+No violations of **Text Equations Numbering**.
+
+No violations of **Text Citation of Figures and Tables**.
+
+No violations of **Trademarks**.
+
+No violations of **Plurals**.
+
+No violations of **Dates**.
+
+No violations of **Percentages and Decimals**.
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Mathematical Writing Guidelines**
+– Why it’s wrong:
+    1.  There is no space between the number and the percentage symbol ("97%"). Rule 20.6 requires a regular space between numbers and units.
+    2.  The compound adjective "97% heart rate" is not hyphenated correctly. Rule 20.5 advises hyphenating compound adjectives (e.g., "10-kV voltage").
+    3.  There is no space between the number and the unit abbreviation "s" ("1.2s"). Rule 20.6 requires a regular space between numbers and units.
+    4.  The unit "hours" is spelled out with a quantity ("32"), but Rule 20.5 states that units with quantities should be abbreviated.
+– Suggestion: “We evaluated accuracy (97 %-heart-rate detection), latency (real-time within 1.2 s), and battery life (lasted 32 h).”
+– Severity: 🟨 Style improvement
+
+No violations of **Equation Numbering**.
+
+No violations of **Displayed Equations Formatting**.
+

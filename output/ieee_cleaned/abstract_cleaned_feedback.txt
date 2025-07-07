@@ -1,0 +1,5 @@
+Sentence: “Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.”
+– Rule: **Index Terms Requirements**
+– Why it’s wrong: The abstract does not include Index Terms as the final paragraph, which is a mandatory requirement according to Rule 14/19.
+– Suggestion: Add a paragraph titled "Index Terms—" followed by a comma-separated list of relevant keywords in alphabetical order as the final paragraph of the abstract. For example: "Index Terms—Data privacy, Early diagnosis, Healthcare, Smart wearable devices."
+– Severity: 🟥 Critical

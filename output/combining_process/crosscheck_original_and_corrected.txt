@@ -1,0 +1,193 @@
+Here is the validated feedback list:
+
+Sentence: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+Corrected Version: The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("result show" -> "results show", "challenges remains" -> "challenges remain") and word order.
+📝 Suggested Length of Original Sentence: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+
+Sentence: Smart wearable devices has become increasingly prevalent in modern society.
+Corrected Version: Smart wearable devices have become increasingly prevalent in modern society.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("has" -> "have").
+📝 Suggested Length of Original Sentence: Smart wearable devices has become increasingly prevalent in modern society.
+
+Sentence: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.
+Corrected Version: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment.
+✔️ Match: Yes
+💬 Comment: Added Oxford comma.
+📝 Suggested Length of Original Sentence: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.
+
+Sentence: Smart wearable devices has become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment. The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+Corrected Version: Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
+✔️ Match: No
+💬 Comment: Corrected version merges three original sentences from the Abstract.
+📝 Suggested Length of Original Sentence: Smart wearable devices has become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment. The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+
+Sentence: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
+Corrected Version: We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.
+✔️ Match: Yes
+💬 Comment: Corrected prepositions ("on" -> "for", "of" -> "for").
+📝 Suggested Length of Original Sentence: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
+
+Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.
+Corrected Version: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.
+
+Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+Corrected Version: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings. Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders three original sentences from the Background section, with one grammatical correction.
+📝 Suggested Length of Original Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+
+Sentence: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+Corrected Version: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+
+Sentence: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+Corrected Version: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("needs" -> "need").
+📝 Suggested Length of Original Sentence: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+
+Sentence: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+Corrected Version: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders two original sentences from the Conclusions section, with grammatical corrections.
+📝 Suggested Length of Original Sentence: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+
+Sentence: Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
+Corrected Version: Future work should include cellular fallback or mesh networking options. Moreover, data transmission might be unstable in areas with interference. Although the framework performs well, some limitations exist. The device lacks the capability for ECG-level diagnostics.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders four original sentences from the Discussion section, with one grammatical correction.
+📝 Suggested Length of Original Sentence: Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
+
+Sentence: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).
+Corrected Version: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).
+
+Sentence: Many reported high satisfaction but some complained about strap discomfort.
+Corrected Version: Many reported high satisfaction but some complained about strap discomfort.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Many reported high satisfaction but some complained about strap discomfort.
+
+Sentence: User feedback was collected through questionnaires.
+Corrected Version: User feedback was collected through questionnaires.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: User feedback was collected through questionnaires.
+
+Sentence: Our results demonstrate feasibility for short-term health monitoring.
+Corrected Version: Our results demonstrate feasibility for short-term health monitoring.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Our results demonstrate feasibility for short-term health monitoring.
+
+Sentence: We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
+Corrected Version: Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal. The device was tested on 10 users in real-world scenarios. We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders four original sentences from the Implementation section.
+📝 Suggested Length of Original Sentence: We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
+
+Sentence: The device was tested on 10 users in real-world scenarios.
+Corrected Version: The device was tested on 10 users in real-world scenarios.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: The device was tested on 10 users in real-world scenarios.
+
+Sentence: Data was collected for a 24-hour period and uploaded to our cloud platform.
+Corrected Version: Data was collected for a 24-hour period and uploaded to our cloud platform.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Data was collected for a 24-hour period and uploaded to our cloud platform.
+
+Sentence: In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+Corrected Version: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders five original sentences from the Introduction section, with grammatical corrections.
+📝 Suggested Length of Original Sentence: In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+
+Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+Corrected Version: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+
+Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
+Corrected Version: One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality. Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+✔️ Match: No
+💬 Comment: Corrected version merges and reorders three original sentences from the Problem Statement section.
+📝 Suggested Length of Original Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
+
+Sentence: [2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.
+Corrected Version: [2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.
+✔️ Match: No
+💬 Comment: Corrected version is a fragment of the original reference.
+📝 Suggested Length of Original Sentence: [2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.
+
+Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+Corrected Version: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 623–630, Mar. 45–52, 2022. 22, no.
+✔️ Match: No
+💬 Comment: Corrected version is a malformed and hallucinated reference, mixing elements from different original references.
+📝 Suggested Length of Original Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+
+Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+Corrected Version: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 22, no. ACM Health, pp. 623–630, Mar. 2020.
+✔️ Match: No
+💬 Comment: Corrected version is a malformed and hallucinated reference, mixing elements from different original references.
+📝 Suggested Length of Original Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+
+Sentence: The system aim to provide real-time alerts while minimizing energy usage.
+Corrected Version: The system aims to provide real-time alerts while minimizing energy usage.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("aim" -> "aims").
+📝 Suggested Length of Original Sentence: The system aim to provide real-time alerts while minimizing energy usage.
+
+Sentence: Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+Corrected Version: Data is encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("are" -> "is"), treating "data" as a singular mass noun.
+📝 Suggested Length of Original Sentence: Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+
+Sentence: Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
+Corrected Version: Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
+
+Sentence: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+Corrected Version: The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+✔️ Match: Yes
+💬 Comment: Corrected subject-verb agreement ("use" -> "uses").
+📝 Suggested Length of Original Sentence: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+
+Sentence: We applied a hybrid filtering algorithm to remove noise from motion artifacts.
+Corrected Version: We applied a hybrid filtering algorithm to remove noise from motion artifacts.
+✔️ Match: Yes
+💬 Comment: Identical match.
+📝 Suggested Length of Original Sentence: We applied a hybrid filtering algorithm to remove noise from motion artifacts.
+
+Sentence: X. Acknowledgement
+Corrected Version: X. Acknowledgement
+✔️ Match: No
+💬 Comment: Corrected version is a section header, not a sentence. The original provided was also a section header and a sentence fragment.
+📝 Suggested Length of Original Sentence: X. Acknowledgement
+
+Sentence: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+Corrected Version: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Conclusions
+✔️ Match: No
+💬 Comment: Corrected version includes a grammatical fix but appends a section header ("Conclusions") to the sentence.
+📝 Suggested Length of Original Sentence: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+
+Sentence: The Role of Smart Wearables in Future Healthcare
+Corrected Version: The Role of Smart Wearables in Future Healthcare
+✔️ Match: No
+💬 Comment: Corrected version is the essay title, not a sentence from the body. The original provided included the title, a section header, and a sentence.
+📝 Suggested Length of Original Sentence: The Role of Smart Wearables in Future Healthcare

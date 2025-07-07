@@ -1,0 +1,122 @@
+## Strunk & White Feedback — Abstract
+
+No violations of **Put statements in positive form**.
+
+No violations of **Omit needless words**.
+
+No violations of **Avoid a succession of loose sentences**.
+
+No violations of **Express co-ordinate ideas in similar form**.
+
+No violations of **Keep related words together**.
+
+No violations of **Misuse of "Worth while"**.
+
+No violations of **Misuse of "Would"**.
+
+No violations of **Use the active voice**.
+
+Sentence: “Smart wearable devices have become increasingly prevalent in modern society.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The abstract mixes present simple tense (e.g., "explores", "show", "remain") with present perfect tense ("have become"). For consistency in a summary, a single tense should be maintained.
+– Suggestion: Rephrase the sentence to use the present simple tense, aligning with the rest of the abstract. For example, "Smart wearable devices are increasingly prevalent in modern society."
+– Severity: 🟨 Style improvement
+
+Sentence: “Smart wearable devices have become increasingly prevalent in modern society.”
+– Rule: **Place the emphatic words of a sentence at the end**
+– Why it’s wrong: While the phrase "increasingly prevalent in modern society" conveys the main idea, the most emphatic word, "prevalent," is not positioned at the absolute end of the sentence. Placing the contextual phrase "in modern society" after "prevalent" slightly diminishes the direct impact and emphasis on the core idea of prevalence itself.
+– Suggestion: "In modern society, smart wearable devices have become increasingly prevalent."
+– Severity: 🟩 Minor polish
+
+No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
+
+Sentence: “This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. Smart wearable devices have become increasingly prevalent in modern society.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The first sentence, intended as the topic sentence, uses the pronoun "their" without a clear antecedent. The necessary context ("Smart wearable devices") is provided in the subsequent sentence, which disrupts the clarity and effectiveness of the paragraph's opening. A topic sentence should clearly establish the subject and main point at the outset.
+– Suggestion: Reorder the sentences to introduce "Smart wearable devices" first, then state the paper's focus. For example: "Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment."
+– Severity: 🟨 Style improvement
+
+No violations of **Form the possessive singular of nouns with 's**.
+
+No violations of **Use a comma after each term in a series of three or more with a single conjunction**.
+
+No violations of **Enclose parenthetic expressions between commas**.
+
+No violations of **Place a comma before 'and' or 'but' introducing an independent clause**.
+
+No violations of **Do not join independent clauses solely by a comma**.
+
+No violations of **Do not break sentences in two**.
+
+No violations of **A participial phrase at the beginning of a sentence must refer to the grammatical subject**.
+
+No violations of **Misuse of "Certainly"**.
+
+No violations of **Misuse of "Claim" (verb)**.
+
+No violations of **Misuse of "Compare"**.
+
+No violations of **Misuse of "Consider"**.
+
+No violations of **Misuse of "Effect"**.
+
+No violations of **Misuse of "One of the most"**.
+
+No violations of **Misuse of "Possess"**.
+
+No violations of **Misuse of "Respective, respectively"**.
+
+No violations of **Misuse of "So"**.
+
+No violations of **Misuse of "Sort of"**.
+
+No violations of **Misuse of "State"**.
+
+No violations of **Misuse of "Thanking you in advance"**.
+
+No violations of **Misuse of "They"**.
+
+No violations of **Misuse of "Viewpoint"**.
+
+No violations of **Misuse of "While"**.
+
+No violations of **Misuse of "Whom"**.
+
+No violations of **Proper Headings**.
+
+No violations of **References**.
+
+No violations of **Titles**.
+
+No violations of **Misuse of "All right"**.
+
+No violations of **Misuse of "As good or better than"**.
+
+No violations of **Misuse of "As to whether"**.
+
+No violations of **Misuse of "Bid"**.
+
+No violations of **Misuse of "Case"**.
+
+No violations of **Misuse of "Clever"**.
+
+No violations of **Misuse of "Due to"**.
+
+No violations of **Misuse of "Etc."**.
+
+No violations of **Misuse of "Fact"**.
+
+No violations of **Misuse of "Factor"**.
+
+No violations of **Misuse of "Fix"**.
+
+No violations of **Misuse of "He is a man who..."**.
+
+No violations of **Misuse of "However"**.
+
+No violations of **Misuse of "Kind of"**.
+
+No violations of **Misuse of "Less"**.
+
+No violations of **Misuse of "Literal, literally"**.
+

@@ -1,0 +1,3 @@
+- Status: Present
+- Heading: III. Problem Statement
+- Content: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.

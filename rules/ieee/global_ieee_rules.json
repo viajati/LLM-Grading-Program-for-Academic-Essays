@@ -1,0 +1,262 @@
+[
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "92",
+      "rule_title": "Spelling (American English Standards)",
+      "description": "IEEE Transactions follow American English spelling as given in The Merriam-Webster Dictionary. All British spellings should be converted to American spelling.",
+      "exceptions": "None specified, but always check the Common Hyphenations and Misspellings list in the Appendix for guidance.",
+      "notes": "Convert British 'our' endings to 'or' (e.g., 'behaviour' → 'behavior'), 're' endings to 'er' (e.g., 'centre' → 'center'), and 's' to 'z' in words like 'polarisation' → 'polarization'. Always use the first spelling listed in Merriam-Webster. Avoid British variations in IEEE articles.",
+      "scope": "global",
+      "bad_examples": [
+        "The behaviour of the system is complex.",
+        "Measurements were made in the research centre.",
+        "Polarisation effects were observed."
+      ],
+      "good_examples": [
+        "The behavior of the system is complex.",
+        "Measurements were made in the research center.",
+        "Polarization effects were observed."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "94",
+      "rule_title": "Plurals",
+      "description": "Plurals of units of measure and calendar years follow specific formatting guidelines in IEEE style.",
+      "exceptions": "None specified.",
+      "notes": "1) Units of measure take 's' in plural (e.g., 3 mils, 3 bits/s). 2) Calendar years do not take an apostrophe before the 's' (e.g., 1990s).",
+      "scope": "global",
+      "bad_examples": [
+        "3 mil",
+        "3 bit/s",
+        "1990's"
+      ],
+      "good_examples": [
+        "3 mils",
+        "3 bits/s",
+        "1990s"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "95",
+      "rule_title": "Hyphenation Rules",
+      "description": "IEEE follows specific guidelines for hyphenation and spelling, primarily based on Merriam-Webster and internal IEEE style guides.",
+      "exceptions": "Do not use the IEEE Standards Dictionary for hyphenation guidelines; it is inconsistent for this purpose.",
+      "notes": "1) Refer to Appendix for preferred spellings and hyphenated words. 2) Use Merriam-Webster's first listed spelling. 3) Do not hyphenate most compound modifiers if they occur after the noun, even if hyphenated before the noun. 4) Ensure consistent hyphenation throughout the article.",
+      "scope": "global",
+      "bad_examples": [
+        "His boat was a 42-foot long boat.",
+        "The man was little-known.",
+        "The signal was 40Gb/s-data signal.",
+        "1990's data was analyzed."
+      ],
+      "good_examples": [
+        "His boat was 42 feet long.",
+        "He has a 42-foot-long boat.",
+        "The man was little known.",
+        "The plan was well prepared.",
+        "The signal was a 40-Gb/s data signal.",
+        "The 160-GHz MLLD was a diode in which a 40-nm-long saturable absorber was located."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "96",
+      "rule_title": "Use of En Dash, Em Dash, and Two-Em Dash",
+      "description": "Use the en dash to represent 'to', 'through', or 'and' between related items, and the em dash to indicate a break or pause in a sentence.",
+      "exceptions": "When 'from' is used, write 'from ... to ...' instead of using an en dash (e.g., 'from 5 to 50 times').",
+      "notes": "En dashes are used between numbers, names, opposites, and chemical abbreviations (e.g., Ni–Al–Si). Em dashes mark a pause or interruption. Avoid two-em dashes unless specifically required for omissions.",
+      "scope": "global",
+      "bad_examples": [
+        "pp. 10-15 (using hyphen instead of en dash).",
+        "The voltage-current curve shows... (should use en dash: voltage–current).",
+        "The values range from 10–50 times (should be 'from 10 to 50 times')."
+      ],
+      "good_examples": [
+        "pp. 10–15",
+        "1984–1990",
+        "Jones–Smith theorem",
+        "input–output",
+        "analog–digital converter",
+        "10–20 cm",
+        "Ni–Al–Si",
+        "The system — as designed — performs efficiently."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "97",
+      "rule_title": "Grammar: Agreement and Parallel Structure",
+      "description": "Ensure clarity, correct subject-verb agreement, and parallel clause construction.",
+      "exceptions": "Collective nouns like 'data' are always plural ('data were'), and 'series' with 'a' is singular ('a series of tests was run').",
+      "notes": "Use correct number and agreement: 'A number of samples were taken', 'Three volts were applied'. Use 'all of' before pronouns and singular nouns. Maintain parallel construction in lists and compound sentences.",
+      "scope": "global",
+      "bad_examples": [
+        "A number of samples was taken.",
+        "The data was collected.",
+        "A series of tests were run."
+      ],
+      "good_examples": [
+        "A number of samples were taken.",
+        "The data were collected.",
+        "A series of tests was run.",
+        "Three volts were applied.",
+        "All of these are correct."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "98",
+      "rule_title": "Contractions in Technical Writing",
+      "description": "Contractions (e.g., 'don't', 'can't') are not allowed in technical writing. Use the full form of words instead.",
+      "exceptions": "Phrases like 'don't care', 'best-case', and 'worst-case' are accepted in contexts such as TCAD articles.",
+      "notes": "Use 'do not', 'cannot', 'is not' in place of contractions for formal and technical clarity.",
+      "scope": "global",
+      "bad_examples": [
+        "We can't achieve the required accuracy.",
+        "The system doesn't perform well."
+      ],
+      "good_examples": [
+        "We cannot achieve the required accuracy.",
+        "The system does not perform well.",
+        "This is a best-case scenario."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "99",
+      "rule_title": "Capitalization",
+      "description": "Avoid unnecessary capitalization in technical writing. Capitalize only proper names and titles associated with specific laws, theorems, principles, and entities.",
+      "exceptions": "Capitalize 'Earth' when referring to the planet. Computer commands should be in small caps. Most programming languages are upper and lowercase (e.g., Java, Python).",
+      "notes": "Examples include 'Newton’s first law', 'Abel’s theorem', 'Fermat’s last theorem'. Avoid capitalizing generic terms.",
+      "scope": "global",
+      "bad_examples": [
+        "The Circuit was designed to handle voltage.",
+        "We use The Newton's Law of Motion."
+      ],
+      "good_examples": [
+        "The circuit was designed to handle voltage.",
+        "We use Newton’s first law of motion.",
+        "Earth rotates around the Sun.",
+        "The software was coded in Python and Java."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "100",
+      "rule_title": "Hyphenation Consistency and Standards",
+      "description": "Hyphenation should be consistent throughout an article. Hyphenate compound modifiers before nouns, and avoid hyphenation when they follow the noun.",
+      "exceptions": "Follow The Merriam-Webster Dictionary for spelling and hyphenation. Do not use the IEEE Standards Dictionary for hyphenation as it lacks consistency.",
+      "notes": "Examples: 'well-known theory' but 'the theory is well known'; '42-foot-long boat' but 'the boat is 42 feet long'.",
+      "scope": "global",
+      "bad_examples": [
+        "The boat is a 42 feet long vessel.",
+        "It is a well known fact."
+      ],
+      "good_examples": [
+        "The boat is a 42-foot-long vessel.",
+        "It is a well-known fact.",
+        "The vessel is 42 feet long.",
+        "She is well known for her research."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "113",
+      "rule_title": "Ranges With Units",
+      "description": "When expressing ranges with units, do not repeat the unit unless the units are different. Use an en dash to indicate the range.",
+      "exceptions": "If units are different, both units should be specified (e.g., '50 inches to 7 feet').",
+      "notes": "Examples: '40–50 mm', '2 × 5 cm'. Units are only included once unless the range spans different units.",
+      "scope": "global",
+      "bad_examples": [
+        "40 mm–50 mm",
+        "2 cm × 5 cm",
+        "50 inches–7 feet"
+      ],
+      "good_examples": [
+        "40–50 mm",
+        "2 × 5 cm",
+        "50 inches to 7 feet"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Grammar and Usage in Transactions",
+      "rule_id": "117",
+      "rule_title": "Rules of Grammar: Possessives, Commas, Parentheses, and Clauses",
+      "description": "Key grammar rules to ensure correctness and consistency in technical writing, including possessives, commas, parentheses, restrictive and nonrestrictive clauses.",
+      "exceptions": "Possessive pronouns (hers, its, yours, theirs, ours) do not take apostrophes. Indefinite pronouns use apostrophes to show possession (e.g., someone’s).",
+      "notes": "1) Form possessives by adding 's' unless ending in s (e.g., Burns’). 2) Use serial (Oxford) comma in lists. 3) Enclose parenthetic expressions in commas. 4) Distinguish restrictive (no comma, 'that') and nonrestrictive clauses (comma, 'which'). 5) Use semicolon to link independent clauses. 6) Colon to introduce lists. 7) Punctuation inside quotation marks, except colon/semicolon. 8) Quotes in roman, not italics. 9) Replace double parentheses with brackets for in-text expressions. 10) Acronyms and numerical plurals do not take apostrophes (FETs, 1980s). 11) Hyphenation rules follow dictionary standards and context (setup, takeoff, etc.).",
+      "scope": "global",
+      "bad_examples": [
+        "The results of Smith's and Jones's experiments.",
+        "The system has capacitors, resistors and inductors.",
+        "The address which is the starting address is stored.",
+        "The voltage was increased (see (4)).",
+        "FET's, 1980's."
+      ],
+      "good_examples": [
+        "The results of Smith’s and Jones’ experiments.",
+        "The system has capacitors, resistors, and inductors.",
+        "The address, which is the starting address, is stored.",
+        "The voltage was increased [see (4)].",
+        "FETs, 1980s."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Grammar and Usage in Transactions",
+      "rule_id": "118",
+      "rule_title": "Hyphenation and Compound Words",
+      "description": "Rules for hyphenation, compound words, and word forms in technical writing.",
+      "exceptions": "No hyphenation for chemical compounds (e.g., sodium chloride), but alloys/mixtures take en dash (e.g., Ni–Co). Adverbs ending in 'ly' are not hyphenated when modifying adjectives (e.g., highly efficient system).",
+      "notes": "1) Compound nouns may be one word or hyphenated per dictionary (setup, takeoff, bandwidth). 2) Hyphenate compound adjectives before nouns (high-frequency signal). 3) No hyphen after comparatives/superlatives (higher order, worst case). 4) No hyphen in predicate adjectives (… is well known). 5) Compound verbs often hyphenated (arc-weld), but not verb+particle (set up, break down).",
+      "scope": "global",
+      "bad_examples": [
+        "A high frequency signal.",
+        "A 42 feet long boat.",
+        "The theory is well-known.",
+        "They will setup the system tomorrow."
+      ],
+      "good_examples": [
+        "A high-frequency signal.",
+        "A 42-foot-long boat.",
+        "The theory is well known.",
+        "They will set up the system tomorrow."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Grammar and Usage in Transactions",
+      "rule_id": "119",
+      "rule_title": "Words Often Confused",
+      "description": "Commonly confused words and proper usage in technical writing.",
+      "exceptions": "None specified.",
+      "notes": "Clarifications: Affect (verb), Effect (noun); Among (more than two); Between (considered individually); Compare to (different objects), Compare with (similar objects); Compose (to make up), Comprise (to be made up of); Farther (distance), Further (quantity); Fewer (countable), Less (uncountable); Imply (suggest), Infer (deduce); Number (countable), Amount (uncountable); Principal (chief), Principle (rule); Precede (come before), Proceed (continue); That (restrictive), Which (nonrestrictive).",
+      "scope": "global",
+      "bad_examples": [
+        "The amount of people attending was large.",
+        "He proceeded the meeting with an introduction.",
+        "The principle of the system is simple.",
+        "The system, that is newly designed, works well.",
+        "He inferred the solution from the data he implied."
+      ],
+      "good_examples": [
+        "The number of people attending was large.",
+        "He preceded the meeting with an introduction.",
+        "The principal component of the system is simple.",
+        "The system, which is newly designed, works well.",
+        "He inferred the solution from the data she implied."
+      ]
+    }
+]

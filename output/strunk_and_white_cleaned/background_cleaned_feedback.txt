@@ -1,0 +1,20 @@
+## Strunk & White Feedback — Background
+
+Sentence: “Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The sentence describes the historical progression of wearables by mixing past simple ("began") and present perfect ("have since evolved"). While grammatically correct for describing an action that started in the past and continues to the present, a strict interpretation of "keep to one tense" in a summary suggests maintaining a single primary tense for consistency.
+– Suggestion: To maintain a more consistent present tense, especially if the summary's primary focus is the current state, consider rephrasing. For example: "Wearables, originally consumer electronics focused on fitness, now include medical-grade sensors."
+– Severity: 🟨 Style improvement
+– **Removed**: This rule suggests a minor stylistic preference. The original sentence is grammatically correct and clearly conveys the evolution of wearables, which is appropriate for a background section. Changing the tense would alter the nuance from an ongoing process to a current state, which may not be the author's intent. It's not a critical clarity or grammar issue.
+
+Sentence: “However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings. Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.”
+– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
+– Why it’s wrong: The paragraph begins with a topic sentence that introduces a specific problem: the lack of standardized frameworks for assessing the long-term impact of wearables. However, the subsequent sentences shift focus to providing general background on wearables (their evolution and capabilities) rather than elaborating on the initial problem or its implications. The final sentence, which highlights the devices' detection capabilities, does not conform to the initial topic sentence's focus on the *assessment challenge*. The paragraph introduces a problem but then doesn't fully develop it, instead pivoting to descriptive information about the devices.
+– Suggestion: To ensure conformity, the paragraph should either fully develop the initial topic of the "lack of standardized frameworks" (e.g., by discussing its reasons, implications, or potential solutions) or the topic sentence should be revised to better reflect the actual content of the paragraph, which primarily introduces wearables and their capabilities. For example, if the intent is to introduce wearables, a revised topic sentence could be: "Wearables, initially consumer electronics focused on fitness, have significantly evolved to include medical-grade sensors and demonstrate capabilities in detecting health irregularities." The discussion about the lack of frameworks could then be introduced in a subsequent paragraph.
+– Severity: 🟨 Style improvement
+
+Sentence: “However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.”
+– Rule: **Misuse of "However"**
+– Why it’s wrong: The sentence begins with "However," implying a contrast with a preceding statement or idea. As this is the first sentence of the provided "Relevant Text" for the "Background" section, there is no immediate prior context within the snippet for "However" to refer to, making its use abrupt and potentially confusing. If this is the very first sentence of the entire "Background" section, it is a stylistic error.
+– Suggestion: Rephrase the sentence to remove "However" or ensure there is appropriate preceding context. For example, "There is a lack of standardized frameworks for assessing their long-term impact in clinical settings." or "Despite their growing use, there is a lack of standardized frameworks..."
+– Severity: 🟨 Style improvement

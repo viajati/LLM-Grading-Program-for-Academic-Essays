@@ -1,0 +1,68 @@
+## IEEE Feedback — References
+
+No violations of **Spelling (American English Standards)**.
+
+No violations of **Plurals**.
+
+No violations of **Hyphenation Rules**.
+
+No violations of **Use of En Dash, Em Dash, and Two-Em Dash**.
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 45–52, 2022. 2020.”
+– Rule: **Grammar: Agreement and Parallel Structure**
+– Why it’s wrong: The inclusion of "2020." after "2022." in reference [1] creates ambiguity and violates the principle of parallel construction and clarity for bibliographic entries. A single publication year is expected for a journal article. The presence of two years without clear distinction or purpose makes the entry unclear and structurally inconsistent.
+– Suggestion: Remove the extraneous "2020." as it appears to be a duplicate or incorrect year, or clarify its specific purpose if it refers to a different date (e.g., conference presentation year vs. journal publication year), ensuring it aligns with IEEE citation guidelines.
+– Severity: 🟨 Style improvement
+
+No violations of **Contractions in Technical Writing**.
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.”
+– Rule: **Capitalization**
+– Why it’s wrong: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Sleep," "Tracking," and "Smartwatches" are not proper nouns.
+– Suggestion: Change “Improving Sleep Tracking via Smartwatches” to “Improving sleep tracking via smartwatches”.
+– Severity: 🟨 Style improvement
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 623–630, Mar. 45–52, 2022. 22, no.”
+– Rule: **Capitalization**
+– Why it’s wrong: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Wearable," "Health," and "Devices" are not proper nouns.
+– Suggestion: Change “Trends in Wearable Health Devices” to “Trends in wearable health devices”.
+– Severity: 🟨 Style improvement
+
+No violations of **Hyphenation Consistency and Standards**.
+
+No violations of **Ranges With Units**.
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 22, no. ACM Health, pp. 623–630, Mar. 2020.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+– Suggestion: Place the comma inside the closing quotation mark: “Trends in Wearable Health Devices,”
+– Severity: 🟨 Style improvement
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+– Suggestion: Place the comma inside the closing quotation mark: “Improving Sleep Tracking via Smartwatches,”
+– Severity: 🟨 Style improvement
+
+No violations of **Hyphenation and Compound Words**.
+
+No violations of **Words Often Confused**.
+
+Sentence: “[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. 623–630, Mar. 45–52, 2022. ACM Health, pp. 2020.”
+– Rule: **References Formatting and Citation Rules**
+– Why it’s wrong: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
+– Suggestion: Each reference must follow a complete and consistent format. If this refers to two separate publications, they must be listed as two distinct references. If it's a single publication, the details (journal name, volume, issue, page numbers, month, year) must be presented clearly and correctly according to IEEE style. For example, a journal article typically follows: Author(s), “Title,” *Abbrev. Title of Periodical*, vol. *volume*, no. *issue*, pp. *pages*, month, year.
+– Severity: 🟥 Critical
+
+Sentence: “[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. 22, no.”
+– Rule: **References Formatting and Citation Rules**
+– Why it’s wrong: The reference format is incomplete. The publication details for the proceedings ("Proc. 22, no.") are insufficient to identify the source. It is missing the full conference name, location, year, and specific page or article numbers.
+– Suggestion: The reference must be completed with all necessary information for a conference proceeding, typically including: Author(s), “Title,” in *Proc. Full Name of Conference*, City, State/Country, Year, pp. *pages* or Art. no. *article number*.
+– Severity: 🟥 Critical
+
+No violations of **Text Citation of Figures and Tables**.
+
+No violations of **Spelling (American English Standards)**.
+
+No violations of **Trademarks**.
+

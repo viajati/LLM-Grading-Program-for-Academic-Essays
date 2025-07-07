@@ -1,0 +1,286 @@
+## 📚 Section: Abstract
+
+📝 Sentence: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Subject-verb agreement ("results" is plural, so "show"; "challenges" is plural, so "remain"). Also, improved word order for "also".
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Omit needless words: The word "also" is redundant when used with "remain" and "but." The conjunction "but" already signals a contrasting point, and "remain" implies continued existence. "Also" adds little additional meaning and can be omitted for concision.
+
+📝 Sentence: Smart wearable devices has become increasingly prevalent in modern society.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Subject-verb agreement. "Devices" is plural, so "have" is required.
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • In summaries, keep to one tense: The abstract primarily uses the present tense ("explores", "show", "remain") to describe the paper's scope, results, and challenges. This sentence introduces the present perfect tense ("have become"), which, while grammatically correct and understandable, deviates from a consistent single tense for the summary.
+
+📝 Sentence: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The first sentence, intended as the topic sentence for the abstract, uses the pronoun "their" without a clear antecedent established *before* it in the paragraph. The subject ("Smart wearable devices") is introduced in the *second* sentence, making the initial topic sentence unclear and less effective at immediately establishing the paragraph's main subject. A strong topic sentence should introduce the main idea clearly from the outset.
+
+📝 Sentence: Smart wearable devices has become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment. The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   📐 [IEEE] • Index Terms Requirements: The abstract does not include Index Terms as the final paragraph, which is a mandatory requirement according to Rule 14/19.
+
+📝 Sentence: Sentence: “Abstract”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The special case rule for "Abstract" states it must be in ALL CAPS, suggestion: ABSTRACT
+
+## 📚 Section: Acknowledgement
+
+📝 Sentence: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Place a comma before 'and' or 'but' introducing an independent clause: The conjunction 'and' connects two elements in a compound object ("Dr. Mei Lin" and "the National Science Council"), not two independent clauses. The second part, "the National Science Council for providing partial funding for the hardware components," is not an independent clause because it lacks a finite verb and cannot stand alone as a complete sentence.
+
+📝 Sentence: Sentence: “X. Acknowledgement”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The "ACKNOWLEDGMENT" section should not be numbered and must be in ALL CAPS, suggestion: ACKNOWLEDGMENT
+
+## 📚 Section: Background
+
+📝 Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   📐 [IEEE] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: A comma is missing before the coordinating conjunction "but" which connects two independent clauses ("Wearables began as consumer electronics focused on fitness" and "[Wearables] have since evolved to include medical-grade sensors").
+
+📝 Sentence: Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins with a topic sentence that introduces a specific problem: the lack of standardized frameworks for assessing the long-term impact of wearables. However, the subsequent sentences shift focus to providing general background on wearables (their evolution and capabilities) rather than elaborating on the initial problem or its implications. The final sentence, which highlights the devices' detection capabilities, does not conform to the initial topic sentence's focus on the *assessment challenge*. The paragraph introduces a problem but then doesn't fully develop it, instead pivoting to descriptive information about the devices.
+
+📝 Sentence: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Misuse of "However": The sentence begins with "However," implying a contrast with a preceding statement or idea. As this is the first sentence of the provided "Relevant Text" for the "Background" section, there is no immediate prior context within the snippet for "However" to refer to, making its use abrupt and potentially confusing. If this is the very first sentence of the entire "Background" section, it is a stylistic error.
+
+📝 Sentence: Sentence: “II. Background”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The primary heading text "Background" is in Title Case instead of ALL CAPS, suggestion: “II. BACKGROUND”
+
+## 📚 Section: Conclusions
+
+📝 Sentence: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Subject-verb agreement. "Issues" is plural, so "need" is required.
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Use the active voice: The phrase "need to be addressed" uses the passive voice. This construction makes the sentence less direct and omits the agent responsible for addressing the issues.
+
+📝 Sentence: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins by highlighting challenges to deployment ("However, issues... need to be addressed") but concludes by stating a general benefit of wearable technology ("Wearable technology is transforming healthcare..."). The concluding statement does not reinforce or summarize the initial topic of challenges, thus failing to conform to the beginning. This creates a disjointed paragraph that lacks a unified focus.
+
+📝 Sentence: Sentence: “IX. Conclusions”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The primary heading text "Conclusions" is not in ALL CAPS, suggestion: IX. CONCLUSIONS
+
+## 📚 Section: Discussion
+
+📝 Sentence: Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins by discussing "future work," but the subsequent sentences immediately shift to discussing "current limitations" and "challenges" of the existing framework. The initial sentence does not effectively serve as a topic sentence for the entire paragraph's content, and the paragraph does not conclude in a manner that conforms to its opening statement about future directions. This creates a disjointed flow and violates the principle of paragraph unity.
+
+📝 Sentence: The device lacks capability for ECG-level diagnostics.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Missing definite article. "The" is needed for natural phrasing when referring to a specific capability.
+🎭 - Stylistic: ✅ None
+
+📝 Sentence: Sentence: “VIII. Discussion”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: Primary headings must be in ALL CAPS. "Discussion" is not in ALL CAPS, suggestion: “VIII. DISCUSSION”
+
+## 📚 Section: Evaluation
+
+📝 Sentence: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Omit needless words: The phrase "real-time" is largely redundant when a specific, short latency value (1.2s) is provided, as the value itself conveys the real-time performance. "Within 1.2s" also implies the real-time nature of the response.
+
+📝 Sentence: Many reported high satisfaction but some complained about strap discomfort.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Place a comma before 'and' or 'but' introducing an independent clause: The conjunction 'but' connects two independent clauses ("Many reported high satisfaction" and "some complained about strap discomfort"). A comma is required before 'but' when it introduces an independent clause.
+
+📝 Sentence: User feedback was collected through questionnaires.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("was collected"), which obscures the actor performing the action.
+
+📝 Sentence: Our results demonstrate feasibility for short-term health monitoring.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • In summaries, keep to one tense: The first sentence uses the present tense ("demonstrate") to state a finding, while the subsequent sentences in this summary section consistently use the past tense ("was collected," "evaluated," "reported," "complained") to describe the evaluation process and specific results. This creates an inconsistent tense usage within the summary.
+
+📝 Sentence: Sentence: “VII. Evaluation”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: Primary section headings must be in ALL CAPS, suggestion: “VII. EVALUATION”
+
+## 📚 Section: Implementation
+
+📝 Sentence: We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Avoid a succession of loose sentences: All four sentences in this section are structured as loose sentences, meaning the main clause appears at the beginning, followed by modifiers or subordinate clauses. This consistent structure across multiple sentences creates a succession of similar grammatical patterns, which can lead to a monotonous or choppy reading experience and lacks stylistic variation.
+
+📝 Sentence: The device was tested on 10 users in real-world scenarios.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("was tested"), which makes the subject (the device) the receiver of the action rather than the performer. This obscures the agent who performed the testing.
+
+📝 Sentence: Data was collected for a 24-hour period and uploaded to our cloud platform.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("was collected" and implicitly "was uploaded"), which makes "Data" the receiver of the action rather than the performer. This obscures the agent who performed the collection and upload.
+
+📝 Sentence: Sentence: “VI. Implementation”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The text of the primary heading is not in ALL CAPS, suggestion: “VI. IMPLEMENTATION”
+
+## 📚 Section: Introduction
+
+📝 Sentence: In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Make the paragraph the unit of composition: one paragraph to each topic: While the paragraph serves as an introduction, it presents its sub-topics (paper structure, motivation, contribution, and general background on wearables) in a jumbled order. The background information on wearables (sentences 4 and 5) is introduced after the paper's specific aims and structure (sentences 1, 2, and 3). This lack of logical flow within the paragraph weakens its coherence and makes it less effective as a unified unit of composition, as the "topic" of the paragraph (the introduction) is not developed in a clear, progressive manner.
+
+📝 Sentence: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Subject-verb agreement. "Devices" is plural, so "offer" is required.
+🎭 - Stylistic: ✅ None
+
+📝 Sentence: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Parallelism. All verbs in the series ("cover," "propose," "discuss") should be in the same grammatical form.
+🎭 - Stylistic: ✅ None
+
+📝 Sentence: Sentence: “I. Introduction”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: Primary headings must be in ALL CAPS, suggestion: “I. INTRODUCTION”
+
+## 📚 Section: Problem_Statement
+
+📝 Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Put statements in positive form: The phrase "don’t fully integrate" uses a negative construction ("don't") to describe a partial or incomplete action. Stating what *is* rather than what *is not* often leads to more direct and emphatic prose.
+
+📝 Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Make the paragraph the unit of composition: one paragraph to each topic: This single paragraph introduces three distinct problems related to wearable data in healthcare: data format inconsistency/regulatory oversight, patient non-compliance/data quality, and healthcare system integration issues. While all are "problems," they represent separate facets or sub-topics that could benefit from individual focus.
+
+📝 Sentence: Sentence: “III. Problem Statement”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: Primary section headings must be in ALL CAPS, suggestion: “III. PROBLEM STATEMENT”
+
+## 📚 Section: References
+
+📝 Sentence: [2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Sleep," "Tracking," and "Smartwatches" are not proper nouns.
+
+📝 Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+
+📝 Sentence: Sentence: “References”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The special section heading "REFERENCES" must be in ALL CAPS, not title case, suggestion: REFERENCES
+
+## 📚 Section: System_Overview
+
+📝 Sentence: The system aim to provide real-time alerts while minimizing energy usage.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Subject-verb agreement. "System" is singular, so "aims" is required.
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Express co-ordinate ideas in similar form: The two main objectives of the system, "to provide real-time alerts" and "minimizing energy usage," are not expressed in parallel grammatical form. One is an infinitive phrase, and the other is a participial phrase.
+
+📝 Sentence: Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+❗Mistakes:
+🔤 - Grammar:
+   🔧 Consistency in treating "data" as a singular mass noun, which is common in technical writing and implied by "Data was collected" later in the essay.
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Use the active voice: The sentence uses passive voice constructions ("is encrypted," "transmitted," "analyzed"), which makes the subject of the action unclear. While sometimes acceptable, active voice generally makes writing more direct and concise.
+
+📝 Sentence: Sentence: “IV. System Overview”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: Primary section headings must be in ALL CAPS. "System Overview" is not all caps, suggestion: “IV. SYSTEM OVERVIEW”
+
+## 📚 Section: Technical_Approach
+
+📝 Sentence: Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Omit needless words: The word "only" is redundant when used with "intermittently." "Intermittently" already implies that activation is not continuous, thus it "only" occurs at certain times.
+
+📝 Sentence: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • Express co-ordinate ideas in similar form: The sentence describes two primary functions/components of the device but presents them in non-parallel grammatical structures. "to measure pulse" is an infinitive phrase, while "combined with accelerometers for activity tracking" is a participial phrase. For coordinate ideas (the two ways the device functions), a consistent grammatical form should be used.
+
+📝 Sentence: We applied a hybrid filtering algorithm to remove noise from motion artifacts.
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+   ✍️ [Strunk and White] • In summaries, keep to one tense: This sentence uses past tense ("applied"), while the subsequent sentences in this section describe the device's current functionality using present tense ("uses," "is extended," "activates"). For consistency in a summary of the technical approach, a single tense should be maintained throughout the section.
+
+📝 Sentence: Sentence: “V. Technical Approach”
+❗Mistakes:
+🔤 - Grammar: ✅ None
+🎭 - Stylistic:
+    📐 [IEEE] • Text Section Heading: The primary section heading text is not in ALL CAPS, suggestion: V. TECHNICAL APPROACH

@@ -1,0 +1,1388 @@
+[
+    [
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "1",
+          "rule_title": "Form the possessive singular of nouns with 's",
+          "description": "Always form the possessive singular by adding 's regardless of the final consonant.",
+          "exceptions": "Exceptions include possessives of ancient proper names ending in -es or -is, the possessive for 'Jesus' (written as Jesus'), and expressions such as 'for conscience' sake' or 'for righteousness' sake'. Sometimes names like Achilles, Moses, and Isis are rephrased (e.g., 'the heel of Achilles').",
+          "notes": "Usage follows the United States Government Printing Office and the Oxford University Press guidelines.",
+          "bad_examples": [
+            "Charles' friend",
+            "Burns' poems"
+          ],
+          "good_examples": [
+            "Charles's friend",
+            "Burns's poems",
+            "the witch's malice"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "2",
+          "rule_title": "Use a comma after each term in a series of three or more with a single conjunction",
+          "description": "Place a comma after every term except the final one in a series to clearly separate items.",
+          "notes": "This rule is recommended by both the Government Printing Office and the Oxford University Press. In business names the final comma may be omitted (e.g., 'Brown, Shipley and Company'). The abbreviation 'etc.' should be preceded by a comma.",
+          "bad_examples": [
+            "red white and blue",
+            "honest energetic but headstrong",
+            "He opened the letter, read it and made a note of its contents"
+          ],
+          "good_examples": [
+            "red, white, and blue",
+            "honest, energetic, but headstrong",
+            "He opened the letter, read it, and made a note of its contents"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "3",
+          "rule_title": "Enclose parenthetic expressions between commas",
+          "description": "Set off nonrestrictive or parenthetic expressions with commas on both sides.",
+          "notes": "This applies to brief interruptions—such as a single word ('however') or a short phrase—as well as nonrestrictive relative clauses (often introduced by 'which', 'when', or 'where').",
+          "bad_examples": [
+            "The best way to see a country unless you are pressed for time is to travel on foot.",
+            "The audience which had at first been indifferent became more and more interested."
+          ],
+          "good_examples": [
+            "The best way to see a country, unless you are pressed for time, is to travel on foot.",
+            "The audience, which had at first been indifferent, became more and more interested.",
+            "In 1769, when Napoleon was born, Corsica had but recently been acquired by France.",
+            "Nether Stowey, where Coleridge wrote The Rime of the Ancient Mariner, is a few miles from Bridgewater."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "4",
+          "rule_title": "Place a comma before 'and' or 'but' introducing an independent clause",
+          "description": "Insert a comma before 'and' or 'but' when they introduce an independent clause to clearly separate two complete ideas.",
+          "notes": "This helps clarify relationships such as contrast or cause and effect between the clauses.",
+          "bad_examples": [
+            "The early records of the city have disappeared and the story of its first years can no longer be reconstructed.",
+            "The situation is perilous but there is still one chance of escape."
+          ],
+          "good_examples": [
+            "The early records of the city have disappeared, and the story of its first years can no longer be reconstructed.",
+            "The situation is perilous, but there is still one chance of escape."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "5",
+          "rule_title": "Do not join independent clauses solely by a comma",
+          "description": "Independent clauses should not be joined using only a comma (to avoid comma splices). Use a semicolon or separate the clauses into distinct sentences.",
+          "notes": "If a conjunction is inserted, follow Rule 4 for comma usage. For very short clauses that are alike in form, a comma might sometimes be acceptable, but be cautious.",
+          "bad_examples": [
+            "Stevenson's romances are entertaining, they are full of exciting adventures.",
+            "It is nearly half past five, we cannot reach town before dark."
+          ],
+          "good_examples": [
+            "Stevenson's romances are entertaining; they are full of exciting adventures.",
+            "It is nearly half past five; we cannot reach town before dark."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "6",
+          "rule_title": "Do not break sentences in two",
+          "description": "Avoid splitting a single sentence into two fragments where a comma should be used instead.",
+          "notes": "Replace the period with a comma if the two parts form one cohesive thought; ensure the following word is lowercase if necessary.",
+          "bad_examples": [
+            "I met them on a Cunard liner several years ago. Coming home from Liverpool to New York."
+          ],
+          "good_examples": [
+            "I met them on a Cunard liner several years ago, coming home from Liverpool to New York."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "7",
+          "rule_title": "A participial phrase at the beginning of a sentence must refer to the grammatical subject",
+          "description": "Ensure that any participial phrase at the start of a sentence clearly modifies the intended subject.",
+          "notes": "Misplaced modifiers can create ambiguity. The introductory phrase must logically connect to the subject that follows.",
+          "bad_examples": [
+            "Walking slowly down the road, a woman was seen."  
+          ],
+          "good_examples": [
+            "Walking slowly down the road, he saw a woman accompanied by two children.",
+            "On arriving in Chicago, his friends met him at the station."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Rules of Usage",   
+          "rule_id": "8",
+          "rule_title": "Divide words at line-ends in accordance with their formation and pronunciation",
+          "description": "When splitting words at the end of a line, divide them according to their syllable structure and pronunciation. Avoid splitting off only a single letter or two letters of a long word.",
+          "notes": "Common guidelines include: (a) dividing the word according to its formation, (b) dividing on the vowel, and (c) dividing between double letters (unless they occur at the end of the simple form).",
+          "bad_examples": [
+            "knowl-edge",
+            "Shakes-peare",
+            "des-cribe",
+            "atmos-phere"
+          ],
+          "good_examples": [
+            "know-ledge (not knowl-edge)",
+            "Shake-speare (not Shakes-peare)",
+            "de-scribe (not des-cribe)",
+            "atmo-sphere (not atmos-phere)"
+          ]
+        }
+      ],
+       
+      [
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "9",
+          "rule_title": "Make the paragraph the unit of composition: one paragraph to each topic",
+          "description": "Each paragraph should focus on a single topic or step in the development of your subject. Subdivide your material into distinct, unified paragraphs to help the reader follow your train of thought.",
+          "notes": "Shorter pieces sometimes need no subdivisions at all, but longer works typically do. Each major division or topic of your writing belongs in its own paragraph, so the reader immediately senses a new stage in the discussion. When writing about literary or historical works, consider paragraphs that treat setting, plot, characters, or specific themes. Avoid one-sentence paragraphs except for transitions or dialogue shifts, and be ready to break or merge paragraphs if it helps clarity.",
+          "bad_examples": [
+            "Combining multiple, unrelated ideas in a single block of text that runs on without paragraph breaks.",
+            "Switching topics mid-paragraph with no clear signal to the reader."
+          ],
+          "good_examples": [
+            "Writing a single paragraph that covers one main point before moving to the next paragraph for a new point.",
+            "Clearly signaling when one topic ends and the next begins, so each paragraph has unity."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "10",
+          "rule_title": "As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning",
+          "description": "Open your paragraph with a clear statement of its central idea. Let each sentence that follows support or develop that idea, and conclude in a way that reinforces it.",
+          "notes": "This method helps the reader quickly grasp the purpose of each paragraph. The main sentence at or near the start tells the reader what the paragraph will address. Subsequent sentences elaborate or illustrate, and the final sentence can restate or emphasize the core thought. If a paragraph is especially long or needs an introduction/transition, consider using a separate preliminary sentence—or even a separate paragraph—to handle those transitional details.",
+          "bad_examples": [
+            "Burying the main point in the middle of a paragraph with no signal as to what the paragraph discusses.",
+            "Ending a paragraph on a trivial or tangential note that does not reinforce the opening."
+          ],
+          "good_examples": [
+            "Beginning with a clear topic sentence (e.g., “Setting is a vital element in any novel.”) and then using the rest of the paragraph to develop that idea.",
+            "Concluding with a restatement or fresh emphasis (e.g., “Thus, the novel’s setting shapes both its mood and its characters.”)."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "11",
+          "rule_title": "Use the active voice",
+          "description": "Active-voice constructions are typically more direct, concise, and forceful than their passive-voice counterparts. Whenever possible, choose an active verb and a clear subject that performs the action.",
+          "notes": "While the passive voice can sometimes be useful or necessary (particularly if you need to emphasize the receiver of the action or maintain continuity of subject), overusing it often leads to wordiness and weaker statements. Ensure clarity by keeping your subject (the doer) prominent in most sentences.",
+          "bad_examples": [
+            "My first visit to Boston will always be remembered by me.",
+            "Mistakes were made."
+          ],
+          "good_examples": [
+            "I shall always remember my first visit to Boston.",
+            "I made several mistakes."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "12",
+          "rule_title": "Put statements in positive form",
+          "description": "State what something is rather than what it is not. Avoid hesitant, tentative, or evasive phrasing, and prefer definite assertions over negatives.",
+          "notes": "Writing in the negative can be useful when you truly need contrast or denial, but otherwise it may confuse readers, who will wonder what is actually meant. Replacing a negative with a direct positive often makes your writing more vivid and direct. Compare ‘He did not remember my instructions’ with ‘He forgot my instructions.’",
+          "bad_examples": [
+            "He was not very often on time.",
+            "I do not think that studying grammar is of much use."
+          ],
+          "good_examples": [
+            "He usually came late.",
+            "I find grammar study quite useful."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "13",
+          "rule_title": "Omit needless words",
+          "description": "A sentence should contain no unnecessary words; a paragraph no unnecessary sentences. Make every word count.",
+          "notes": "Concise writing is not about making sentences short at all costs, but about ensuring each word, phrase, and clause serves a purpose. Often, needless wording creeps in via phrases like ‘due to the fact that,’ ‘the question as to whether,’ or repeatedly using the fact that. Look for ways to replace or remove these empty expressions. Also note that positive, active constructions inherently tend toward concision.",
+          "bad_examples": [
+            "There were a great number of dead leaves lying on the ground.",
+            "Owing to the fact that he was late, we did not begin until nine."
+          ],
+          "good_examples": [
+            "Dead leaves covered the ground.",
+            "Because he was late, we did not begin until nine."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "14",
+          "rule_title": "Avoid a succession of loose sentences",
+          "description": "A series of similarly structured sentences, each loosely joined by connectives (and, but, which, who, etc.), becomes monotonous and dull. Vary sentence structure and length to maintain interest.",
+          "notes": "Loose sentences often string multiple clauses together with simple conjunctions. While an occasional loose sentence is fine, relying on them repeatedly produces a singsong or mechanical effect. Mix your constructions: use simple, compound, and periodic sentences to reflect the true relationships between your ideas.",
+          "bad_examples": [
+            "We went to the store, and we bought groceries, and we saw our friend, and we had a good time.",
+            "The book was interesting, and it had many characters, which made it complex, and it was well-written."
+          ],
+          "good_examples": [
+            "We went to the store and bought groceries; unexpectedly, we ran into an old friend.",
+            "The book was both interesting and well-written, featuring a wide array of characters whose interplay gave it depth."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "15",
+          "rule_title": "Express co-ordinate ideas in similar form",
+          "description": "Use parallel constructions to showcase ideas of equal importance. Matching grammar and structure clarifies relationships and aids readability.",
+          "notes": "Parallelism makes sentence elements that have the same level of significance share the same form. Mismatched structure can confuse or weaken your writing. Employ similar phrasing when listing items or contrasting them. Correlative conjunctions (not only...but also, either...or) also require consistent grammatical forms.",
+          "bad_examples": [
+            "Formerly, science was taught by the textbook method, while now the laboratory method is employed.",
+            "He not only wanted fame but also to make a fortune."
+          ],
+          "good_examples": [
+            "Formerly, science was taught by the textbook method; now it is taught by the laboratory method.",
+            "He not only wanted fame but also sought to make a fortune."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "16",
+          "rule_title": "Keep related words together",
+          "description": "Place words and phrases so that their relation to each other is immediately clear. Avoid separating subjects from verbs, or modifiers from the words they modify, in ways that cause confusion.",
+          "notes": "The position of words in a sentence is critical to conveying meaning. Put relative pronouns immediately after their antecedents, avoid long inserts between the subject and its verb, and ensure modifiers (like ‘only,’ ‘almost,’ ‘just’) clearly attach to the correct term.",
+          "bad_examples": [
+            "He only found two mistakes.",
+            "Major R. E. Joyce will give a lecture on Tuesday evening in Bailey Hall, to which the public is invited, on 'My Experiences in Mesopotamia' at eight P.M."
+          ],
+          "good_examples": [
+            "He found only two mistakes.",
+            "On Tuesday at eight P.M., Major R. E. Joyce will give a public lecture in Bailey Hall entitled 'My Experiences in Mesopotamia.'"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "17",
+          "rule_title": "In summaries, keep to one tense",
+          "description": "When summarizing events—especially in literary works—keep the same tense throughout. If you begin in the present, stay in the present. If you begin in the past, stay in the past.",
+          "notes": "A mix of present and past tenses within one short summary can confuse readers and obscure chronology. Use perfect or past-perfect forms to express any action that is antecedent to the main timeframe you’ve chosen. This consistency is also useful in academic writing, where you may summarize an argument or restate the main points of a text.",
+          "bad_examples": [
+            "Juliet drinks the potion on Tuesday night, so Romeo thought she was dead, and he kills himself in despair."
+          ],
+          "good_examples": [
+            "Juliet drinks the potion on Tuesday night, so Romeo believes she is dead and kills himself in despair.",
+            "Juliet drank the potion on Tuesday night, so Romeo believed she was dead and killed himself in despair."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Elementary Principles of Composition",
+          "rule_id": "18",
+          "rule_title": "Place the emphatic words of a sentence at the end",
+          "description": "Generally, the most prominent position in a sentence is the end. To give an idea or phrase emphasis, place it last; to build suspense, use a periodic structure that withholds the main clause till the conclusion.",
+          "notes": "The beginning of a sentence can also provide emphasis, but the final position usually carries the strongest weight. Rearrange clauses so that your concluding words highlight what is most important. This principle applies not just to sentences but also to paragraphs and larger compositions.",
+          "bad_examples": [
+            "Because of its hardness, this steel is principally used in making razors."
+          ],
+          "good_examples": [
+            "This steel is principally used in making razors because of its hardness."
+          ]
+        }
+      ],
+       
+      [
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "19",
+          "rule_title": "Proper Headings",
+          "description": "Leave a blank line (or its equivalent in space) after the title or heading of a manuscript. On succeeding pages, if using ruled paper, begin on the first line.",
+          "notes": [
+            "Visually separating headings from body text makes the document clearer.",
+            "If you continue on ruled paper, do not skip a line at the top of subsequent pages."
+          ],
+          "bad_examples": [
+            "MAIN HEADING\nThis text starts immediately on the next line without spacing."
+          ],
+          "good_examples": [
+            "MAIN HEADING\n\nThis text starts after a blank line, making the heading stand out."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "20",
+          "rule_title": "Proper use of Numerals",
+          "description": "Do not spell out dates or other serial numbers. Instead, write them in figures or in Roman notation (e.g., August 9, 1918; Chapter XII; Rule 3; 352d Infantry).",
+          "notes": [
+            "Dates, chapter numbers, and other enumerations are best kept in numeric form for clarity and consistency.",
+            "In some formal or literary contexts, it may be acceptable to spell out round numbers in narrative text, but standard usage prefers figures."
+          ],
+          "bad_examples": [
+            "August ninth, nineteen eighteen",
+            "Chapter Twelve"
+          ],
+          "good_examples": [
+            "August 9, 1918",
+            "Chapter XII",
+            "Rule 3"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "21",
+          "rule_title": "Proper Use of Parentheses",
+          "description": "A sentence containing a parenthetical expression is punctuated just as it would be if the parenthetical material were absent. The expression inside the parentheses is punctuated as if it stood by itself, except that a final period is omitted unless it is a question mark or exclamation point. If a wholly detached sentence is placed in parentheses, the period comes before the closing parenthesis.",
+          "notes": [
+            "Parenthetical expressions function like asides; the main sentence should remain grammatically intact if the aside is removed.",
+            "When the parentheses contain a complete sentence on its own, place the ending period inside the parentheses: (This is a fully separate sentence.)"
+          ],
+          "bad_examples": [
+            "I went to his house (my third attempt to see him.) but he had left town.",
+            "He declared (and why should we doubt his good faith)? that he would return soon."
+          ],
+          "good_examples": [
+            "I went to his house (my third attempt to see him), but he had left town.",
+            "He declares (and why should we doubt his good faith?) that he is now certain of success.",
+            "(When a wholly detached expression or sentence is parenthesized, the final stop comes before the last mark of parenthesis.)"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "22",
+          "rule_title": "Formal Quotations as Documentary Evidence",
+          "description": "When citing a formal quotation (as documentary evidence), introduce it with a colon and enclose it in quotation marks.",
+          "notes": [
+            "Use a colon before the quoted text to signal a formal citation or authoritative reference (e.g., a legal or constitutional provision).",
+            "Enclose the quoted material in quotation marks."
+          ],
+          "bad_examples": [
+            "The provision of the Constitution is, \"No tax or duty shall be laid on articles exported from any state.\"",
+            "The provision of the Constitution is: No tax or duty shall be laid on articles exported from any state."
+          ],
+          "good_examples": [
+            "The provision of the Constitution is: \"No tax or duty shall be laid on articles exported from any state.\""
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "23",
+          "rule_title": "Quotations in Apposition or as Direct Objects",
+          "description": "Quotations that are grammatically in apposition or serve as direct objects of verbs are usually preceded by a comma and enclosed in quotation marks.",
+          "notes": [
+            "Unlike formal documentary evidence, these quotations continue the sentence rather than introduce a standalone statement.",
+            "Place a comma before the quotation in these contexts."
+          ],
+          "bad_examples": [
+            "I recall the maxim of La Rochefoucauld: \"Gratitude is a lively sense of benefits to come.\"",
+            "Aristotle says: \"Art is an imitation of nature.\""
+          ],
+          "good_examples": [
+            "I recall the maxim of La Rochefoucauld, \"Gratitude is a lively sense of benefits to come.\"",
+            "Aristotle says, \"Art is an imitation of nature.\""
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "24",
+          "rule_title": "Quotations of Verse",
+          "description": "A quotation of an entire line (or more) of verse should begin on a fresh line and be centered, but not enclosed in quotation marks.",
+          "notes": [
+            "Maintain each poetic line break, and do not use quotation marks around block-quoted poetry.",
+            "Center or set off poetry to distinguish it from prose."
+          ],
+          "bad_examples": [
+            "\"Bliss was it in that dawn to be alive, But to be young was very heaven!\"",
+            "Wordsworth’s enthusiasm was unbounded: \"Bliss was it in that dawn to be alive, / But to be young was very heaven!\""
+          ],
+          "good_examples": [
+            "Wordsworth's enthusiasm for the Revolution was at first unbounded:\n\n    Bliss was it in that dawn to be alive,\n    But to be young was very heaven!"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "25",
+          "rule_title": "Quotations Introduced by 'that' (Indirect Discourse)",
+          "description": "When a quotation is introduced by 'that,' it is considered indirect discourse and should not be enclosed in quotation marks.",
+          "notes": [
+            "Indirect discourse paraphrases someone’s words rather than quoting them directly.",
+            "Quoting them with quotation marks when preceded by 'that' can create confusion between direct and indirect speech."
+          ],
+          "bad_examples": [
+            "Keats declares that \"beauty is truth, truth beauty.\""
+          ],
+          "good_examples": [
+            "Keats declares that beauty is truth, truth beauty."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "26",
+          "rule_title": "Proverbial Expressions, Familiar Phrases, and Colloquialisms",
+          "description": "Do not use quotation marks for proverbial expressions, well-known literary phrases, or common colloquialisms.",
+          "notes": [
+            "Standard idioms and popular sayings are treated as regular text because their meaning is widely recognized.",
+            "Reserve quotation marks for direct quotes, distinctive uses, or less familiar terms that need emphasis or clarification."
+          ],
+          "bad_examples": [
+            "\"These are the times that try men's souls.\"",
+            "He lives far from the \"madding crowd.\"",
+            "They insisted it was a \"piece of cake.\""
+          ],
+          "good_examples": [
+            "These are the times that try men's souls.",
+            "He lives far from the madding crowd.",
+            "They insisted it was a piece of cake."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "27",
+          "rule_title": "References",
+          "description": "In scholarly work that requires exact references, often-used titles may be abbreviated, with the full forms in an alphabetical list at the end. References should generally appear in parentheses or footnotes, not in the body of the text. Omit terms like 'act,' 'scene,' or 'page' when referencing more than one location (use abbreviations like III.ii, IV.ii.14, etc.).",
+          "notes": [
+            "Examples: 'In the second scene of the third act' → 'In III.ii' or simply 'III.ii' in parentheses.",
+            "Keep the text unobstructed by relocating references to parentheses or footnotes.",
+            "Use standard punctuation and formatting, e.g.: (IV.ii.14), Othello II.iii 264–267, III.iii.155–161."
+          ],
+          "bad_examples": [
+            "After the killing of Polonius, Hamlet is placed under guard. (Act IV Scene ii line 14)",
+            "Othello Act II scene iii lines 264-267, Act III scene iii lines 155-161"
+          ],
+          "good_examples": [
+            "After the killing of Polonius, Hamlet is placed under guard (IV.ii.14).",
+            "Othello II.iii 264–267, III.iii.155–161"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "A Few Matters of Form",
+          "rule_id": "28",
+          "rule_title": "Titles",
+          "description": "For literary works, italics with capitalized initials are often preferred (in manuscript, indicated by underscoring). Some publishers use quotation marks instead. Omit initial articles ('A', 'The') from the title when placing a possessive before it (e.g., Dickens's Tale of Two Cities).",
+          "notes": [
+            "Accepted forms include The Iliad, The Odyssey, As You Like It, To a Skylark, etc.",
+            "Publishers vary in whether they use italics, roman type, or quotation marks. Follow the venue’s style.",
+            "Remove 'A' or 'The' if you create a possessive: Dickens's Tale of Two Cities (not 'Dickens's A Tale of Two Cities')."
+          ],
+          "bad_examples": [
+            "Dickens's A Tale of Two Cities",
+            "\"As You Like It\" (when italics are required)",
+            "As You Like It (in quotes rather than italics, if the style guide dictates italics)"
+          ],
+          "good_examples": [
+            "As You Like It",
+            "Dickens's Tale of Two Cities"
+          ]
+        }
+      ],
+       
+      [
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "29",
+          "rule_title": "Misuse of \"All right\"",
+          "description": "Idiomatic in casual speech to mean “Agreed” or “Go ahead.” In other contexts, it is better avoided. Always written as two words (all right).",
+          "notes": [
+            "Avoid the incorrect single-word spelling 'alright.'",
+            "Use 'all right' only where its idiomatic tone is appropriate."
+          ],
+          "bad_examples": [
+            "Alright, I'll do it.",
+            "Is everything alright with you?"
+          ],
+          "good_examples": [
+            "All right, I'll do it.",
+            "Is everything all right with you?"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "30",
+          "rule_title": "Misuse of \"As good or better than\"",
+          "description": "Expressions of this type should be corrected by rearranging the sentence to avoid the awkward comparison structure.",
+          "notes": [
+            "The intended meaning is typically 'as good as his, or better.'",
+            "When in doubt, break it into two comparisons or reformulate the sentence for clarity."
+          ],
+          "bad_examples": [
+            "My opinion is as good or better than his."
+          ],
+          "good_examples": [
+            "My opinion is as good as his, or better."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "31",
+          "rule_title": "Misuse of \"As to whether\"",
+          "description": "Use 'whether' alone; 'as to whether' is wordy and redundant.",
+          "notes": [
+            "See also any style rule that discourages padded constructions.",
+            "Example: 'I am unsure whether this is correct,' not 'as to whether this is correct.'"
+          ],
+          "bad_examples": [
+            "They couldn't decide as to whether they should stay."
+          ],
+          "good_examples": [
+            "They couldn't decide whether they should stay."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "32",
+          "rule_title": "Misuse of \"Bid\"",
+          "description": "The verb 'bid' takes the infinitive without 'to.' The past tense is 'bade.'",
+          "notes": [
+            "Example: 'He bade me enter' (not 'He bade me to enter').",
+            "In modern usage, 'bade' is a fairly formal or literary term."
+          ],
+          "bad_examples": [
+            "He bade me to sit down.",
+            "He bidded me farewell."
+          ],
+          "good_examples": [
+            "He bade me sit down.",
+            "He bid me farewell."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "33",
+          "rule_title": "Misuse of \"Case\"",
+          "description": "Often unnecessary when used to mean 'instance' or 'state of affairs.' Omit or replace it with more concise language.",
+          "notes": [
+            "Typical overuse: 'in many cases,' 'it has rarely been the case that,' etc.",
+            "Rewrite for directness."
+          ],
+          "bad_examples": [
+            "In many cases, the rooms were poorly ventilated.",
+            "It has rarely been the case that any mistake has been made."
+          ],
+          "good_examples": [
+            "Many of the rooms were poorly ventilated.",
+            "Few mistakes have been made."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "34",
+          "rule_title": "Misuse of \"Certainly\"",
+          "description": "Overused by some speakers or writers to intensify statements (much like 'very'). Overuse in writing is even more distracting.",
+          "notes": [
+            "Use stronger, more specific wording where emphasis is necessary.",
+            "Repeated use weakens its effect."
+          ],
+          "bad_examples": [
+            "He was certainly very tired and certainly ready to go.",
+            "I certainly think this is certainly the best option."
+          ],
+          "good_examples": [
+            "He was exhausted and ready to go.",
+            "This seems the best option."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "35",
+          "rule_title": "Misuse of \"Character\"",
+          "description": "Often redundant, used from habit. If something is 'of a hostile character,' say simply 'hostile.'",
+          "notes": [
+            "Avoid adding 'of a (adjective) character' when the adjective alone suffices."
+          ],
+          "bad_examples": [
+            "Acts of a hostile character",
+            "Events of a tragic character"
+          ],
+          "good_examples": [
+            "Hostile acts",
+            "Tragic events"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "36",
+          "rule_title": "Misuse of \"Claim\" (verb)",
+          "description": "Properly means 'lay claim to' or 'assert ownership.' May be used with a dependent clause if that sense is clearly implied. Not a substitute for 'declare,' 'maintain,' or 'charge.'",
+          "notes": [
+            "E.g., 'He claimed that he was the heir' implies an assertion of right.",
+            "Where appropriate, prefer 'declare,' 'maintain,' or 'argue.'"
+          ],
+          "bad_examples": [
+            "He claimed that the sky was blue (instead of 'said' or 'declared')."
+          ],
+          "good_examples": [
+            "He claimed to be the sole surviving heir."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "37",
+          "rule_title": "Misuse of \"Compare\"",
+          "description": "To compare to is to point out or imply resemblances (between objects of a different order). To compare with is to point out differences (among objects of the same order).",
+          "notes": [
+            "Example: 'Life has been compared to a pilgrimage,' 'Compare your essay with the sample.'",
+            "Use 'compare to' for figurative analogies, 'compare with' for direct analyses."
+          ],
+          "bad_examples": [
+            "Paris has been compared with ancient Athens (if emphasizing their similarity)."
+          ],
+          "good_examples": [
+            "Paris has been compared to ancient Athens; it may be compared with modern London."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "38",
+          "rule_title": "Misuse of \"Clever\"",
+          "description": "Greatly overused; best restricted to small-scale ingenuity.",
+          "notes": [
+            "Using 'clever' for significant achievements can diminish their seriousness.",
+            "Better to use more precise words like 'brilliant,' 'skilled,' or 'innovative' for major accomplishments."
+          ],
+          "bad_examples": [
+            "He was a clever astrophysicist who revolutionized the field."
+          ],
+          "good_examples": [
+            "She devised a clever way to store leftover cables in a single drawer."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "39",
+          "rule_title": "Misuse of \"Consider\"",
+          "description": "Not followed by 'as' when meaning 'believe to be' (e.g., 'I consider him competent'). If the meaning is 'examine' or 'discuss,' then 'as' can be appropriate (e.g., 'considered Cromwell first as soldier...').",
+          "notes": [
+            "Example: 'I consider him very intelligent' (no 'as').",
+            "But 'The lecturer considered Cromwell first as soldier and second as administrator' is acceptable in the sense of examining roles."
+          ],
+          "bad_examples": [
+            "I consider him as very intelligent.",
+            "The lecturer considered Cromwell as soldier when meaning 'believe him to be a soldier.'"
+          ],
+          "good_examples": [
+            "I consider him very intelligent.",
+            "The lecturer considered Cromwell first as soldier and second as administrator (i.e., analyzed those roles)."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "40",
+          "rule_title": "Misuse of \"Dependable\"",
+          "description": "A needless substitute for 'reliable' or 'trustworthy.'",
+          "notes": [
+            "Avoid 'dependable' if a simpler, well-established synonym (reliable, trustworthy) conveys the meaning more directly."
+          ],
+          "bad_examples": [
+            "He is very dependable under tight deadlines."
+          ],
+          "good_examples": [
+            "He is very reliable under tight deadlines."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "41",
+          "rule_title": "Misuse of \"Due to\"",
+          "description": "Incorrectly used for 'through,' 'because of,' or 'owing to' in adverbial phrases. Correctly used when it relates as a predicate/modifier to a specific noun (e.g., 'Losses due to preventable fires').",
+          "notes": [
+            "Example of correct use: 'This invention is due to Edison.'",
+            "For adverbial sense, use 'because of': 'He lost the first game because of carelessness.'"
+          ],
+          "bad_examples": [
+            "He lost the first game, due to carelessness.",
+            "The concert was canceled due to rain."
+          ],
+          "good_examples": [
+            "Losses due to preventable fires can be minimized.",
+            "He lost the first game because of carelessness."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "42",
+          "rule_title": "Misuse of \"Effect\"",
+          "description": "As a noun, means 'result.' As a verb, means 'to bring about' or 'to accomplish.' Do not confuse with 'affect' ('to influence'). Vague uses of 'effect' in describing arts or fashions are poor style.",
+          "notes": [
+            "Example (verb): 'He effected a complete change in strategy' (brought about).",
+            "Incorrect: 'It effected him greatly' → 'It affected him greatly.'"
+          ],
+          "bad_examples": [
+            "This policy effected public opinion.",
+            "The painting produced a very charming effect without specifying details."
+          ],
+          "good_examples": [
+            "He effected a comprehensive policy reform. (verb)",
+            "The effect of the policy was immediate. (noun)"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "43",
+          "rule_title": "Misuse of \"Etc.\"",
+          "description": "Not to be used of persons. Means 'and the rest,' so avoid it if the reader is left uncertain about important particulars. At the end of a list introduced by 'such as' or 'for example,' 'etc.' is also incorrect.",
+          "notes": [
+            "Use it only when the omitted items are obviously similar and unimportant.",
+            "Never use 'etc.' for people (e.g., 'my aunts, uncles, etc.')."
+          ],
+          "bad_examples": [
+            "John, Mary, etc. attended the conference.",
+            "Such as apples, oranges, etc."
+          ],
+          "good_examples": [
+            "He collected old postcards, matchbooks, etc. (assuming the pattern continues with similar small items)."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "44",
+          "rule_title": "Misuse of \"Fact\"",
+          "description": "Use only for verifiable matters, not for matters of judgment or opinion. (e.g., 'Napoleon was the greatest general' is not strictly a 'fact' but an opinion.)",
+          "notes": [
+            "Facts: verifiable data (Water freezes at 0°C). Opinions: personal or debatable assessments.",
+            "Avoid 'the fact that' for padding. Be direct."
+          ],
+          "bad_examples": [
+            "The fact that Napoleon was the greatest modern general is indisputable.",
+            "The fact that the climate of California is delightful is beyond question."
+          ],
+          "good_examples": [
+            "Napoleon won many significant battles. (verifiable achievement)",
+            "Many people consider California's climate delightful. (opinion)"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "45",
+          "rule_title": "Misuse of \"Factor\"",
+          "description": "Hackneyed and often adds vagueness. Replace with more direct statements.",
+          "notes": [
+            "Examples: 'an important factor in his success' → 'He succeeded because…'",
+            "Watch for 'factor' filler in formal writing."
+          ],
+          "bad_examples": [
+            "His superior training was the great factor in his winning the match.",
+            "Heavy artillery is an increasingly important factor in deciding battles."
+          ],
+          "good_examples": [
+            "He won the match by being better trained.",
+            "Heavy artillery now plays a larger role in deciding battles."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "46",
+          "rule_title": "Misuse of \"Feature\"",
+          "description": "Hackneyed when used to mean 'an important aspect' or 'an interesting part.' Also, avoid using it as a verb in the advertising sense ('featuring brand-new deals').",
+          "notes": [
+            "Instead of 'A feature of the entertainment was…,' just describe what happened or why it was notable."
+          ],
+          "bad_examples": [
+            "A feature of the entertainment especially worthy of mention was the singing of Miss A.",
+            "The new menu features our famous pasta."
+          ],
+          "good_examples": [
+            "Miss A. performed several arias to enthusiastic applause.",
+            "The new menu offers our signature pasta."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "47",
+          "rule_title": "Misuse of \"Fix\"",
+          "description": "In American English, colloquially used for 'arrange,' 'prepare,' or 'mend.' In formal writing, restrict it to its literal meaning: to fasten or make firm/immovable.",
+          "notes": [
+            "Avoid 'fix dinner' or 'fix up the meeting' in formal contexts; use 'prepare dinner' or 'set up the meeting.'"
+          ],
+          "bad_examples": [
+            "I will fix dinner for my guests.",
+            "He fixed the meeting for 3 p.m."
+          ],
+          "good_examples": [
+            "He fixed the picture frame to the wall.",
+            "She prepared dinner for her guests."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "48",
+          "rule_title": "Misuse of \"He is a man who...\"",
+          "description": "A common redundancy. Simply write the essential statement: 'He is ambitious,' not 'He is a man who is ambitious.'",
+          "notes": [
+            "Similarly, 'Spain is a country which I have always wanted to visit' → 'I have always wanted to visit Spain.'"
+          ],
+          "bad_examples": [
+            "He is a man who is very ambitious.",
+            "Spain is a country which I have always wanted to visit."
+          ],
+          "good_examples": [
+            "He is very ambitious.",
+            "I have always wanted to visit Spain."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "49",
+          "rule_title": "Misuse of \"However\"",
+          "description": "When meaning 'nevertheless,' do not place 'however' first in the sentence or clause. Placing it first usually means 'in whatever way' or 'to whatever extent.'",
+          "notes": [
+            "For 'nevertheless' usage, place 'however' later or use an alternative structure (e.g., semicolon, separate sentence).",
+            "Correct if used as 'However you arrange it…' (meaning 'in whatever way')."
+          ],
+          "bad_examples": [
+            "However, we at last succeeded in reaching camp.",
+            "However, the weather improved eventually."
+          ],
+          "good_examples": [
+            "The roads were almost impassable. At last, however, we succeeded in reaching camp.",
+            "However you advise him, he will do as he thinks best. (meaning 'in whatever way')"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "50",
+          "rule_title": "Misuse of \"Kind of\"",
+          "description": "Not to be used as a substitute for 'rather' (before adjectives/verbs) or 'something like' (before nouns). Reserve it for its literal sense ('a type or variety of'). The same caution applies to 'sort of.'",
+          "notes": [],
+          "bad_examples": [
+            "He was kind of tired.",
+            "That's kind of interesting."
+          ],
+          "good_examples": [
+            "He was rather tired.",
+            "That kind of dog is known for its hunting skill."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "51",
+          "rule_title": "Misuse of \"Less\"",
+          "description": "Do not use for 'fewer' when referring to number. 'Less' refers to quantity, 'fewer' to number. Exception: treating a round number as a collective noun allows 'less than a hundred.'",
+          "notes": [
+            "'He had fewer men than in the previous campaign' is correct.",
+            "'His troubles are fewer than mine' means not so numerous."
+          ],
+          "bad_examples": [
+            "He had less men than in the previous campaign.",
+            "He has less days off than I do."
+          ],
+          "good_examples": [
+            "He had fewer men than in the previous campaign.",
+            "He has fewer days off than I do."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "52",
+          "rule_title": "Misuse of \"Line, along these lines\"",
+          "description": "The word 'line' (as in course of procedure or thought) is often overworked, especially in the phrase 'along these lines.' Use more direct phrasing.",
+          "notes": [
+            "E.g., 'He is studying along the line of French literature' → 'He is studying French literature.'"
+          ],
+          "bad_examples": [
+            "Mr. B. also spoke along the same lines.",
+            "I want you to think along these lines of argument."
+          ],
+          "good_examples": [
+            "Mr. B. spoke to the same effect.",
+            "He is studying French literature."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "53",
+          "rule_title": "Misuse of \"Literal, literally\"",
+          "description": "Often incorrectly used to support exaggeration or hyperbole. Use only when denoting an actual fact, not a figurative expression.",
+          "notes": [
+            "Incorrect: 'He was literally dead with fatigue.' If it's not actually true, avoid 'literally.'"
+          ],
+          "bad_examples": [
+            "A literal flood of abuse",
+            "Literally dead with fatigue"
+          ],
+          "good_examples": [
+            "A flood of abuse",
+            "He was almost dead with fatigue."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "54",
+          "rule_title": "Misuse of \"Lose out\"",
+          "description": "Meant to be more emphatic than 'lose,' but actually less so due to its commonness. Similar caution with 'try out,' 'win out,' etc., unless they are clearly idiomatic. 'Lose' alone is typically sufficient.",
+          "notes": [
+            "In formal writing, prefer the straightforward 'lose.'"
+          ],
+          "bad_examples": [
+            "He might lose out on the deal."
+          ],
+          "good_examples": [
+            "He might lose the deal."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "55",
+          "rule_title": "Misuse of \"Most\"",
+          "description": "Not to be used for 'almost.'",
+          "notes": [
+            "Examples: 'Most everybody' → 'Almost everybody,' 'Most all the time' → 'Almost all the time.'"
+          ],
+          "bad_examples": [
+            "Most everybody arrived by noon.",
+            "I spent most all the time studying."
+          ],
+          "good_examples": [
+            "Almost everybody arrived by noon.",
+            "I spent almost all the time studying."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "56",
+          "rule_title": "Misuse of \"Nature\"",
+          "description": "Often simply redundant (like 'character'). Also too vague in expressions like 'a lover of nature' or 'poems about nature' without specificity.",
+          "notes": [
+            "Specify if you mean landscapes, wildlife, the outdoors, etc."
+          ],
+          "bad_examples": [
+            "Acts of a hostile nature",
+            "He is a lover of nature."
+          ],
+          "good_examples": [
+            "Hostile acts",
+            "He loves outdoor life and wilderness hiking."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "57",
+          "rule_title": "Misuse of \"Near by\"",
+          "description": "An adverbial phrase not fully accepted in standard English. Prefer 'near' or 'near at hand.' Do not use as an adjective; use 'neighboring.'",
+          "notes": [
+            "If modifying a noun, say 'neighboring villages' rather than 'near-by villages.'"
+          ],
+          "bad_examples": [
+            "They live near by villages.",
+            "He found a near by restaurant."
+          ],
+          "good_examples": [
+            "They live in a neighboring village.",
+            "He lives near by. (informal, but usually best replaced by 'near')"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "58",
+          "rule_title": "Misuse of \"Oftentimes, ofttimes\"",
+          "description": "Archaic forms, no longer in modern use. Prefer 'often.'",
+          "notes": [
+            "Use straightforward language: 'He often visits' instead of 'Oftentimes, he visits.'"
+          ],
+          "bad_examples": [
+            "Oftentimes, he traveled abroad in the summer."
+          ],
+          "good_examples": [
+            "He often traveled abroad in the summer."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "59",
+          "rule_title": "Misuse of \"One hundred and one\"",
+          "description": "Retain the 'and' in such numbers, in accordance with longstanding English usage. The same rule applies to similar expressions (two hundred and five, etc.).",
+          "notes": [
+            "American casual usage sometimes omits 'and,' but formal usage maintains it."
+          ],
+          "bad_examples": [
+            "One hundred one reasons"
+          ],
+          "good_examples": [
+            "One hundred and one reasons"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "60",
+          "rule_title": "Misuse of \"One of the most\"",
+          "description": "Avoid beginning essays or paragraphs with this formula, as it is overused and lacks force.",
+          "notes": [
+            "For example: 'One of the most interesting developments in science…' can often be stated more directly."
+          ],
+          "bad_examples": [
+            "One of the most exciting things about 21st-century travel is the speed."
+          ],
+          "good_examples": [
+            "21st-century travel stands out for its remarkable speed."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "61",
+          "rule_title": "Misuse of \"People\"",
+          "description": "A political term implying a body of persons forming a political unit. Do not confuse it with 'the public' or use it with words of number in place of 'persons.'",
+          "notes": [
+            "If six persons are present and one leaves, how many remain? Use 'persons' for clarity in numeric contexts.",
+            "'The people supported the referendum' → political sense of 'people.'"
+          ],
+          "bad_examples": [
+            "Six people were there; one left, so five people remained. (awkward repeated usage)",
+            "The public was outraged, but the people does not mind."
+          ],
+          "good_examples": [
+            "Six persons were there; one left, so five remained.",
+            "The people supported the referendum."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "62",
+          "rule_title": "Misuse of \"Phase\"",
+          "description": "Means a stage of transition or development (e.g., 'phases of the moon'). Do not use for 'aspect' or 'topic.'",
+          "notes": [
+            "Correct: 'the next phase of negotiations.'",
+            "Incorrect: 'Another phase of the subject…' → 'Another aspect (or point) of the subject…'"
+          ],
+          "bad_examples": [
+            "Another phase of the subject is the financial impact.",
+            "They are in a critical phase of finances (meaning 'aspect')."
+          ],
+          "good_examples": [
+            "Another aspect of the subject is the financial impact.",
+            "The final phase of the project begins next month."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "63",
+          "rule_title": "Misuse of \"Possess\"",
+          "description": "Do not use as a mere substitute for 'have' or 'own.' Reserve 'possess' for contexts emphasizing ownership or an inherent quality.",
+          "notes": [
+            "E.g., 'He possessed unusual courage under fire' can be acceptable if emphasizing the trait, but often 'He had great courage' is simpler."
+          ],
+          "bad_examples": [
+            "He possessed great courage.",
+            "She possessed a large house in the countryside."
+          ],
+          "good_examples": [
+            "He had great courage.",
+            "She owned a large house in the countryside."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "64",
+          "rule_title": "Misuse of \"Respective, respectively\"",
+          "description": "Often unnecessary. Can be omitted or rephrased for clarity. Sometimes acceptable in technical or formal contexts (e.g., geometry proofs).",
+          "notes": [
+            "Example: 'Works of fiction are listed under the names of their authors' is clearer than 'their respective authors.'"
+          ],
+          "bad_examples": [
+            "The one mile and two mile runs were won by Jones and Cummings respectively."
+          ],
+          "good_examples": [
+            "The one mile run was won by Jones; the two mile run by Cummings."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "65",
+          "rule_title": "Misuse of \"So\"",
+          "description": "Avoid using 'so' as an intensifier ('so good,' 'so interesting'). Also note that 'so' introducing clauses needs careful use (see sentence structure rules).",
+          "notes": [
+            "Replace 'so nice' with 'very nice' or a stronger word: 'wonderful,' 'excellent,' etc.",
+            "When linking clauses with 'so,' watch punctuation (e.g., use a comma before so if it means 'therefore')."
+          ],
+          "bad_examples": [
+            "It was so exciting!",
+            "It was so very sad to see."
+          ],
+          "good_examples": [
+            "It was thrilling!",
+            "She found it very exciting."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "66",
+          "rule_title": "Misuse of \"Sort of\"",
+          "description": "Same caution as 'kind of.' Not a stand-in for 'rather' or 'approximately.' Use only in the literal sense of 'a type of.'",
+          "notes": [],
+          "bad_examples": [
+            "I'm sort of tired.",
+            "This is sort of a complex equation."
+          ],
+          "good_examples": [
+            "I'm rather tired.",
+            "That is a sort of hybrid fruit, halfway between a plum and an apricot."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "67",
+          "rule_title": "Misuse of \"State\"",
+          "description": "Not to be used as a mere substitute for 'say' or 'remark.' Restrict 'state' to the sense of expressing fully or clearly (e.g., 'He refused to state his objections').",
+          "notes": [
+            "If someone simply 'said' or 'remarked,' use those verbs. 'State' suggests a formal, explicit declaration."
+          ],
+          "bad_examples": [
+            "He stated that he would be late.",
+            "He stated that he was hungry."
+          ],
+          "good_examples": [
+            "He said that he would be late.",
+            "He stated his objections to the proposal clearly."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "68",
+          "rule_title": "Misuse of \"Student body\"",
+          "description": "A needless and awkward expression meaning no more than 'students.'",
+          "notes": [
+            "Examples: 'A member of the student body' → 'A student.'",
+            "'Popular with the student body' → 'Popular with the students.'"
+          ],
+          "bad_examples": [
+            "The student body passed resolutions."
+          ],
+          "good_examples": [
+            "The students passed resolutions."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "69",
+          "rule_title": "Misuse of \"System\"",
+          "description": "Frequently overused, as in 'the dormitory system,' 'the commission system of government.' Often removable without loss of meaning.",
+          "notes": [
+            "'System' sometimes indicates a set of procedures; otherwise, see if simpler phrasing is possible."
+          ],
+          "bad_examples": [
+            "Dayton has adopted the commission system of government.",
+            "The dormitory system was well maintained."
+          ],
+          "good_examples": [
+            "Dayton has adopted government by commission.",
+            "Dormitories were well maintained."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "70",
+          "rule_title": "Misuse of \"Thanking you in advance\"",
+          "description": "Implies you will not take the trouble to thank the person later. Prefer 'Thank you' and, if the favor is granted, follow up with an actual acknowledgment.",
+          "notes": [
+            "Proper courtesy suggests offering thanks after the favor is done."
+          ],
+          "bad_examples": [
+            "Thanking you in advance for your help."
+          ],
+          "good_examples": [
+            "Thank you for your help."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "71",
+          "rule_title": "Misuse of \"They\"",
+          "description": "A common inaccuracy is using a plural pronoun with a singular antecedent (e.g., 'each,' 'everybody,' 'somebody'). Traditional usage requires a singular pronoun ('he,' 'she'), though singular 'they' is increasingly accepted in modern usage. Be consistent and clear.",
+          "notes": [
+            "Examples: 'Everybody brought his lunch' or 'Everybody brought his or her lunch.'",
+            "Some style guides accept 'their' for inclusivity, but avoid confusion."
+          ],
+          "bad_examples": [
+            "Everybody brought their lunch.",
+            "Somebody left their hat on the bus.",
+            "Each of the students turned in their assignment."
+          ],
+          "good_examples": [
+            "Everybody brought his or her lunch.",
+            "Somebody left his or her hat on the bus.",
+            "Each of the students turned in his or her assignment. (Or use a plural construction if appropriate: 'All students turned in their assignments.')"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "72",
+          "rule_title": "Misuse of \"Very\"",
+          "description": "Use sparingly. Where emphasis is needed, employ stronger words rather than relying on 'very' as an intensifier.",
+          "notes": [
+            "'He was very tired' → 'He was exhausted.'",
+            "'The results were very interesting' → 'The results were fascinating.'"
+          ],
+          "bad_examples": [
+            "He was very, very tired after the race.",
+            "She was very, very excited about the news."
+          ],
+          "good_examples": [
+            "He was exhausted after the race.",
+            "She was thrilled about the news."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "73",
+          "rule_title": "Misuse of \"Viewpoint\"",
+          "description": "Prefer 'point of view.' Do not misuse 'point of view' to mean simply 'view' or 'opinion.'",
+          "notes": [
+            "When referring to someone's perspective, 'point of view' is correct. For personal 'opinions,' use a direct term like 'opinion' or 'stance.'"
+          ],
+          "bad_examples": [
+            "From his viewpoint, the project will fail.",
+            "From her viewpoint, we must wait."
+          ],
+          "good_examples": [
+            "From his point of view, the project will fail.",
+            "In her opinion, we must wait."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "74",
+          "rule_title": "Misuse of \"While\"",
+          "description": "Avoid using 'while' indiscriminately for 'and' or 'but.' 'While' properly means 'during the time that.' It can also serve as 'although' if no ambiguity arises.",
+          "notes": [
+            "For 'and' or 'but,' consider using a semicolon or separate sentence.",
+            "Use 'while' in time-related contexts or carefully as a concessive conjunction."
+          ],
+          "bad_examples": [
+            "The office is on the first floor, while the rest is for manufacturing. (meaning 'but')",
+            "I cleaned the kitchen, while he watched TV. (meaning 'but')"
+          ],
+          "good_examples": [
+            "The office is on the first floor; the rest is for manufacturing.",
+            "While I admire his energy, I wish it were employed better. (concessive usage)"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "75",
+          "rule_title": "Misuse of \"Whom\"",
+          "description": "Often incorrectly used for 'who' before 'he said' or similar expressions. If it is the subject of a following verb, use 'who.'",
+          "notes": [
+            "Correct example: 'His brother, who he said would send him money…' because 'who' is the subject of 'would send.'"
+          ],
+          "bad_examples": [
+            "His brother, whom he said would send him the money...",
+            "The candidate, whom we believed would win, lost."
+          ],
+          "good_examples": [
+            "His brother, who he said would send him the money...",
+            "The man who (that) he thought was his friend..."
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "76",
+          "rule_title": "Misuse of \"Worth while\"",
+          "description": "Overused as a vague term of approval or disapproval. Strictly applies only to actions ('Is it worth while to telegraph?'). Do not use 'worth while' before a noun ('a worth while story').",
+          "notes": [
+            "For a book or story, say 'It is worth reading' or 'It repays reading,' not 'It is worth while.'"
+          ],
+          "bad_examples": [
+            "His books are not worth while.",
+            "She wrote a worth while article."
+          ],
+          "good_examples": [
+            "His books are not worth reading.",
+            "Is it worth while to telegraph?"
+          ]
+        },
+        {
+          "main": "Strunk and White",
+          "section": "Words and Expressions Commonly Misused",
+          "rule_id": "77",
+          "rule_title": "Misuse of \"Would\"",
+          "description": "A conditional statement in the first person requires 'should,' not 'would.' After a past-tense verb, the equivalent of 'shall' is 'should,' not 'would.' For repeated or habitual actions in the past, the simple past tense is often more emphatic.",
+          "notes": [
+            "Correct: 'I should not have succeeded without his help.'",
+            "After a past-tense verb: 'He predicted we should have a surprise' (not 'would').",
+            "For habitual action: 'Once a year he visited the old mansion' (not 'he would visit')."
+          ],
+          "bad_examples": [
+            "I would not have succeeded without his help. (first-person conditional)",
+            "He predicted that we would have a surprise.",
+            "Once a year he would visit the old mansion. (habitual action)"
+          ],
+          "good_examples": [
+            "I should not have succeeded without his help.",
+            "He predicted that before long we should have a great surprise.",
+            "Once a year he visited the old mansion."
+          ]
+        }
+      ]
+      
+      
+      
+      
+      
+      
+       
+       
+      
+      
+      
+    ]

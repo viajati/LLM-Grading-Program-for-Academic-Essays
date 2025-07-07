@@ -1,0 +1,199 @@
+[
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",
+      "rule_id": "82",
+      "rule_title": "Text Section Headings",
+      "description": "IEEE Transactions articles use four levels of section headings: primary (section), secondary (subsect1), tertiary (subsect2), and quaternary (subsect3), each with specific formatting rules. Reference, Acknowledgment, and Appendix headings have special cases.",
+      "exceptions": "Reference and Acknowledgment headings are never enumerated, regardless of other heading enumeration. If there is only one Appendix, it is unnumbered and unnamed (simply 'APPENDIX'). Theorems, Proofs, and similar elements use tertiary and quaternary heading styles.",
+      "notes": "Primary headings (section) are Roman numerals, centered, in 10-pt. and 8-pt. caps (e.g., 'I. INTRODUCTION'). Secondary headings (subsect1) are capital letters with periods, flush left, italic, upper and lowercase (e.g., 'A. Formal Frameworks'). Tertiary headings (subsect2) are Arabic numerals with parentheses, indented one em, italic, upper and lowercase, run into text, ending with a colon (e.g., '1) Sophisticated Local Control:'). Quaternary headings (subsect3) are lowercase letters with parentheses, indented two ems, lowercase label with only first letter capitalized, run into text (e.g., 'a) Communication policies:'). Appendix headings use 'APPENDIX', 'APPENDIX I', or 'APPENDIX A'. In-text section references are written 'in Section II' or 'in Section II-A1' (no period in 'II-A1'). Never use the word 'Subsection'.",
+      "scope": "global",
+      "bad_examples": [
+        "Section II. A.1 Subsection Name",
+        "II.A.1. Subsection Name",
+        "Section II-A-1",
+        "subsection II-A"
+      ],
+      "good_examples": [
+        "I. INTRODUCTION",
+        "A. Formal Frameworks",
+        "1) Sophisticated Local Control: Sophisticated local control is applied when …",
+        "a) Communication policies: Policies developed to improve communication …",
+        "REFERENCES",
+        "ACKNOWLEDGMENT",
+        "APPENDIX",
+        "APPENDIX A",
+        "APPENDIX I",
+        "APPENDIX I PROOF OF THEOREM",
+        "in Section II-A1"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "93",
+      "rule_title": "Trademarks",
+      "description": "Trademark symbols (™ and ®) are no longer used in IEEE Transactions. Capitalize only the first letter of the trademark name.",
+      "exceptions": "Optionally, for the first occurrence of a trademarked product, a footnote superscript can be placed after the name, with a matching footnote that reads 'Trademarked.' or 'Registered trademark.'",
+      "notes": "Do not include ™ or ® symbols in running text. Use only plain text with an initial capital letter. Maintain consistency throughout the article.",
+      "scope": "global",
+      "bad_examples": [
+        "Microsoft® Windows®",
+        "Photoshop™ is a popular tool.",
+        "Intel® Core™ i7 processor"
+      ],
+      "good_examples": [
+        "Microsoft Windows",
+        "Photoshop is a popular tool.",
+        "Intel Core i7 processor",
+        "Photoshop¹ (with footnote: ¹Trademarked.)"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "94",
+      "rule_title": "Plurals",
+      "description": "Plurals of units of measure and calendar years follow specific formatting guidelines in IEEE style.",
+      "exceptions": "None specified.",
+      "notes": "1) Units of measure take 's' in plural (e.g., 3 mils, 3 bits/s). 2) Calendar years do not take an apostrophe before the 's' (e.g., 1990s).",
+      "scope": "global",
+      "bad_examples": [
+        "3 mil",
+        "3 bit/s",
+        "1990's"
+      ],
+      "good_examples": [
+        "3 mils",
+        "3 bits/s",
+        "1990s"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "95",
+      "rule_title": "Hyphenation Rules",
+      "description": "IEEE follows specific guidelines for hyphenation and spelling, primarily based on Merriam-Webster and internal IEEE style guides.",
+      "exceptions": "Do not use the IEEE Standards Dictionary for hyphenation guidelines; it is inconsistent for this purpose.",
+      "notes": "1) Refer to Appendix for preferred spellings and hyphenated words. 2) Use Merriam-Webster's first listed spelling. 3) Do not hyphenate most compound modifiers if they occur after the noun, even if hyphenated before the noun. 4) Ensure consistent hyphenation throughout the article.",
+      "scope": "global",
+      "bad_examples": [
+        "His boat was a 42-foot long boat.",
+        "The man was little-known.",
+        "The signal was 40Gb/s-data signal.",
+        "1990's data was analyzed."
+      ],
+      "good_examples": [
+        "His boat was 42 feet long.",
+        "He has a 42-foot-long boat.",
+        "The man was little known.",
+        "The plan was well prepared.",
+        "The signal was a 40-Gb/s data signal.",
+        "The 160-GHz MLLD was a diode in which a 40-nm-long saturable absorber was located."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "97",
+      "rule_title": "Grammar: Agreement and Parallel Structure",
+      "description": "Ensure clarity, correct subject-verb agreement, and parallel clause construction.",
+      "exceptions": "Collective nouns like 'data' are always plural ('data were'), and 'series' with 'a' is singular ('a series of tests was run').",
+      "notes": "Use correct number and agreement: 'A number of samples were taken', 'Three volts were applied'. Use 'all of' before pronouns and singular nouns. Maintain parallel construction in lists and compound sentences.",
+      "scope": "global",
+      "bad_examples": [
+        "A number of samples was taken.",
+        "The data was collected.",
+        "A series of tests were run."
+      ],
+      "good_examples": [
+        "A number of samples were taken.",
+        "The data were collected.",
+        "A series of tests was run.",
+        "Three volts were applied.",
+        "All of these are correct."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "111",
+      "rule_title": "Dates",
+      "description": "Use the international date format in all magazine text, with the day preceding the month and the month spelled out. Do not apply this format to references (follow IEEE Reference Style for references).",
+      "exceptions": "References should continue to follow standard IEEE Reference Style and not the international date format.",
+      "notes": "Always spell out the month. For date ranges, use an en dash. Examples include single days, ranges within a month, and ranges across months and years.",
+      "scope": "global",
+      "bad_examples": [
+        "June 4, 2002",
+        "October 23-31, 2019",
+        "Nov. 3, 2021–Dec. 4, 2021"
+      ],
+      "good_examples": [
+        "4 June 2002",
+        "23–31 October 2019",
+        "3 November 2021–4 December 2021"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "112",
+      "rule_title": "Percentages and Decimals",
+      "description": "Use the number followed by the percent sign (%) for percentages. In lists and ranges, repeat the percent sign. Handle decimals carefully: omit leading zeros where not needed for clarity, and do not include trailing zeros after the decimal.",
+      "exceptions": "None specified.",
+      "notes": "Examples include 'Only 2% of the transformers failed the test.', 'The students made up 20%–30% of the population.' Decimal examples: '.25', '0.8'.",
+      "scope": "global",
+      "bad_examples": [
+        "Only two percent of the transformers failed.",
+        "The students made up 20-30 percent of the population.",
+        "0.250",
+        ".80"
+      ],
+      "good_examples": [
+        "Only 2% of the transformers failed the test.",
+        "The students made up 20%–30% of the population.",
+        ".25",
+        "0.8"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "115",
+      "rule_title": "Equation Numbering",
+      "description": "Equations should be numbered consecutively, with numbers appearing flush right on the same line as the last line of the equation. Numbers should not repeat or be missing.",
+      "exceptions": "None specified.",
+      "notes": "Equation numbers are always right-aligned and sequential. Each displayed equation should have a unique number unless a continuation of the same expression. Avoid skipping or repeating numbers.",
+      "scope": "global",
+      "bad_examples": [
+        "Equation numbering starts at (2), missing (1).",
+        "Equations numbered (1), (1), (2) (repeated number).",
+        "Equation (1): (number not right-aligned)."
+      ],
+      "good_examples": [
+        "Each equation numbered sequentially: (1), (2), (3), ...",
+        "Equation numbers placed flush right: x + y = z  (1)"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "116",
+      "rule_title": "Displayed Equations Formatting",
+      "description": "Displayed equations follow standard formatting where all variables are italic, but function names, abbreviations, units, and words are Roman. Superscripts and subscripts follow these same rules.",
+      "exceptions": "Single-letter superscripts and subscripts may be italicized unless inconsistent with similar terms.",
+      "notes": "Italic for variables. Roman for units, abbreviations, and full words. Superscripts/subscripts: italic if variables, Roman if word abbreviations (e.g., 'in', 'out'). Maintain consistency within an article.",
+      "scope": "global",
+      "bad_examples": [
+        "P = IV (with I and V in Roman).",
+        "x_out (italic 'out').",
+        "Rload (italic 'load')."
+      ],
+      "good_examples": [
+        "P = IV (with I and V italic).",
+        "xₒᵤₜ (Roman 'out' subscript).",
+        "Rₗₒₐd (Roman 'load' subscript)."
+      ]
+    }
+]

@@ -1,0 +1,140 @@
+[
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",   
+      "rule_id": "78",
+      "rule_title": "Abstract Requirements",
+      "description": "Every published article must contain an Abstract. The Abstract must be a single paragraph and serve as a stand-alone summary of the article’s contents.",
+      "exceptions": "Abstracts must not contain numbered mathematical equations, numbered reference citations, or footnotes.",
+      "notes": "To ensure effective indexing in IEEEXplore and services like Compendex, INSPEC, Medline, ProQuest, and Web of Science, the Abstract must be an accurate summary of the article. Additionally, variables should appear in lightface italic, while numbers and units remain bold.",
+      "scope": "section-specific",
+      "applies to": "abstract.txt",
+      "bad_examples": [
+        "The paper discusses a novel approach to AI. [1]",
+        "This study analyzes equation (3) and its implications."
+      ],
+      "good_examples": [
+        "This paper presents a novel approach to AI, improving efficiency and accuracy in real-world applications.",
+        "The proposed method demonstrates significant advancements in signal processing, as verified by experimental results."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",   
+      "rule_id": "79",
+      "rule_title": "Index Terms Requirements",
+      "description": "All articles must contain Index Terms. These are keywords provided by the authors and serve to categorize the article's content.",
+      "exceptions": "None specified, but acronyms should be spelled out before the acronym in parentheses.",
+      "notes": "Index Terms must appear in alphabetical order as the final paragraph of the Abstract section. Capitalize only the first word, unless other words are proper nouns or capitalized in text. Acronyms must be defined when first used in the list.",
+      "scope": "global",
+      "bad_examples": [
+        "Index Terms—CASE, Abstraction, data model, ISO reference model",
+        "Index Terms—abstraction, Computer-Aided System Engineering (CASE), Data Model"
+      ],
+      "good_examples": [
+        "Index Terms—Abstraction, computer-aided system engineering (CASE), conceptual schema, data model, entity type hierarchy, ISO reference model, layered architecture meta model, reverse engineering"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",   
+      "rule_id": "80",
+      "rule_title": "Note to Practitioners",
+      "description": "A Note to Practitioners follows the Abstract and provides practical implications or insights for professionals. It may contain more than one paragraph.",
+      "exceptions": "None specified.",
+      "notes": "The Note to Practitioners is formatted in the same style as the Abstract and is separated from the Abstract by a line space.",
+      "scope": "section-specific",
+      "applies to": "abstract.txt",
+      "bad_examples": [
+        "Note to Practitioners: This paper may be useful.",
+        "Note to Practitioners - CASE, Abstraction, data model."
+      ],
+      "good_examples": [
+        "Note to Practitioners—Abstraction, computer-aided system engineering (CASE), conceptual schema, data model, entity type hierarchy, ISO reference model, layered architectural meta model."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "91",
+      "rule_title": "Acronyms",
+      "description": "Define acronyms the first time they appear in both the Abstract and the body of the article. Acronyms should be written out first as part of a sentence, followed by the acronym in parentheses.",
+      "exceptions": "Acronyms mentioned in the Nomenclature do not need to be defined again in the text. Some widely used terms are listed in the Common Acronyms and Abbreviations list and still require definition unless noted otherwise.",
+      "notes": "Use indefinite articles according to the sound of the first letter (e.g., 'an FCC regulation', 'a BRI'). Plural forms of acronyms do **not** use an apostrophe (e.g., 'FETs', not 'FET's').",
+      "scope": "section-specific",
+      "applies to": "abstract.txt",
+      "bad_examples": [
+        "FET's are commonly used in circuits.",
+        "This system follows a FCC guideline.",
+        "Radar (RADAR) systems are used for detection."
+      ],
+      "good_examples": [
+        "Field-effect transistor (FET) is widely used in analog circuits. Several FETs were tested.",
+        "This system follows an FCC guideline.",
+        "Radar systems are used for detection (RADAR)."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "93",
+      "rule_title": "Trademarks",
+      "description": "Trademark symbols (™ and ®) are no longer used in IEEE Transactions. Capitalize only the first letter of the trademark name.",
+      "exceptions": "Optionally, for the first occurrence of a trademarked product, a footnote superscript can be placed after the name, with a matching footnote that reads 'Trademarked.' or 'Registered trademark.'",
+      "notes": "Do not include ™ or ® symbols in running text. Use only plain text with an initial capital letter. Maintain consistency throughout the article.",
+      "scope": "global",
+      "bad_examples": [
+        "Microsoft® Windows®",
+        "Photoshop™ is a popular tool.",
+        "Intel® Core™ i7 processor"
+      ],
+      "good_examples": [
+        "Microsoft Windows",
+        "Photoshop is a popular tool.",
+        "Intel Core i7 processor",
+        "Photoshop¹ (with footnote: ¹Trademarked.)"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "111",
+      "rule_title": "Dates",
+      "description": "Use the international date format in all magazine text, with the day preceding the month and the month spelled out. Do not apply this format to references (follow IEEE Reference Style for references).",
+      "exceptions": "References should continue to follow standard IEEE Reference Style and not the international date format.",
+      "notes": "Always spell out the month. For date ranges, use an en dash. Examples include single days, ranges within a month, and ranges across months and years.",
+      "scope": "global",
+      "bad_examples": [
+        "June 4, 2002",
+        "October 23-31, 2019",
+        "Nov. 3, 2021–Dec. 4, 2021"
+      ],
+      "good_examples": [
+        "4 June 2002",
+        "23–31 October 2019",
+        "3 November 2021–4 December 2021"
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "112",
+      "rule_title": "Percentages and Decimals",
+      "description": "Use the number followed by the percent sign (%) for percentages. In lists and ranges, repeat the percent sign. Handle decimals carefully: omit leading zeros where not needed for clarity, and do not include trailing zeros after the decimal.",
+      "exceptions": "None specified.",
+      "notes": "Examples include 'Only 2% of the transformers failed the test.', 'The students made up 20%–30% of the population.' Decimal examples: '.25', '0.8'.",
+      "scope": "global",
+      "bad_examples": [
+        "Only two percent of the transformers failed.",
+        "The students made up 20-30 percent of the population.",
+        "0.250",
+        ".80"
+      ],
+      "good_examples": [
+        "Only 2% of the transformers failed the test.",
+        "The students made up 20%–30% of the population.",
+        ".25",
+        "0.8"
+      ]
+    }
+]

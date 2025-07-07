@@ -1,0 +1,32 @@
+## Strunk & White Feedback — Technical_Approach
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The word "only" is redundant when used with "intermittently." "Intermittently" already implies that activation is not continuous, thus it "only" occurs at certain times.
+– Suggestion: Remove "only." "Battery life is extended using duty-cycled sampling, which activates sensors intermittently."
+– Severity: 🟨 Style
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The sentence uses the passive voice ("is extended") where the active voice would be clearer and more direct. The agent performing the action (duty-cycled sampling) is presented as a prepositional phrase rather than the subject of the verb.
+– Suggestion: “Duty-cycled sampling extends battery life, and it only activates sensors intermittently.”
+– Severity: 🟨 Style
+
+Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+– Rule: **Avoid a succession of loose sentences**
+– Why it’s wrong: This sentence, along with the preceding and following sentences, is structured as a loose sentence (main clause first, followed by modifiers). A succession of such sentences can lead to a monotonous rhythm and less varied emphasis in the prose.
+– Suggestion: To improve flow and vary sentence structure, consider rephrasing one or more sentences. For example, this sentence could be rephrased as: "By using duty-cycled sampling, which only activates sensors intermittently, battery life is extended."
+– Severity: 🟨 Style
+– Reason for removal: The "Use the active voice" rule provides a more fundamental and impactful structural improvement to the sentence, making it clearer and more direct. This improvement also inherently varies the sentence structure, thus addressing the spirit of "avoiding loose sentences" more effectively for this specific instance. The "loose sentences" rule is more about overall paragraph rhythm, and its suggested fix here is less impactful than the active voice change.
+
+Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The sentence describes two primary functions/components of the device but presents them in non-parallel grammatical structures. "to measure pulse" is an infinitive phrase, while "combined with accelerometers for activity tracking" is a participial phrase. For coordinate ideas (the two ways the device functions), a consistent grammatical form should be used.
+– Suggestion: "The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity." OR "The device uses photoplethysmography (PPG) for pulse measurement and accelerometers for activity tracking."
+– Severity: 🟨 Style
+
+Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: This sentence uses past tense ("applied"), while the subsequent sentences in this section describe the device's current functionality using present tense ("uses," "is extended," "activates"). For consistency in a summary of the technical approach, a single tense should be maintained throughout the section.
+– Suggestion: Consider rephrasing this sentence to align with the present tense used for the device's description, e.g., "A hybrid filtering algorithm *is applied* to remove noise from motion artifacts." Alternatively, if the focus is on the development process, ensure all sentences use past tense.
+– Severity: 🟨 Style

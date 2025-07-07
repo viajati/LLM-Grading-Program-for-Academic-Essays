@@ -1,0 +1,147 @@
+🔸 Sentence: Not only that, but VR requires a strong internet connection to run smoothly, which can limit its use.
+🟥 Grammar: Subject-verb agreement (singular subject "VR" requires singular verb "requires"); missing indefinite article "a" before "strong internet connection"; "use" (singular) is more appropriate than "uses" in this general context.
+🟥 Style: ✍️ [Strunk and White] → [Place a comma before 'and' or 'but' introducing an independent clause]: This is a critical grammatical error (comma splice).
+🟨 Style: 📐 [IEEE] → Rules of Grammar: Possessives, Commas, Parentheses, and Clauses (Nonrestrictive Clause): The clause should be set off with commas.
+
+🔸 Sentence: In communication, its ability to simulate presence make it unique. However, the adoption has been slow due to cost, complexity, and lack of standardized platforms.
+🟥 Style: ✍️ [Strunk and White] → [Place a comma before 'and' or 'but' introducing an independent clause]: This is a critical grammatical error (comma splice).
+
+🔸 Sentence: Battery life is limited, and some users feel dizzy after short use.
+🟥 Style: ✍️ [Strunk and White] → [Do not join independent clauses solely by a comma]: This is a critical grammatical error (comma splice).
+
+🔸 Sentence: Also, different platform are not compatible with each other. Not only that, but VR require strong internet connection to run smoothly, which can limit its uses.
+🟨 Style: ✍️ [Strunk and White] → [Do not break sentences in two]: Combining the sentences significantly improves flow and clarity.
+
+🔸 Sentence: It allows for eye contact simulation, spatial audio and gesture recognition.
+🟥 Grammar: Spelling error ("spacial" should be "spatial").
+🟩 Style: ✍️ [Strunk and White] → [Use a comma after each term in a series of three or more with a single conjunction]: While minor, the missing comma slightly impairs readability.
+
+🔸 Sentence: Also, different platform are not compatible with each other. Not only that, but VR require strong internet connection to run smoothly, which can limit its uses.
+🟨 Style: ✍️ [Strunk and White] → [Do not break sentences in two]: Combining the sentences significantly improves flow and clarity.
+
+🔸 Sentence: In communication, its ability to simulate presence makes it unique.
+🟥 Grammar: Subject-verb agreement (singular subject "ability" requires singular verb "makes").
+🟨 Style: 📐 [IEEE] → Acronyms: VR is used implicitly and should be explicitly stated.
+
+🔸 Sentence: For instance, students can attend classes virtually and feel like they are physically present.
+🟨 Style: 📐 [IEEE] → Acronyms: "Virtually" is ambiguous without prior VR definition.
+
+🔸 Sentence: The results show that team cohesion increased by 17%.
+🟥 Grammar: "Results" (plural) is more common for findings from a study; "showed" (past tense) is appropriate for a completed study.
+🟨 Style: 📐 [IEEE] → Hyphenation Rules: Consistency in compound noun usage should be checked.
+🟨 Style: 📐 [IEEE] → Percentages and Decimals: The sentence does not follow consistent formatting when writing about percentage increase.
+🟨 Style: 📐 [IEEE] → Rules of Grammar: Possessives, Commas, Parentheses, and Clauses (Sentence Structure): The sentence could benefit from improved clarity and flow.
+🟨 Style: 📐 [IEEE] → Words Often Confused (Affect vs. Effect): "Effect" would be more precise.
+
+🔸 Sentence: It allows for eye contact simulation, spatial audio, and gesture recognition.
+🟥 Grammar: Spelling error ("spacial" should be "spatial").
+🟨 Style: 📐 [IEEE] → Hyphenation Rules: "Eye contact simulation" should be hyphenated.
+🟨 Style: 📐 [IEEE] → Grammar: Agreement and Parallel Structure: The parallel structure could be improved.
+🟨 Style: 📐 [IEEE] → Rules of Grammar: Possessives, Commas, Parentheses, and Clauses (Serial comma): The sentence is missing a serial comma.
+
+🔸 Sentence: There are still issues with using VR. Battery life is limited, and some users feel dizzy after short uses.
+🟨 Style: ✍️ [Strunk and White] → [Do not break sentences in two]: Combining the sentences improves flow and conciseness.
+
+🔸 Sentence: Also, different platforms are not compatible with each other.
+🟥 Grammar: Plural noun "platforms" needed for "different".
+🟨 Style: 📐 [IEEE] → Hyphenation Rules: The phrasing is awkward and could be improved.
+
+🔸 Sentence: Virtual reality has been widely considered as a breakthrough technology in various industries.
+🟥 Grammar: "Considered" does not typically require "as" when followed by a noun phrase describing the role or identity.
+🟨 Style: ✍️ [Strunk and White] → [Use the active voice]: Using the active voice makes the sentence more direct and impactful.
+🟨 Style: 📐 [IEEE] → Introduction Formatting (Initial Cap / Drop Cap): The formatting violates IEEE standards.
+
+🔸 Sentence: It has been shown that such presence can help focus and collaboration.
+🟥 Grammar: Modal verb "can" is followed by the base form of the verb ("help," not "helps").
+🟨 Style: ✍️ [Strunk and White] → [Use the active voice]: Using the active voice makes the sentence more direct and impactful.
+
+🔸 Sentence: A study was conducted by Acme Corp. to analyze how their remote teams perform using VR instead of Zoom.
+🟨 Style: ✍️ [Strunk and White] → [Use the active voice]: The active voice is more direct and emphasizes the actor.
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+🟨 Style: 📐 [IEEE] → Acronyms: VR is undefined.
+🟨 Style: 📐 [IEEE] → Capitalization: "Zoom" capitalization is debatable and should be consistent.
+🟨 Style: 📐 [IEEE] → Hyphenation and Compound Words: "Remote teams" could be hyphenated for clarity.
+
+🔸 Sentence: There are still issues with using VR.
+🟨 Style: ✍️ [Strunk and White] → [Put statements in positive form] and [Omit needless words]: Both suggestions significantly improve the sentence's clarity and conciseness.
+🟨 Style: 📐 [IEEE] → Acronyms: VR is undefined.
+🟨 Style: 📐 [IEEE] → Words Often Confused (Amount vs. Number): "Issues" are countable.
+
+🔸 Sentence: Battery life is limited, and some users feel dizzy after short uses. Also, different platform are not compatible with each other.
+🟨 Style: ✍️ [Strunk and White] → [Put statements in positive form]: This improves clarity and style.
+🟨 Style: 📐 [IEEE] → Grammar: Agreement and Parallel Structure: The sentences are not parallel.
+
+🔸 Sentence: Virtual reality has become a tool which people used for gaming and simulation, but nowadays it's becoming popular in communication.
+🟥 Grammar: Corrected the tense of "used" to "have used" to align with "has become" and the ongoing nature of the traditional use. Changed "which" to "that" for common usage with restrictive clauses.
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+🟨 Style: 📐 [IEEE] → Use of En Dash, Em Dash, and Two-Em Dash: "And" should be replaced with an en dash.
+
+🔸 Sentence: These environments allow individuals to feel more connected, but it is not without challenges.
+🟥 Grammar: Plural noun "environments" needed for "These"; pronoun "they" needed to agree with "environments".
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+
+🔸 Sentence: While VR enhances presence and engagement, it also introduces technical barriers and accessibility concerns.
+🟥 Grammar: Subject-verb agreement (singular subject "VR" requires singular verbs "enhances" and "introduces").
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+🟨 Style: ✍️ [Strunk and White] → [Misuse of "While"]: Using a more precise conjunction improves clarity and flow.
+
+🔸 Sentence: The advantage of using VR to communicate are numerous.
+🟥 Grammar: Plural noun "advantages" needed to agree with the plural verb "are" and the adjective "numerous".
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+🟨 Style: 📐 [IEEE] → Words Often Confused (Affect vs. Effect): "Effects" would be a more precise word choice.
+
+🔸 Sentence: While it is not perfect, it certainly shows promise for the future of communication.
+🟨 Style: ✍️ [Strunk and White] → [Omit needless words]: This improves conciseness.
+🟨 Style: 📐 [IEEE] → Capitalization: "Promise" is unnecessarily capitalized.
+🟨 Style: 📐 [IEEE] → Rules of Grammar: Possessives, Commas, Parentheses, and Clauses (Comma Splice): This is a comma splice.
+
+🔸 Sentence: There are still issues with using VR. Battery life is limited, and some users feel dizzy after short uses. Also, different platform are not compatible with each other. Not only that, but VR require strong internet connection to run smoothly, which can limit its uses.
+🟨 Style: ✍️ [Strunk and White] → [Avoid a succession of loose sentences]: This significantly improves the flow and organization of the information.
+🟨 Style: ✍️ [Strunk and White] → [Express co-ordinate ideas in similar form]: Using parallel structure significantly improves clarity and flow.
+
+🔸 Sentence: It allows eye contact simulation, spacial audio, and gesture recognition. For instance, students can attend classes virtually and feel like they're physically present. It has been shown that such presence can helps focus and collaboration.
+🟨 Style: ✍️ [Strunk and White] → [Avoid a succession of loose sentences]: This significantly improves the flow and organization of the information.
+
+🔸 Sentence: A study was conducted by Acme Corp. to analyze how their remote teams perform using VR instead of Zoom. The result shows that team cohesion increased by 17%. However, the setup time and training required were significantly more than traditional tools.
+🟨 Style: ✍️ [Strunk and White] → [In summaries, keep to one tense]: Maintaining consistent tense improves readability.
+🟨 Style: 📐 [IEEE] → Acronyms: VR is undefined.
+🟨 Style: 📐 [IEEE] → Grammar: Agreement and Parallel Structure: The sentence lacks parallel structure.
+🟨 Style: 📐 [IEEE] → Hyphenation and Compound Words: "Setup time" should be hyphenated.
+
+🔸 Sentence: However, the adoption has been slow due to cost, complexity, and a lack of standardized platforms.
+🟨 Style: ✍️ [Strunk and White] → [Misuse of "Due to"]: Using "because of" is clearer and more precise.
+🟨 Style: ✍️ [Strunk and White] → [Misuse of "However"]: Rephrasing improves the flow and clarity of the paragraph.
+
+🔸 Sentence: People are using VR to talk to one another in immersive environments.
+🟥 Grammar: Subject-verb agreement (plural subject "People" requires plural verb "are").
+🟨 Style: 📐 [IEEE] → Acronyms: The acronym VR is undefined.
+
+🔸 Sentence: Keywords: Virtual Reality, Communication, Remote Teams
+🟨 Style: 📐 [IEEE] → Index Terms Requirements: Keywords are not alphabetized, formatted, or capitalized correctly.
+
+🔸 Sentence: The author thanks Dr. Lee and the Department of Communication Technology at the National University of Science and Tech for supporting this project.
+🟨 Style: 📐 [IEEE] → Acknowledgment Formatting: The sentence uses first-person style and incorrect capitalization.
+
+🔸 Sentence: However, the setup time and training required were significantly more than with traditional tools.
+🟨 Style: 📐 [IEEE] → Hyphenation Rules: "Setup time" should be hyphenated.
+
+🔸 Sentence: pp. 23-29
+🟨 Style: 📐 [IEEE] → Use of En Dash, Em Dash, and Two-Em Dash: Page ranges should use an en dash.
+
+🔸 Sentence: vol. 7, pp. 23-29, 2021
+🟨 Style: 📐 [IEEE] → Use of En Dash, Em Dash, and Two-Em Dash: Page ranges should use an en dash.
+
+🔸 Sentence: For instance, Students can attend classes virtually and feel like they are physically present.
+🟨 Style: 📐 [IEEE] → Capitalization: "Students" is unnecessarily capitalized.
+
+🔸 Sentence: VR requires a strong internet connection to run smoothly, which can limit its use.
+🟨 Style: 📐 [IEEE] → Hyphenation Consistency and Standards: "Internet connection" should be hyphenated for clarity.
+
+🔸 Sentence: This paper investigate the effect of virtual reality (VR) technology on modern communication.
+🟥 Grammar: Subject-verb agreement (singular subject "paper" requires singular verb "investigates").
+
+🔸 Sentence: In this paper, we discuss both the benefit and drawback of using VR in professional settings.
+🟥 Grammar: Plural nouns "benefits" and "drawbacks" are more appropriate when discussing multiple aspects.
+
+🔸 Sentence: VR can be a useful communication tool, but only if the barriers to entry is reduced.
+🟥 Grammar: Subject-verb agreement (plural subject "barriers" requires plural verb "are").

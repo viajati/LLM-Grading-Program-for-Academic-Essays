@@ -1,0 +1,11 @@
+Sentence: “Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: A comma is missing before the coordinating conjunction "but" which connects two independent clauses ("Wearables began as consumer electronics focused on fitness" and "[Wearables] have since evolved to include medical-grade sensors").
+– Suggestion: “Wearables began as consumer electronics focused on fitness, but have since evolved to include medical-grade sensors.”
+– Severity: 🟨 Style
+
+Sentence: “II. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings. Background”
+– Rule: **Text Section Headings**
+– Why it’s wrong: Primary section headings should be concise labels, typically one or two words, in all capital letters, and should not contain full sentences or descriptive text. This heading incorrectly combines a Roman numeral with a descriptive sentence and the actual section title.
+– Suggestion: The heading should be "II. BACKGROUND". The sentence "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings." should be moved to the content of the section.
+– Severity: 🟥 Critical

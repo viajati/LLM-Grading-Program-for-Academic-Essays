@@ -1,0 +1,59 @@
+- 🔍 Abstract:
+  ✘ Original: Smart wearable devices has become increasingly prevalent in modern society.
+  ✅ Corrected: Smart wearable devices have become increasingly prevalent in modern society.
+  💡 Issue: Subject-verb agreement. "Devices" is plural, so "have" is required.
+
+- 🔍 Abstract:
+  ✘ Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+  ✅ Corrected: The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
+  💡 Issue: Subject-verb agreement ("results" is plural, so "show"; "challenges" is plural, so "remain"). Also, improved word order for "also".
+
+- 🔍 I. Introduction:
+  ✘ Original: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities
+  ✅ Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities
+  💡 Issue: Subject-verb agreement. "Devices" is plural, so "offer" is required.
+
+- 🔍 I. Introduction:
+  ✘ Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+  ✅ Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
+  💡 Issue: Parallelism. All verbs in the series ("cover," "propose," "discuss") should be in the same grammatical form.
+
+- 🔍 II. Background:
+  ✘ Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+  ✅ Corrected: Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+  💡 Issue: Subject-verb agreement. "Studies" is plural, so "have" is required.
+
+- 🔍 IV. System Overview:
+  ✘ Original: Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+  ✅ Corrected: Data is encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.
+  💡 Issue: Consistency in treating "data" as a singular mass noun, which is common in technical writing and implied by "Data was collected" later in the essay.
+
+- 🔍 IV. System Overview:
+  ✘ Original: The system aim to provide real-time alerts while minimizing energy usage.
+  ✅ Corrected: The system aims to provide real-time alerts while minimizing energy usage.
+  💡 Issue: Subject-verb agreement. "System" is singular, so "aims" is required.
+
+- 🔍 V. Technical Approach:
+  ✘ Original: The device use photoplethysmography (PPG) to measure pulse
+  ✅ Corrected: The device uses photoplethysmography (PPG) to measure pulse
+  💡 Issue: Subject-verb agreement. "Device" is singular, so "uses" is required.
+
+- 🔍 VIII. Discussion:
+  ✘ Original: The device lacks capability for ECG-level diagnostics.
+  ✅ Corrected: The device lacks the capability for ECG-level diagnostics.
+  💡 Issue: Missing definite article. "The" is needed for natural phrasing when referring to a specific capability.
+
+- 🔍 IX. Conclusions:
+  ✘ Original: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.
+  ✅ Corrected: Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention.
+  💡 Issue: Noun form and subject-verb agreement. "Wearable technology" is typically treated as a singular concept or field.
+
+- 🔍 IX. Conclusions:
+  ✘ Original: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+  ✅ Corrected: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+  💡 Issue: Subject-verb agreement. "Issues" is plural, so "need" is required.
+
+- 🔍 X. Acknowledgement:
+  ✘ Original: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
+  ✅ Corrected: We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.
+  💡 Issue: Preposition usage. "Support for" and "funding for" are more idiomatic than "support on" and "funding of" in this context.

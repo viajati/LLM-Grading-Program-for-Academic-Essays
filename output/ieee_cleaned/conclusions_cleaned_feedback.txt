@@ -1,0 +1,11 @@
+Sentence: “However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Conclusions”
+– Rule: **Capitalization**
+– Why it’s wrong: The word "Conclusions" is a generic term and should not be capitalized when used as a common noun within a sentence. While "Conclusions" would be capitalized if it were a section heading (e.g., "IX. Conclusions"), its placement at the end of this sentence suggests it's being used as a generic noun.
+– Suggestion: Change "Conclusions" to "conclusions".
+– Severity: 🟨 Style
+
+Sentence: “IX. However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Conclusions”
+– Rule: **Text Section Headings**
+– Why it’s wrong: A primary section heading should consist solely of the Roman numeral and the heading title (e.g., "IX. CONCLUSIONS"). It should not include a full sentence of descriptive text or content within the heading itself. The descriptive text belongs in the body of the section.
+– Suggestion: The heading should be "IX. CONCLUSIONS". The sentence "However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible." should be placed as the first sentence of the content within the Conclusions section, not as part of the heading.
+– Severity: 🟥 Critical

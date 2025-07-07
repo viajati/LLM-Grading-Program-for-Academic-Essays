@@ -1,0 +1,114 @@
+## Strunk & White Feedback — References
+
+No violations of **Put statements in positive form**.
+
+No violations of **Omit needless words**.
+
+No violations of **Avoid a succession of loose sentences**.
+
+No violations of **Express co-ordinate ideas in similar form**.
+
+No violations of **Keep related words together**.
+
+No violations of **Misuse of "Worth while"**.
+
+No violations of **Misuse of "Would"**.
+
+No violations of **Use the active voice**.
+
+No violations of **In summaries, keep to one tense**.
+
+No violations of **Place the emphatic words of a sentence at the end**.
+
+No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
+
+No violations of **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**. The provided text is a reference entry, not a prose paragraph, and therefore the rule regarding topic sentences does not apply.
+
+No violations of **Do not break sentences in two**.
+
+No violations of **A participial phrase at the beginning of a sentence must refer to the grammatical subject**.
+
+No violations of **Divide words at line-ends in accordance with their formation and pronunciation**.
+
+No violations of **Form the possessive singular of nouns with 's**.
+
+No violations of **Use a comma after each term in a series of three or more with a single conjunction**.
+
+No violations of **Enclose parenthetic expressions between commas**.
+
+No violations of **Place a comma before 'and' or 'but' introducing an independent clause**.
+
+No violations of **Do not join independent clauses solely by a comma**.
+
+No violations of **Proper Headings**.
+
+No violations of **Proper use of Numerals**.
+
+No violations of **Proper Use of Parentheses**.
+
+No violations of **References**.
+
+No violations of **Titles**.
+
+No violations of **Misuse of "Certainly"**.
+
+No violations of **Misuse of "Claim" (verb)**.
+
+No violations of **Misuse of "Compare"**.
+
+No violations of **Misuse of "Consider"**.
+
+No violations of **Misuse of "Dependable"**.
+
+No violations of **Misuse of "Effect"**.
+
+No violations of **Misuse of "One of the most"**.
+
+No violations of **Misuse of "People"**.
+
+No violations of **Misuse of "Phase"**.
+
+No violations of **Misuse of "Possess"**.
+
+No violations of **Misuse of "Respective, respectively"**.
+
+No violations of **Misuse of "So"**.
+
+No violations of **Misuse of "Sort of"**.
+
+No violations of **Misuse of "State"**.
+
+No violations of **Misuse of "Student body"**.
+
+No violations of **Misuse of "System"**.
+
+No violations of **Misuse of "Thanking you in advance"**.
+
+No violations of **Misuse of "They"**.
+
+No violations of **Misuse of "Very"**.
+
+No violations of **Misuse of "Viewpoint"**.
+
+No violations of **Misuse of "While"**.
+
+No violations of **Misuse of "Whom"**.
+
+No violations of **Misuse of "Worth while"**.
+
+No violations of **Misuse of "Would"**.
+
+No violations of **Express co-ordinate ideas in similar form**.
+
+No violations of **Misuse of "As to whether"**.
+
+No violations of **Misuse of "Factor"**.
+
+No violations of **Misuse of "Fix"**.
+
+No violations of **Misuse of "He is a man who..."**.
+
+No violations of **Misuse of "However"**.
+
+No violations of **Misuse of "Literal, literally"**.
+

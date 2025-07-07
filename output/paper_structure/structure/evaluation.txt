@@ -1,0 +1,3 @@
+- Status: Present
+- Heading: VII. Evaluation
+- Content: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours). User feedback was collected through questionnaires. Many reported high satisfaction but some complained about strap discomfort. Our results demonstrate feasibility for short-term health monitoring.

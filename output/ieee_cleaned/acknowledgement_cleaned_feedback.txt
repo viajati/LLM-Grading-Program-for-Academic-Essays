@@ -1,0 +1,23 @@
+Sentence: “X. Acknowledgement”
+– Rule: **Acknowledgment Formatting**
+– Why it’s wrong: The section heading "X. Acknowledgement" violates the rule that the heading should be 'ACKNOWLEDGMENT' (singular, without 'e') and in all caps. The Roman numeral 'X.' is also not standard for this section's heading.
+– Suggestion: Change the heading to 'ACKNOWLEDGMENT'.
+– Severity: 🟨 Style
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Acknowledgment Formatting**
+– Why it’s wrong: The sentence uses first-person plural ("We thank") instead of the required third person.
+– Suggestion: Rewrite the sentence in the third person, e.g., "The authors thank Dr. M. Lin for her support for the prototype validation..."
+– Severity: 🟨 Style
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Acknowledgment Formatting**
+– Why it’s wrong: Financial support ("the National Science Council for providing partial funding for the hardware components") is included in the main body of the Acknowledgement section. According to the rule, financial support acknowledgments should go into the first footnote/author affiliation.
+– Suggestion: Move the financial support acknowledgment to the first footnote/author affiliation.
+– Severity: 🟨 Style
+
+Sentence: “We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.”
+– Rule: **Acknowledgment Formatting**
+– Why it’s wrong: The name "Mei Lin" is cited as a full name rather than first initial and last name.
+– Suggestion: Change "Dr. Mei Lin" to "Dr. M. Lin".
+– Severity: 🟨 Style

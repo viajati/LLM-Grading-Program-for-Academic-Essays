@@ -1,0 +1,48 @@
+## IEEE Feedback — Technical_Approach
+
+No violations of **Spelling (American English Standards)**.
+
+No violations of **Plurals**.
+
+No violations of **Hyphenation Rules**.
+
+No violations of **Use of En Dash, Em Dash, and Two-Em Dash**.
+
+No violations of **Grammar: Agreement and Parallel Structure**.
+
+No violations of **Contractions in Technical Writing**.
+
+No violations of **Capitalization**.
+
+Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts.”
+– Rule: **Hyphenation Consistency and Standards**
+– Why it’s wrong: The compound modifier "hybrid filtering" precedes the noun "algorithm" and should be hyphenated to form a single conceptual unit describing the type of algorithm.
+– Suggestion: Change "hybrid filtering algorithm" to "hybrid-filtering algorithm".
+– Severity: 🟨 Style improvement
+
+No violations of **Ranges With Units**.
+
+No violations of **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**.
+
+No violations of **Hyphenation and Compound Words**.
+
+No violations of **Words Often Confused**.
+
+No violations of **Text Section Headings**.
+
+No violations of **Text Equations Numbering**.
+
+No violations of **Trademarks**.
+
+No violations of **Plurals**.
+
+No violations of **Dates**.
+
+No violations of **Percentages and Decimals**.
+
+No violations of **Mathematical Writing Guidelines**.
+
+No violations of **Equation Numbering**.
+
+No violations of **Displayed Equations Formatting**.
+

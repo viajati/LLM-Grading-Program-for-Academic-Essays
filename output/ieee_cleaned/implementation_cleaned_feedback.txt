@@ -1,0 +1,17 @@
+Sentence: “Data was collected for a 24-hour period and uploaded to our cloud platform.”
+– Rule: **Grammar: Agreement and Parallel Structure**
+– Why it’s wrong: In IEEE style, "data" is treated as a plural noun and requires a plural verb. The verb "was collected" is singular.
+– Suggestion: Change "was collected" to "were collected".
+– Severity: 🟨 Style
+
+Sentence: “Heading: VI. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal. Implementation”
+– Rule: **Text Section Headings**
+– Why it’s wrong: The primary section heading "VI. Implementation" is incorrectly combined with descriptive text that should be part of the section's content, not the heading itself. IEEE primary headings consist of a Roman numeral followed by the section title in all caps, e.g., "VI. IMPLEMENTATION".
+– Suggestion: The heading should be "VI. IMPLEMENTATION". The descriptive text ("Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.") should be moved to the beginning of the section's content.
+– Severity: 🟥 Critical
+
+Sentence: “The device was tested on 10 users in real-world scenarios.”
+– Rule: **Mathematical Writing Guidelines**
+– Why it’s wrong: According to Rule 12, numbers below 11 should be spelled out when no units are present. "Users" is a count, not a standard measurement unit.
+– Suggestion: “The device was tested on ten users in real-world scenarios.”
+– Severity: 🟨 Style

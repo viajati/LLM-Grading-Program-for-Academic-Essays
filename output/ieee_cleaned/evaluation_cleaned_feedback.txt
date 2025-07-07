@@ -1,0 +1,40 @@
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Grammar: Agreement and Parallel Structure**
+– Why it’s wrong: The parenthetical descriptions for the evaluated items lack parallel structure. "97% heart rate detection" and "real-time within 1.2s" are noun/adjective phrases, while "lasted 32 hours" is a verb phrase.
+– Suggestion: Rephrase "lasted 32 hours" to be a noun or adjective phrase to match the other items. For example: "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (32-hour duration)." or "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasting 32 hours)."
+– Severity: 🟨 Style
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Hyphenation Consistency and Standards**
+– Why it’s wrong: The compound adjective "real-time" is not hyphenated. When "real-time" functions as a compound modifier (e.g., describing the nature of latency), it should be hyphenated according to IEEE style.
+– Suggestion: Change "real-time" to "real-time".
+– Severity: 🟨 Style
+
+Sentence: “Many reported high satisfaction but some complained about strap discomfort.”
+– Rule: **Rules of Grammar: Possessives, Commas, Parentheses, and Clauses**
+– Why it’s wrong: A comma is missing before the coordinating conjunction "but" when it connects two independent clauses.
+– Suggestion: Add a comma before "but" to correctly separate the two independent clauses: "Many reported high satisfaction, but some complained about strap discomfort."
+– Severity: 🟨 Style
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Hyphenation and Compound Words**
+– Why it’s wrong: "real-time" is used as a compound adjective modifying "latency" (implicitly). According to Rule 2, compound adjectives before nouns should be hyphenated.
+– Suggestion: Change "real-time" to "real-time".
+– Severity: 🟨 Style
+– Omission Reason: This rule is redundant with the "Hyphenation Consistency and Standards" rule for the same sentence and word ("real-time").
+
+Sentence: “VII. Evaluation”
+– Rule: **Text Section Headings**
+– Why it’s wrong: The primary heading "VII. Evaluation" is not formatted correctly. Primary headings should consist only of the Roman numeral and the section title (in all caps), and be centered.
+– Suggestion: The heading should be formatted as "VII. EVALUATION" (centered, with the title in all caps).
+– Severity: 🟥 Critical
+
+Sentence: “We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).”
+– Rule: **Mathematical Writing Guidelines**
+– Why it’s wrong:
+    1.  There is no space between the number and the percentage symbol ("97%").
+    2.  The compound adjective "97% heart rate" is not hyphenated correctly.
+    3.  There is no space between the number and the unit abbreviation "s" ("1.2s").
+    4.  The unit "hours" is spelled out with a quantity ("32"), but Rule 20.5 states that units with quantities should be abbreviated.
+– Suggestion: “We evaluated accuracy (97 %-heart-rate detection), latency (real-time within 1.2 s), and battery life (lasted 32 h).”
+– Severity: 🟨 Style

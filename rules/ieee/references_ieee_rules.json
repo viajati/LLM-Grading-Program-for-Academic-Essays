@@ -1,0 +1,103 @@
+[
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",
+      "rule_id": "87",
+      "rule_title": "References Formatting and Citation Rules",
+      "description": "Each reference must be listed with a separate number. References are numbered consecutively and cited individually in the text using bracketed numbers (e.g., [1]). Grouping multiple sources under one reference number is not permitted.",
+      "exceptions": "Author names should not be included in the in-text citations (e.g., 'in [1]'). If the author's name is integral to the sentence, it may appear before the reference number (e.g., 'Smith [1] showed that...'). Reference dates are not used as identifiers unless contextually necessary. Avoid referring to specific figures, pages, or equations directly; instead, use proper cross-reference notation (e.g., [1, Fig. 2]).",
+      "notes": "1) Write references in a complete and consistent format (author, title, location, publisher, year). 2) Footnotes and explanatory phrases must not be included in the reference list but instead handled in the text or as footnotes on the page. 3) Avoid introductory phrases like 'For example' in reference lists; instead, use 'For example, see [5]' in text. 4) If multiple parts of a source are cited, consolidate them into one reference and cite specific parts in text using cross-references (e.g., [1, eq. (3)], [1, Sec. IV]).",
+      "scope": "section-specific",
+      "applies to": "references.txt",
+      "bad_examples": [
+        "[1] E. G. Bowen, Radar Days, Institute of Physics Publishing, 1987. The literature of WWII radar is vast. Among the most comprehensive references are L. Brown, A Radar History of World War II: Technical and Military Imperatives, Institute of Physics Publishing, 1999; S. Swords, Technical History of the Beginnings of Radar, Peter Perigrinus, 1986; H. Guerlac, Radar in World War II, Tomash Publishers, American Institute of Physics, 1987.",
+        "For example, [5].",
+        "In reference [1]...",
+        "Smith [1] showed that... (when Smith is not integral to sentence)."
+      ],
+      "good_examples": [
+        "[37] E. G. Bowen, Radar Days. London, U.K.: Institute of Physics, 1987.",
+        "[38] L. Brown, A Radar History of World War II: Technical and Military Imperatives. London, U.K.: Institute of Physics, 1999.",
+        "[39] S. Swords, Technical History of the Beginnings of Radar. Stevenage, U.K.: Peregrinus, 1986.",
+        "[40] H. Guerlac, Radar in World War II. New York, NY, USA: Tomash Publishers/Amer. Inst. of Physics, 1987.",
+        "The literature of WWII radar is vast. Among the most comprehensive references are [38]–[40].",
+        "For example, see [5].",
+        "As discussed in [1, Fig. 2]...",
+        "See [1, eq. (8)] for details.",
+        "Refer to [1, Sec. IV] for the complete proof."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Article Structure",
+      "rule_id": "88",
+      "rule_title": "Text Citation of Figures and Tables",
+      "description": "Figures and tables must be cited in numerical order. Citations for figures always use 'Fig.' followed by the figure number, even when beginning a sentence. Table captions are labeled 'TABLE' with Roman numerals, centered above the table.",
+      "exceptions": "Do not use 'A', 'An', or 'The' to begin a figure or table caption. Do not group figure parts under multiple figures—cite and label parts consistently within a single figure. Captions for landscape/broadside figures must appear below the figure and face outward. When using copyrighted material, permission must be obtained and credited properly.",
+      "notes": "1) Figure captions start with 'Fig.', figure number, period, em space, and text. First word is always capitalized. 2) Use 'Fig. 1(a)' even when citing multiple parts. 3) Caption parts like (a), (b), etc., are cited before the corresponding description. 4) If a figure spans multiple pages, use '(Continued.)' under carryover with repeated caption. 5) Table captions are centered above the table, labeled 'TABLE' and Roman numeral, followed by centered descriptive text. No period at the end of table captions. 6) Permission for reused material must be noted at the end of the caption, including proper references and copyright details.",
+      "scope": "section-specific",
+      "applies to": "references.txt",
+      "bad_examples": [
+        "Figure 1 shows the result...",
+        "Table 3. The measurement results...",
+        "Fig 2. Theoretical result...",
+        "In figure 1...",
+        "TABLE III. The list of values.",
+        "The estimated result is shown in the Figure 4(a)."
+      ],
+      "good_examples": [
+        "Fig. 1. Theoretical measured values of n.",
+        "Fig. 1. Intercomplex crosstalk characteristics. (a) Electrode transmission. (b) Interelectrode crosstalk.",
+        "Fig. 2. (a) Variation of effective mode index with time. (b) Step-index change.",
+        "Fig. 6. True and estimated spectra for a real data sequence. (a) True spectrum.",
+        "Fig. 6. (Continued.) True and estimated spectra for a real data sequence. (b) Estimated with the periodogram.",
+        "TABLE I\nPARAMETER VALUES",
+        "TABLE II\nOPTIMAL WAVELENGTH AS A FUNCTION OF POLARIZER ANGLE. (a) WAVELENGTH FOR EXTERNAL CAVITY. (b) ESTIMATED WAVELENGTH FOR LASER DIODE",
+        "Fig. 3. Output resistance as a function of channel doping for 1-m-long gate. (a) InGaAs and (b) InP JFETs with pinchoff voltage as a parameter.",
+        "Fig. 4. (a) and (b) Plain and side views, respectively, of the experimental setup used to measure the effective diffraction loss which can be achieved using the feedback technique.",
+        "Fig. 5. Estimated spectra reproduced with permission from [37].",
+        "TABLE III\nMEASUREMENT RESULTS (Reprinted with permission from [42])."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "92",
+      "rule_title": "Spelling (American English Standards)",
+      "description": "IEEE Transactions follow American English spelling as given in The Merriam-Webster Dictionary. All British spellings should be converted to American spelling.",
+      "exceptions": "None specified, but always check the Common Hyphenations and Misspellings list in the Appendix for guidance.",
+      "notes": "Convert British 'our' endings to 'or' (e.g., 'behaviour' → 'behavior'), 're' endings to 'er' (e.g., 'centre' → 'center'), and 's' to 'z' in words like 'polarisation' → 'polarization'. Always use the first spelling listed in Merriam-Webster. Avoid British variations in IEEE articles.",
+      "scope": "global",
+      "bad_examples": [
+        "The behaviour of the system is complex.",
+        "Measurements were made in the research centre.",
+        "Polarisation effects were observed."
+      ],
+      "good_examples": [
+        "The behavior of the system is complex.",
+        "Measurements were made in the research center.",
+        "Polarization effects were observed."
+      ]
+    },
+    {
+      "main": "IEEE Style Guide",
+      "section": "Writing Style for Transactions",
+      "rule_id": "93",
+      "rule_title": "Trademarks",
+      "description": "Trademark symbols (™ and ®) are no longer used in IEEE Transactions. Capitalize only the first letter of the trademark name.",
+      "exceptions": "Optionally, for the first occurrence of a trademarked product, a footnote superscript can be placed after the name, with a matching footnote that reads 'Trademarked.' or 'Registered trademark.'",
+      "notes": "Do not include ™ or ® symbols in running text. Use only plain text with an initial capital letter. Maintain consistency throughout the article.",
+      "scope": "global",
+      "bad_examples": [
+        "Microsoft® Windows®",
+        "Photoshop™ is a popular tool.",
+        "Intel® Core™ i7 processor"
+      ],
+      "good_examples": [
+        "Microsoft Windows",
+        "Photoshop is a popular tool.",
+        "Intel Core i7 processor",
+        "Photoshop¹ (with footnote: ¹Trademarked.)"
+      ]
+    }
+]
