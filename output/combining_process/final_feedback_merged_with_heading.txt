@@ -39,6 +39,11 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Place a comma before 'and' or 'but' introducing an independent clause: The conjunction 'and' connects two elements in a compound object ("Dr. Mei Lin" and "the National Science Council"), not two independent clauses. The second part, "the National Science Council for providing partial funding for the hardware components," is not an independent clause because it lacks a finite verb and cannot stand alone as a complete sentence.
+   ✍️ [Strunk and White] • Express co-ordinate ideas in similar form: The two reasons for thanks, "her support for the prototype validation" and "providing partial funding for the hardware components," are not expressed in perfectly parallel grammatical forms. The first uses a noun phrase ("her support"), while the second uses a gerund phrase ("providing").
+   ✍️ [Strunk and White] • Omit needless words: The word "providing" is redundant. The phrase "for partial funding" conveys the same meaning more concisely.
+   📐 [IEEE] • Acknowledgment Formatting: The sentence uses first-person plural ("We thank") instead of the required third person.
+   📐 [IEEE] • Acknowledgment Formatting: Financial support ("the National Science Council for providing partial funding for the hardware components") is included in the main body of the Acknowledgement section. According to the rule, financial support acknowledgments should go into the first footnote/author affiliation.
+   📐 [IEEE] • Acknowledgment Formatting: The name "Mei Lin" is cited as a full name rather than first initial and last name.
 
 📝 Sentence: Sentence: “X. Acknowledgement”
 – Rule: Text Section Heading
@@ -120,6 +125,10 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Omit needless words: The phrase "real-time" is largely redundant when a specific, short latency value (1.2s) is provided, as the value itself conveys the real-time performance. "Within 1.2s" also implies the real-time nature of the response.
+   ✍️ [Strunk and White] • Omit needless words: The verb "lasted" is redundant as "battery life" already denotes the duration of operation.
+   📐 [IEEE] • Grammar: Agreement and Parallel Structure: The parenthetical descriptions for the evaluated items lack parallel structure. "97% heart rate detection" and "real-time within 1.2s" are noun/adjective phrases, while "lasted 32 hours" is a verb phrase.
+   📐 [IEEE] • Hyphenation Consistency and Standards: The compound adjective "real-time" is not hyphenated. When "real-time" functions as a compound modifier (e.g., describing the nature of latency), it should be hyphenated according to IEEE style.
+   📐 [IEEE] • Mathematical Writing Guidelines: 1. There is no space between the number and the percentage symbol ("97%"). 2. The compound adjective "97% heart rate" is not hyphenated correctly. 3. There is no space between the number and the unit abbreviation "s" ("1.2s"). 4. The unit "hours" is spelled out with a quantity ("32"), but Rule 20.5 states that units with quantities should be abbreviated.
 
 📝 Sentence: Many reported high satisfaction but some complained about strap discomfort.
 ❗Mistakes:
@@ -158,12 +167,15 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("was tested"), which makes the subject (the device) the receiver of the action rather than the performer. This obscures the agent who performed the testing.
+   ✍️ [Strunk and White] • As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph's opening sentence establishes the topic as the *construction* of the prototype ("We built a prototype..."). However, the final sentence describes the *testing* phase, which, while part of the overall implementation, does not directly conform to or conclude the initial topic of building. This creates a slight disconnect in the paragraph's unity.
+   📐 [IEEE] • Mathematical Writing Guidelines: According to Rule 12, numbers below 11 should be spelled out when no units are present. "Users" is a count, not a standard measurement unit.
 
 📝 Sentence: Data was collected for a 24-hour period and uploaded to our cloud platform.
 ❗Mistakes:
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("was collected" and implicitly "was uploaded"), which makes "Data" the receiver of the action rather than the performer. This obscures the agent who performed the collection and upload.
+   📐 [IEEE] • Grammar: Agreement and Parallel Structure: In IEEE style, "data" is treated as a plural noun and requires a plural verb. The verb "was collected" is singular.
 
 📝 Sentence: Sentence: “VI. Implementation”
 – Rule: Text Section Heading
@@ -204,6 +216,8 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Put statements in positive form: The phrase "don’t fully integrate" uses a negative construction ("don't") to describe a partial or incomplete action. Stating what *is* rather than what *is not* often leads to more direct and emphatic prose.
+   📐 [IEEE] • Contractions in Technical Writing: The word 'don’t' is a contraction of 'do not', which is not permitted in formal technical writing.
+   📐 [IEEE] • Hyphenation Consistency and Standards: The compound noun "healthcare" is typically written as two words ("health care") according to standard dictionaries, which IEEE style generally defers to for compound nouns.
 
 📝 Sentence: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
 ❗Mistakes:
@@ -224,12 +238,18 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Sleep," "Tracking," and "Smartwatches" are not proper nouns.
+   ✍️ [Strunk and White] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+   ✍️ [Strunk and White] • References Formatting and Citation Rules: The reference format is incomplete. The publication details for the proceedings ("Proc. 22, no.") are insufficient to identify the source. It is missing the full conference name, location, year, and specific page or article numbers.
 
 📝 Sentence: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
 ❗Mistakes:
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
+   ✍️ [Strunk and White] • Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Wearable," "Health," and "Devices" are not proper nouns.
    ✍️ [Strunk and White] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+   ✍️ [Strunk and White] • References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
+   ✍️ [Strunk and White] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+   ✍️ [Strunk and White] • References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
 
 📝 Sentence: Sentence: “References”
 – Rule: Text Section Heading
@@ -252,6 +272,7 @@
    🔧 Consistency in treating "data" as a singular mass noun, which is common in technical writing and implied by "Data was collected" later in the essay.
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Use the active voice: The sentence uses passive voice constructions ("is encrypted," "transmitted," "analyzed"), which makes the subject of the action unclear. While sometimes acceptable, active voice generally makes writing more direct and concise.
+   📐 [IEEE] • Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: The comma after "(BLE)" is unnecessary. It separates parts of a compound predicate ("is encrypted and transmitted" and "then analyzed") where the subject "Data" applies to both. A comma is generally not used in such cases unless it introduces a non-essential phrase or a strong break, which is not the case here.
 
 📝 Sentence: Sentence: “IV. System Overview”
 – Rule: Text Section Heading
@@ -266,6 +287,7 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • Omit needless words: The word "only" is redundant when used with "intermittently." "Intermittently" already implies that activation is not continuous, thus it "only" occurs at certain times.
+   ✍️ [Strunk and White] • Use the active voice: The sentence uses the passive voice ("is extended") where the active voice would be clearer and more direct. The agent performing the action (duty-cycled sampling) is presented as a prepositional phrase rather than the subject of the verb.
 
 📝 Sentence: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
 ❗Mistakes:
@@ -278,6 +300,7 @@
 🔤 - Grammar: ✅ None
 🎭 - Stylistic:
    ✍️ [Strunk and White] • In summaries, keep to one tense: This sentence uses past tense ("applied"), while the subsequent sentences in this section describe the device's current functionality using present tense ("uses," "is extended," "activates"). For consistency in a summary of the technical approach, a single tense should be maintained throughout the section.
+   📐 [IEEE] • Hyphenation Consistency and Standards: The compound modifier "hybrid filtering" precedes the noun "algorithm" and should be hyphenated to form a single conceptual unit describing the type of algorithm.
 
 📝 Sentence: Sentence: “V. Technical Approach”
 – Rule: Text Section Heading
