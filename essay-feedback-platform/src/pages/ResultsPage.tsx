@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, ReactElement, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EssayData } from '../App';
+import ReactMarkdown from 'react-markdown';
+import { Components } from 'react-markdown';
+
+
 
 interface ResultsPageProps {
   essayData: EssayData | null;
@@ -19,9 +23,26 @@ interface GrammarIssue {
 interface SectionFeedback {
   id: string;
   title: string;
-  content: string;
   expanded: boolean;
+  rules: {
+    rule: string;
+    status: string;
+    statusIcon: string;
+    explanation: string;
+  }[];
 }
+
+const markdownComponents: Components = {
+  strong: (props): ReactElement => (
+    <strong style={{ color: '#ffd166' }}>{props.children}</strong>
+  ),
+  p: (props): ReactElement => (
+    <p style={{ marginBottom: '8px', color: '#e0e0e0', fontSize: '15px', lineHeight: '1.6' }}>
+      {props.children}
+    </p>
+  )
+};
+
 
 const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [activeView, setActiveView] = useState<'grammar' | 'section'>('grammar');
@@ -34,119 +55,35 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!essayData) {
-      navigate('/');
-      return;
-    }
+  if (!essayData) {
+    navigate('/');
+    return;
+  }
 
-    // Simulate PDF text extraction and analysis
-    const simulateEssayAnalysis = () => {
-      // Mock essay content based on uploaded file
-      const mockEssayContent = `
-        Introduction: The Impact of Technology on Modern Education
-        
-        Technology has fundamentally transformed the landscape of modern education. In recent years, digital tools and platforms have revolutionized how students learn and teachers instruct. This essay will explore the various ways technology has impacted education, examining both the benefits and challenges it presents.
-        
-        The integration of technology in classrooms has created new opportunities for interactive learning. Students can now access vast amounts of information instantly, collaborate with peers globally, and engage with multimedia content that makes learning more dynamic. Educational apps and online platforms have made learning more accessible than ever before.
-        
-        However, the digital divide remains a significant challenge. Not all students have equal access to technology, which can exacerbate existing educational inequalities. Additionally, the overreliance on technology may diminish critical thinking skills and face-to-face social interactions.
-        
-        Furthermore, teachers must adapt to new teaching methods and continuously update their technological skills. This requires significant investment in professional development and ongoing support. The cost of implementing and maintaining technology infrastructure also poses financial challenges for many educational institutions.
-        
-        In conclusion, while technology offers tremendous potential to enhance education, its implementation must be carefully planned and executed. Educational stakeholders must work together to ensure that technology serves as a tool for equity and excellence in education, rather than a barrier to learning.
-      `;
+  fetch('/api/analyze', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    text: "This is just a test text", 
+  }),
+})
+  .then((res) => res.json())
+  .then((data) => {
+    console.log("✅ Backend responded with:", data);
+    setEssayContent(data.content);
+    setGrammarIssues(data.grammarIssues);
+    setSectionFeedback(data.sectionFeedback);
+    setOverallScore(data.overallScore || 0);
+  })
+  .catch((err) => {
+    console.error("❌ Backend connection failed:", err);
+    alert("Backend connection failed");
+  });
 
-      // Mock grammar and style issues
-      const mockGrammarIssues: GrammarIssue[] = [
-        {
-          id: '1',
-          text: 'In recent years, digital tools and platforms have revolutionized',
-          feedback: 'Consider being more specific about the timeframe - "In recent years" is vague. Try "Over the past decade" or "Since 2010".',
-          type: 'style',
-          startIndex: 156,
-          endIndex: 219,
-          removed: false
-        },
-        {
-          id: '2',
-          text: 'Students can now access vast amounts of information instantly',
-          feedback: 'Consider adding a comma after "now" for better flow: "Students can now, more than ever, access vast amounts of information instantly".',
-          type: 'grammar',
-          startIndex: 445,
-          endIndex: 503,
-          removed: false
-        },
-        {
-          id: '3',
-          text: 'Educational apps and online platforms have made learning more accessible than ever before',
-          feedback: 'This sentence could be more concise. Consider: "Educational apps and online platforms have increased learning accessibility".',
-          type: 'style',
-          startIndex: 665,
-          endIndex: 751,
-          removed: false
-        },
-        {
-          id: '4',
-          text: 'However, the digital divide remains a significant challenge',
-          feedback: 'Good use of transitional phrase. Consider strengthening by adding specific statistics or examples.',
-          type: 'style',
-          startIndex: 754,
-          endIndex: 810,
-          removed: false
-        },
-        {
-          id: '5',
-          text: 'Additionally, the overreliance on technology may diminish critical thinking skills',
-          feedback: 'Consider using "over-reliance" (hyphenated) for better readability.',
-          type: 'grammar',
-          startIndex: 945,
-          endIndex: 1023,
-          removed: false
-        }
-      ];
+}, [essayData, navigate]);
 
-      // Mock section feedback
-      const mockSectionFeedback: SectionFeedback[] = [
-        {
-          id: '1',
-          title: 'Introduction',
-          content: 'Strong opening that clearly establishes the topic. The thesis statement effectively outlines the essay structure. Consider adding a hook to engage readers from the first sentence.',
-          expanded: false
-        },
-        {
-          id: '2',
-          title: 'Benefits of Technology in Education',
-          content: 'Good coverage of positive aspects. The paragraph flows well and provides concrete examples. Consider adding specific statistics or research findings to strengthen your arguments.',
-          expanded: false
-        },
-        {
-          id: '3',
-          title: 'Challenges and Limitations',
-          content: 'Excellent balance by addressing potential drawbacks. The discussion of digital divide is particularly relevant. Consider expanding on solutions or mitigation strategies.',
-          expanded: false
-        },
-        {
-          id: '4',
-          title: 'Implementation Challenges',
-          content: 'Insightful analysis of practical concerns. The points about teacher training and costs are well-made. This section could benefit from real-world examples or case studies.',
-          expanded: false
-        },
-        {
-          id: '5',
-          title: 'Conclusion',
-          content: 'Solid conclusion that ties together main points. The call for collaborative effort is appropriate. Consider ending with a more specific recommendation or future outlook.',
-          expanded: false
-        }
-      ];
-
-      setEssayContent(mockEssayContent);
-      setGrammarIssues(mockGrammarIssues);
-      setSectionFeedback(mockSectionFeedback);
-      setOverallScore(82);
-    };
-
-    simulateEssayAnalysis();
-  }, [essayData, navigate]);
 
   const handleIssueHover = (issue: GrammarIssue, event: React.MouseEvent) => {
     if (!issue.removed) {
@@ -385,16 +322,29 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
                           {section.expanded && (
                             <div style={{
                               padding: '0 20px 20px 20px',
-                              borderTop: '1px solid rgba(255, 255, 255, 0.1)'
+                              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '15px'
                             }}>
-                              <p style={{
-                                margin: 0,
-                                color: '#e0e0e0',
-                                lineHeight: '1.6',
-                                fontSize: '16px'
-                              }}>
-                                {section.content}
-                              </p>
+                              {section.rules.map((rule, index) => (
+                                <div key={index} style={{
+                                  padding: '15px',
+                                  borderRadius: '8px',
+                                  background: 'rgba(255, 255, 255, 0.04)',
+                                  borderLeft: `4px solid ${
+                                    rule.status === 'Followed' ? '#4CAF50' :
+                                    rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
+                                  }`
+                                }}>
+                                  <div style={{ fontWeight: 'bold', color: '#ffd166', marginBottom: '6px' }}>
+                                    {rule.statusIcon} {rule.rule}
+                                  </div>
+                                  <ReactMarkdown components={markdownComponents}>
+                                    {rule.explanation}
+                                  </ReactMarkdown>
+                                </div>
+                              ))}
                             </div>
                           )}
                         </div>

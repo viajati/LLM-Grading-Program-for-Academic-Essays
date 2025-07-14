@@ -1,0 +1,504 @@
+[
+  {
+    "id": "1",
+    "title": "Title",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Be clear and specific; avoid humor or vagueness.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The title is quite broad and vague. Based on the content of the paper (which describes a specific modular framework, technical approach, implementation, and evaluation of a prototype), the title \"The Role of Smart Wearables in Future Healthcare\" sounds more like a review article or a general opinion piece, rather than a technical paper presenting novel work. It doesn't convey the specific contribution (e.g., a framework, a system, an evaluation)."
+      },
+      {
+        "rule": "Use informative phrasing and include key concepts.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "Key concepts like \"modular framework,\" \"evaluation metrics,\" \"data integration challenges,\" or specific technologies (e.g., PPG, BLE) are missing from the title, making it less informative about the paper's actual content."
+      },
+      {
+        "rule": "Titles are crucial for discoverability and first impressions.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "While it's discoverable for general \"wearables in healthcare,\" it's not specific enough to attract readers looking for a technical contribution on system design, implementation, or evaluation in this domain.  ---"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Abstract",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Write the abstract last.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "(Cannot be directly assessed from content, but assumed best practice)."
+      },
+      {
+        "rule": "Concisely summarize the objective, method, key results, and implications.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": ""
+      },
+      {
+        "rule": "Objective: Stated as \"explores their impact on healthcare,\" which is too general. The paper's actual objective, as inferred from the Introduction and other sections, is to propose and evaluate a framework/system for integrating wearables in healthcare.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Method: Completely missing. There is no mention of the modular framework, the specific sensors (PPG, accelerometers), filtering algorithms, or the prototype implementation.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Key Results: \"The results show promising outcomes\" is too vague. Specific quantitative results (e.g., 97% accuracy, 32-hour battery life) are not mentioned.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Implications: \"challenges also remain, such as data privacy and energy efficiency\" is mentioned, but it's not directly tied to the paper's specific findings or the proposed system's performance.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Avoid undefined terms and citations.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "No undefined terms or citations."
+      },
+      {
+        "rule": "Think of it as a mini-version of the paper: problem → result → impact.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "It lacks the specific problem addressed by *this paper's solution*, the methods used, and the concrete results. It reads more like a general overview of the field rather than a summary of the specific research presented.  ---"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "Introduction",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Begin with the central motivation and hypothesis.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The motivation \"to examine how wearables improve healthcare delivery and outcomes\" is stated, and the contribution (framework) implies the central hypothesis."
+      },
+      {
+        "rule": "Include: Objectives, Justification (why it matters), Background (what’s been done), Roadmap (what to expect).",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": ""
+      },
+      {
+        "rule": "Objectives: \"to examine how wearables improve healthcare delivery and outcomes.\"",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Justification: Implied by \"changed how people interact with health data\" and \"useful for both patients and clinicians.\"",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Background: Briefly touched upon, setting the stage for the problem.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "Roadmap: \"The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.\" - Clear roadmap provided.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": ""
+      },
+      {
+        "rule": "The first sentence should state the purpose clearly.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The first sentence, \"In recent years, wearable technology has changed how people interact with health data,\" is a general statement about the field. The actual purpose of *this paper* is stated later in the paragraph.  ---"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Background",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Only include essential context to understand your work.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Provides a concise and relevant historical and current context for wearables in healthcare."
+      },
+      {
+        "rule": "Avoid full literature reviews or digressions.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It's brief and to the point, avoiding excessive detail."
+      },
+      {
+        "rule": "Support the significance of the problem, not re-tell history.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It effectively leads to and supports the significance of the problem by highlighting \"a lack of standardized frameworks for assessing their long-term impact.\"  ---"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Related Work",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Discuss prior research that relates to your work.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing."
+      },
+      {
+        "rule": "Highlight the gap your study addresses.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing."
+      },
+      {
+        "rule": "Be critical but fair.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing."
+      },
+      {
+        "rule": "Place it where it helps most (beginning or end).",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing.  ---"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Problem Statement",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Clearly articulate the scientific or technical gap.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Clearly articulates the gaps: lack of integration, inconsistent data formats, lack of regulatory oversight, and patient compliance issues."
+      },
+      {
+        "rule": "Ensure alignment between stated objectives and actual contributions.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The problems stated (data inconsistency, regulatory oversight, compliance) align well with the paper's stated contribution (a framework for evaluating systems based on reliability, scalability, and user compliance) and the system's design goals (e.g., minimizing energy usage for better compliance)."
+      },
+      {
+        "rule": "Avoid clichés or obvious claims.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The claims are specific and relevant to the domain.  ---"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Problem Formulation",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Define variables, assumptions, and methods for analysis.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing."
+      },
+      {
+        "rule": "Show how the formulation aligns with objectives.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing."
+      },
+      {
+        "rule": "Be explicit in structure; aim for reader clarity.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "The section is missing.  ---"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "System Overview",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Use diagrams and high-level descriptions.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "A high-level description is provided, outlining the modular components and data flow. However, Whitesides explicitly recommends using \"diagrams\" for a system overview, which are not present in the text provided. A diagram would significantly enhance clarity and understanding."
+      },
+      {
+        "rule": "Focus on novel components of the system.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It highlights \"lightweight algorithms\" and the aim of \"minimizing energy usage,\" which could be novel aspects of the system."
+      },
+      {
+        "rule": "Provide top-down clarity, not low-level technicalities first.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It starts with the overall architecture (wearable, server, interface) before mentioning specific technologies like BLE.  ---"
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Technical Approach",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Present methods and reasoning clearly.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The methods (PPG, accelerometers, hybrid filtering, duty-cycled sampling) are clearly stated, along with their immediate purpose (measure pulse, activity tracking, remove noise, extend battery life)."
+      },
+      {
+        "rule": "Justify design choices.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "It states *what* was done and *why* (e.g., hybrid filtering to remove noise, duty-cycled sampling for battery life). However, it doesn't delve into *why these specific methods* were chosen over alternatives, or the underlying reasoning for their selection."
+      },
+      {
+        "rule": "Organize by topic, not by the sequence of experimentation.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The content is organized by the technical components and techniques used, not a chronological lab narrative."
+      },
+      {
+        "rule": "Use clear and precise language for complex processes.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The language is clear and concise for describing the technical aspects.  ---"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Implementation",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Focus on what’s critical for reproducibility.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Specific hardware (Arduino Nano BLE, MAX30102) is mentioned, which is crucial for reproducibility. Details about testing (10 users, 24 hours) also contribute."
+      },
+      {
+        "rule": "Omit unimportant details.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The section is concise and focuses on key implementation aspects."
+      },
+      {
+        "rule": "Be systematic and ordered; avoid narrative of lab work.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It systematically describes the prototype, testing, data flow, and interface without being a chronological \"we did this, then we did that\" narrative."
+      },
+      {
+        "rule": "Mention tools, frameworks, and libraries used.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "Specific hardware (Arduino Nano BLE, MAX30102) is mentioned. \"Our cloud platform\" and \"web portal\" imply software tools/frameworks, but their specific names or types are not provided, which would enhance reproducibility.  ---"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Evaluation",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Focus on figures, tables, and data—use text to explain them.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "The text *mentions* specific data points (97%, 1.2s, 32 hours) and qualitative feedback. However, Whitesides emphasizes that the text should *explain* figures and tables, implying these visual aids should be present. Without actual figures or tables, the data is presented only as raw numbers in text, which is less impactful."
+      },
+      {
+        "rule": "Start with the most important results, not chronological order.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It starts with quantitative performance metrics (accuracy, latency, battery life) before moving to qualitative user feedback, which is a logical order of importance."
+      },
+      {
+        "rule": "Include measurements, comparisons, and interpretation.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Measurements are provided (97%, 1.2s, 32 hours). Interpretation (\"demonstrate feasibility for short-term health monitoring\") is also included. Comparisons to other systems are not explicitly in this section, but might be covered elsewhere."
+      },
+      {
+        "rule": "Discuss negative or null results transparently.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The mention of \"some complained about strap discomfort\" is a good example of transparently discussing negative user feedback.  ---"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Discussion",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Add interpretation beyond what’s in Results.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It goes beyond simply stating the evaluation numbers by discussing the implications of the system's capabilities and limitations."
+      },
+      {
+        "rule": "Emphasize the meaning and implications.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "By discussing limitations and suggesting future work, it emphasizes the meaning of the current findings and their implications for future development."
+      },
+      {
+        "rule": "Don’t just restate results—discuss their relevance.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It does not restate the results but rather discusses their context and what they mean for the system's applicability and future."
+      },
+      {
+        "rule": "Consider alternative interpretations or limitations.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Clearly identifies and discusses limitations of the current framework/device.  ---"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Conclusions",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Give high-level takeaways, not summaries.",
+        "status": "Partially Followed",
+        "statusIcon": "⚠️",
+        "explanation": "It provides high-level takeaways about the field of wearable technology in healthcare. However, it largely summarizes the *general challenges* in the field rather than providing specific high-level takeaways or implications directly derived from *this paper's specific findings, framework, or prototype evaluation*. It doesn't clearly answer \"What did *I* learn?\" from *this specific research*."
+      },
+      {
+        "rule": "Emphasize the significance of findings.",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "It emphasizes the general significance of wearable technology, but it fails to emphasize the significance of *this paper's specific findings* (e.g., the effectiveness of the proposed framework, the prototype's performance, or the insights gained from its evaluation)."
+      },
+      {
+        "rule": "Answer: What did I learn? Why does it matter?",
+        "status": "Not Followed",
+        "statusIcon": "❌",
+        "explanation": "It answers what *needs to be addressed* in the field, but not what *this specific paper* learned or why *its particular contributions* (the framework, the prototype, the evaluation results) matter."
+      },
+      {
+        "rule": "Avoid introducing new results or concepts.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "No new results or concepts are introduced.  ---"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "References",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Follow journal guidelines (e.g., ACS, IEEE, APA style).",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The format appears consistent with a common academic style (e.g., IEEE)."
+      },
+      {
+        "rule": "Study past papers in your group or journal.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "(Cannot be directly assessed from content, but assumed best practice)."
+      },
+      {
+        "rule": "Ensure accuracy and relevance; don’t over-cite.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The references seem relevant to the topic, and there are only two, so it's not over-cited. Accuracy is assumed."
+      },
+      {
+        "rule": "Only include references cited in the text.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "(Cannot be directly assessed as the full paper text with citations is not provided, but assumed best practice).  ---"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Acknowledgement",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Credit contributions appropriately (non-authors, funding).",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "Appropriately credits Dr. Lin for support and the National Science Council for funding."
+      },
+      {
+        "rule": "Be brief and professional.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "The acknowledgement is concise and professional."
+      },
+      {
+        "rule": "Avoid unnecessary praise or excessive detail.",
+        "status": "Followed",
+        "statusIcon": "✅",
+        "explanation": "It avoids overly effusive praise or irrelevant details.  ---"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "title": "Appendix",
+    "expanded": false,
+    "rules": [
+      {
+        "rule": "Only include supplementary information that supports the main text.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": "❌ **Not applicable.** The section is missing."
+      },
+      {
+        "rule": "Use clear titles for each appendix section.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": "❌ **Not applicable.** The section is missing."
+      },
+      {
+        "rule": "Maintain consistent formatting with the main text.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": "❌ **Not applicable.** The section is missing."
+      },
+      {
+        "rule": "Avoid excessive details that should be in the main text.",
+        "status": "",
+        "statusIcon": "",
+        "explanation": "❌ **Not applicable.** The section is missing.  ---"
+      }
+    ]
+  }
+]

@@ -30,11 +30,23 @@ module.exports = {
     }),
   ],
   devServer: {
-    static: {
-      directory: path.join(__dirname, 'public'),
-    },
-    compress: true,
-    port: 3000,
-    hot: true,
+  static: {
+    directory: path.join(__dirname, 'public'),
   },
-}; 
+  compress: true,
+  port: 3000,
+  hot: true,
+  historyApiFallback: true,
+
+  // ✅ Corrected proxy format — array of objects
+  proxy: [
+    {
+      context: ['/api'],
+      target: 'http://localhost:8000',
+      changeOrigin: true,
+      secure: false,
+    },
+  ],
+},
+
+};
