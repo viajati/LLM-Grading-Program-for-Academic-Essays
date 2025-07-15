@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "text": "Smart wearable devices has become increasingly prevalent in modern society.",
+    "feedback": "Subject-verb agreement. \"Devices\" is plural, so \"have\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "2",
+    "text": "The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.",
+    "feedback": "Subject-verb agreement (\"results\" is plural, so \"show\"; \"challenges\" is plural, so \"remain\"). Also, improved word order for \"also\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "3",
+    "text": "These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities",
+    "feedback": "Subject-verb agreement. \"Devices\" is plural, so \"offer\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "4",
+    "text": "The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.",
+    "feedback": "Parallelism. All verbs in the series (\"cover,\" \"propose,\" \"discuss\") should be in the same grammatical form.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "5",
+    "text": "Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.",
+    "feedback": "Subject-verb agreement. \"Studies\" is plural, so \"have\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "6",
+    "text": "Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.",
+    "feedback": "Consistency in treating \"data\" as a singular mass noun, which is common in technical writing and implied by \"Data was collected\" later in the essay.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "7",
+    "text": "The system aim to provide real-time alerts while minimizing energy usage.",
+    "feedback": "Subject-verb agreement. \"System\" is singular, so \"aims\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "8",
+    "text": "The device use photoplethysmography (PPG) to measure pulse",
+    "feedback": "Subject-verb agreement. \"Device\" is singular, so \"uses\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "9",
+    "text": "The device lacks capability for ECG-level diagnostics.",
+    "feedback": "Missing definite article. \"The\" is needed for natural phrasing when referring to a specific capability.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "10",
+    "text": "Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.",
+    "feedback": "Noun form and subject-verb agreement. \"Wearable technology\" is typically treated as a singular concept or field.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "11",
+    "text": "However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.",
+    "feedback": "Subject-verb agreement. \"Issues\" is plural, so \"need\" is required.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "12",
+    "text": "We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.",
+    "feedback": "Preposition usage. \"Support for\" and \"funding for\" are more idiomatic than \"support on\" and \"funding of\" in this context.",
+    "type": "grammar",
+    "removed": false
+  }
+]

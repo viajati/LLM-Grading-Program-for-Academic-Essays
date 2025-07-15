@@ -15,10 +15,9 @@ interface GrammarIssue {
   text: string;
   feedback: string;
   type: 'grammar' | 'style';
-  startIndex: number;
-  endIndex: number;
   removed: boolean;
 }
+
 
 interface SectionFeedback {
   id: string;
@@ -116,44 +115,41 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   };
 
   const renderHighlightedText = () => {
-    if (!essayContent) return null;
+  if (!essayContent) return null;
 
-    let highlightedContent = essayContent;
-    const activeIssues = grammarIssues.filter(issue => !issue.removed);
+  const activeIssues = grammarIssues.filter(issue => !issue.removed);
+  let htmlContent = essayContent;
 
-    // Sort issues by start index in descending order to avoid index shifting
-    const sortedIssues = [...activeIssues].sort((a, b) => b.startIndex - a.startIndex);
+  activeIssues.forEach(issue => {
+    const highlightClass = issue.type === 'grammar' ? 'grammar-highlight' : 'style-highlight';
 
-    sortedIssues.forEach(issue => {
-      const beforeText = highlightedContent.substring(0, issue.startIndex);
-      const highlightedText = highlightedContent.substring(issue.startIndex, issue.endIndex);
-      const afterText = highlightedContent.substring(issue.endIndex);
+    const escapedText = issue.text.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&'); // escape regex
+    const regex = new RegExp(escapedText, 'g'); // global match
 
-      const highlightClass = issue.type === 'grammar' ? 'grammar-highlight' : 'style-highlight';
-
-      highlightedContent = beforeText +
-        `<span class="${highlightClass}" data-issue-id="${issue.id}">${highlightedText}</span>` +
-        afterText;
+    htmlContent = htmlContent.replace(regex, (match) => {
+      return `<span class="${highlightClass}" data-issue-id="${issue.id}">${match}</span>`;
     });
+  });
 
-    return (
-      <div
-        className="essay-content"
-        dangerouslySetInnerHTML={{ __html: highlightedContent.replace(/\n/g, '<br />') }}
-        onMouseOver={(e) => {
-          const target = e.target as HTMLElement;
-          if (target.classList.contains('grammar-highlight') || target.classList.contains('style-highlight')) {
-            const issueId = target.getAttribute('data-issue-id');
-            const issue = grammarIssues.find(i => i.id === issueId);
-            if (issue) {
-              handleIssueHover(issue, e as any);
-            }
+  return (
+    <div
+      className="essay-content"
+      dangerouslySetInnerHTML={{ __html: htmlContent.replace(/\n/g, '<br />') }}
+      onMouseOver={(e) => {
+        const target = e.target as HTMLElement;
+        if (target.classList.contains('grammar-highlight') || target.classList.contains('style-highlight')) {
+          const issueId = target.getAttribute('data-issue-id');
+          const issue = grammarIssues.find(i => i.id === issueId);
+          if (issue) {
+            handleIssueHover(issue, e as any);
           }
-        }}
-        onMouseLeave={handleIssueLeave}
-      />
-    );
-  };
+        }
+      }}
+      onMouseLeave={handleIssueLeave}
+    />
+  );
+};
+
 
   if (!essayData) {
     return null;

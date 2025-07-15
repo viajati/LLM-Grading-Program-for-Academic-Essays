@@ -9,64 +9,53 @@ app = FastAPI()
 # Allow frontend to access backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For development. You can specify your frontend URL here
+    allow_origins=["*"],  # For development; replace with your frontend URL in production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Pydantic model for POST request body
+# Pydantic model for request body
 class EssayRequest(BaseModel):
     text: str
 
-# ✅ Mock /api/analyze endpoint
+# ✅ API to analyze essay
 @app.post("/api/analyze")
 async def analyze_essay(request: EssayRequest):
-    # Load actual essay content (just to confirm the file works)
     essay_path = os.path.join("..", "essay", "student_essay.txt")
+    grammar_path = os.path.join("grammar_issues.json")
+    section_path = "section_feedback.json"
+
+    # Load essay content
     if not os.path.exists(essay_path):
         return {"error": "Essay file not found"}
 
     with open(essay_path, "r", encoding="utf-8") as f:
         essay_text = f.read()
 
-    # Mock grammar/style issues
-    grammar_issues = [
-        {
-            "id": "1",
-            "text": "In recent years, digital tools and platforms have revolutionized",
-            "feedback": "Use a clearer timeframe like 'Over the past decade'.",
-            "type": "style",
-            "startIndex": 56,
-            "endIndex": 119,
-            "removed": False
-        },
-        {
-            "id": "2",
-            "text": "Students can now access vast amounts of information instantly",
-            "feedback": "Add a comma after 'now' for better flow.",
-            "type": "grammar",
-            "startIndex": 180,
-            "endIndex": 240,
-            "removed": False
-        }
-    ]
+    # Load grammar/style issues
+    try:
+        with open(grammar_path, "r", encoding="utf-8") as f:
+            grammar_issues = json.load(f)
+    except FileNotFoundError:
+        grammar_issues = []
 
     # Load section feedback
     try:
-        with open(os.path.join("section_feedback.json"), "r", encoding="utf-8") as f:
+        with open(section_path, "r", encoding="utf-8") as f:
             section_feedback = json.load(f)
     except FileNotFoundError:
         section_feedback = []
 
+    # Return everything to frontend
     return {
         "content": essay_text,
         "grammarIssues": grammar_issues,
         "sectionFeedback": section_feedback,
-        "overallScore": 82
+        "overallScore": 82  # You can change this to a calculated score later
     }
 
-# ✅ Check if essay file is accessible
+# ✅ Optional: Check if essay file is available
 @app.get("/api/check-file")
 def check_file():
     filepath = os.path.join("essay", "student_essay.txt")
