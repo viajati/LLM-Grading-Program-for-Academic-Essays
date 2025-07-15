@@ -23,7 +23,7 @@ class EssayRequest(BaseModel):
 @app.post("/api/analyze")
 async def analyze_essay(request: EssayRequest):
     essay_path = os.path.join("..", "essay", "student_essay.txt")
-    grammar_path = os.path.join("grammar_issues.json")
+    grammar_and_stylistic_path = os.path.join("grammar_and_stylistic_issues.json")
     section_path = "section_feedback.json"
 
     # Load essay content
@@ -35,10 +35,10 @@ async def analyze_essay(request: EssayRequest):
 
     # Load grammar/style issues
     try:
-        with open(grammar_path, "r", encoding="utf-8") as f:
-            grammar_issues = json.load(f)
+        with open(grammar_and_stylistic_path, "r", encoding="utf-8") as f:
+            grammar_and_stylistic_issues = json.load(f)
     except FileNotFoundError:
-        grammar_issues = []
+        grammar_and_stylistic_issues = []
 
     # Load section feedback
     try:
@@ -50,7 +50,7 @@ async def analyze_essay(request: EssayRequest):
     # Return everything to frontend
     return {
         "content": essay_text,
-        "grammarIssues": grammar_issues,
+        "grammarIssues": grammar_and_stylistic_issues,
         "sectionFeedback": section_feedback,
         "overallScore": 82  # You can change this to a calculated score later
     }

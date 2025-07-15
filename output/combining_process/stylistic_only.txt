@@ -1,0 +1,145 @@
+[The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.]
+- [S&W] Omit needless words: The word "also" is redundant when used with "remain" and "but." The conjunction "but" already signals a contrasting point, and "remain" implies continued existence. "Also" adds little additional meaning and can be omitted for concision.
+
+[Smart wearable devices has become increasingly prevalent in modern society.]
+- [S&W] In summaries, keep to one tense: The abstract primarily uses the present tense ("explores", "show", "remain") to describe the paper's scope, results, and challenges. This sentence introduces the present perfect tense ("have become"), which, while grammatically correct and understandable, deviates from a consistent single tense for the summary.
+
+[This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.]
+- [S&W] As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The first sentence, intended as the topic sentence for the abstract, uses the pronoun "their" without a clear antecedent established *before* it in the paragraph. The subject ("Smart wearable devices") is introduced in the *second* sentence, making the initial topic sentence unclear and less effective at immediately establishing the paragraph's main subject. A strong topic sentence should introduce the main idea clearly from the outset.
+
+[Smart wearable devices has become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment. The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.]
+- [IEEE] Index Terms Requirements: The abstract does not include Index Terms as the final paragraph, which is a mandatory requirement according to Rule 14/19.
+
+[Sentence: “Abstract”]
+- [IEEE] Text Section Heading: The special case rule for "Abstract" states it must be in ALL CAPS, suggestion: ABSTRACT
+
+[We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.]
+- [S&W] Place a comma before 'and' or 'but' introducing an independent clause: The conjunction 'and' connects two elements in a compound object ("Dr. Mei Lin" and "the National Science Council"), not two independent clauses. The second part, "the National Science Council for providing partial funding for the hardware components," is not an independent clause because it lacks a finite verb and cannot stand alone as a complete sentence.
+- [S&W] Express co-ordinate ideas in similar form: The two reasons for thanks, "her support for the prototype validation" and "providing partial funding for the hardware components," are not expressed in perfectly parallel grammatical forms. The first uses a noun phrase ("her support"), while the second uses a gerund phrase ("providing").
+- [S&W] Omit needless words: The word "providing" is redundant. The phrase "for partial funding" conveys the same meaning more concisely.
+- [IEEE] Acknowledgment Formatting: The sentence uses first-person plural ("We thank") instead of the required third person.
+- [IEEE] Acknowledgment Formatting: Financial support ("the National Science Council for providing partial funding for the hardware components") is included in the main body of the Acknowledgement section. According to the rule, financial support acknowledgments should go into the first footnote/author affiliation.
+- [IEEE] Acknowledgment Formatting: The name "Mei Lin" is cited as a full name rather than first initial and last name.
+
+[Sentence: “X. Acknowledgement”]
+- [IEEE] Text Section Heading: The "ACKNOWLEDGMENT" section should not be numbered and must be in ALL CAPS, suggestion: ACKNOWLEDGMENT
+
+[Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors.]
+- [IEEE] Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: A comma is missing before the coordinating conjunction "but" which connects two independent clauses ("Wearables began as consumer electronics focused on fitness" and "[Wearables] have since evolved to include medical-grade sensors").
+
+[Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.]
+- [S&W] As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins with a topic sentence that introduces a specific problem: the lack of standardized frameworks for assessing the long-term impact of wearables. However, the subsequent sentences shift focus to providing general background on wearables (their evolution and capabilities) rather than elaborating on the initial problem or its implications. The final sentence, which highlights the devices' detection capabilities, does not conform to the initial topic sentence's focus on the *assessment challenge*. The paragraph introduces a problem but then doesn't fully develop it, instead pivoting to descriptive information about the devices.
+
+[However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.]
+- [S&W] Misuse of "However": The sentence begins with "However," implying a contrast with a preceding statement or idea. As this is the first sentence of the provided "Relevant Text" for the "Background" section, there is no immediate prior context within the snippet for "However" to refer to, making its use abrupt and potentially confusing. If this is the very first sentence of the entire "Background" section, it is a stylistic error.
+
+[Sentence: “II. Background”]
+- [IEEE] Text Section Heading: The primary heading text "Background" is in Title Case instead of ALL CAPS, suggestion: “II. BACKGROUND”
+
+[However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.]
+- [S&W] Use the active voice: The phrase "need to be addressed" uses the passive voice. This construction makes the sentence less direct and omits the agent responsible for addressing the issues.
+
+[Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.]
+- [S&W] As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins by highlighting challenges to deployment ("However, issues... need to be addressed") but concludes by stating a general benefit of wearable technology ("Wearable technology is transforming healthcare..."). The concluding statement does not reinforce or summarize the initial topic of challenges, thus failing to conform to the beginning. This creates a disjointed paragraph that lacks a unified focus.
+
+[Sentence: “IX. Conclusions”]
+- [IEEE] Text Section Heading: The primary heading text "Conclusions" is not in ALL CAPS, suggestion: IX. CONCLUSIONS
+
+[Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.]
+- [S&W] As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph begins by discussing "future work," but the subsequent sentences immediately shift to discussing "current limitations" and "challenges" of the existing framework. The initial sentence does not effectively serve as a topic sentence for the entire paragraph's content, and the paragraph does not conclude in a manner that conforms to its opening statement about future directions. This creates a disjointed flow and violates the principle of paragraph unity.
+
+[Sentence: “VIII. Discussion”]
+- [IEEE] Text Section Heading: Primary headings must be in ALL CAPS. "Discussion" is not in ALL CAPS, suggestion: “VIII. DISCUSSION”
+
+[We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).]
+- [S&W] Omit needless words: The phrase "real-time" is largely redundant when a specific, short latency value (1.2s) is provided, as the value itself conveys the real-time performance. "Within 1.2s" also implies the real-time nature of the response.
+- [S&W] Omit needless words: The verb "lasted" is redundant as "battery life" already denotes the duration of operation.
+- [IEEE] Grammar: Agreement and Parallel Structure: The parenthetical descriptions for the evaluated items lack parallel structure. "97% heart rate detection" and "real-time within 1.2s" are noun/adjective phrases, while "lasted 32 hours" is a verb phrase.
+- [IEEE] Hyphenation Consistency and Standards: The compound adjective "real-time" is not hyphenated. When "real-time" functions as a compound modifier (e.g., describing the nature of latency), it should be hyphenated according to IEEE style.
+- [IEEE] Mathematical Writing Guidelines: 1. There is no space between the number and the percentage symbol ("97%"). 2. The compound adjective "97% heart rate" is not hyphenated correctly. 3. There is no space between the number and the unit abbreviation "s" ("1.2s"). 4. The unit "hours" is spelled out with a quantity ("32"), but Rule 20.5 states that units with quantities should be abbreviated.
+
+[Many reported high satisfaction but some complained about strap discomfort.]
+- [S&W] Place a comma before 'and' or 'but' introducing an independent clause: The conjunction 'but' connects two independent clauses ("Many reported high satisfaction" and "some complained about strap discomfort"). A comma is required before 'but' when it introduces an independent clause.
+
+[User feedback was collected through questionnaires.]
+- [S&W] Use the active voice: The sentence uses the passive voice ("was collected"), which obscures the actor performing the action.
+
+[Our results demonstrate feasibility for short-term health monitoring.]
+- [S&W] In summaries, keep to one tense: The first sentence uses the present tense ("demonstrate") to state a finding, while the subsequent sentences in this summary section consistently use the past tense ("was collected," "evaluated," "reported," "complained") to describe the evaluation process and specific results. This creates an inconsistent tense usage within the summary.
+
+[Sentence: “VII. Evaluation”]
+- [IEEE] Text Section Heading: Primary section headings must be in ALL CAPS, suggestion: “VII. EVALUATION”
+
+[We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.]
+- [S&W] Avoid a succession of loose sentences: All four sentences in this section are structured as loose sentences, meaning the main clause appears at the beginning, followed by modifiers or subordinate clauses. This consistent structure across multiple sentences creates a succession of similar grammatical patterns, which can lead to a monotonous or choppy reading experience and lacks stylistic variation.
+
+[The device was tested on 10 users in real-world scenarios.]
+- [S&W] Use the active voice: The sentence uses the passive voice ("was tested"), which makes the subject (the device) the receiver of the action rather than the performer. This obscures the agent who performed the testing.
+- [S&W] As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning: The paragraph's opening sentence establishes the topic as the *construction* of the prototype ("We built a prototype..."). However, the final sentence describes the *testing* phase, which, while part of the overall implementation, does not directly conform to or conclude the initial topic of building. This creates a slight disconnect in the paragraph's unity.
+- [IEEE] Mathematical Writing Guidelines: According to Rule 12, numbers below 11 should be spelled out when no units are present. "Users" is a count, not a standard measurement unit.
+
+[Data was collected for a 24-hour period and uploaded to our cloud platform.]
+- [S&W] Use the active voice: The sentence uses the passive voice ("was collected" and implicitly "was uploaded"), which makes "Data" the receiver of the action rather than the performer. This obscures the agent who performed the collection and upload.
+- [IEEE] Grammar: Agreement and Parallel Structure: In IEEE style, "data" is treated as a plural noun and requires a plural verb. The verb "was collected" is singular.
+
+[Sentence: “VI. Implementation”]
+- [IEEE] Text Section Heading: The text of the primary heading is not in ALL CAPS, suggestion: “VI. IMPLEMENTATION”
+
+[In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.]
+- [S&W] Make the paragraph the unit of composition: one paragraph to each topic: While the paragraph serves as an introduction, it presents its sub-topics (paper structure, motivation, contribution, and general background on wearables) in a jumbled order. The background information on wearables (sentences 4 and 5) is introduced after the paper's specific aims and structure (sentences 1, 2, and 3). This lack of logical flow within the paragraph weakens its coherence and makes it less effective as a unified unit of composition, as the "topic" of the paragraph (the introduction) is not developed in a clear, progressive manner.
+
+[Sentence: “I. Introduction”]
+- [IEEE] Text Section Heading: Primary headings must be in ALL CAPS, suggestion: “I. INTRODUCTION”
+
+[Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.]
+- [S&W] Put statements in positive form: The phrase "don’t fully integrate" uses a negative construction ("don't") to describe a partial or incomplete action. Stating what *is* rather than what *is not* often leads to more direct and emphatic prose.
+- [IEEE] Contractions in Technical Writing: The word 'don’t' is a contraction of 'do not', which is not permitted in formal technical writing.
+- [IEEE] Hyphenation Consistency and Standards: The compound noun "healthcare" is typically written as two words ("health care") according to standard dictionaries, which IEEE style generally defers to for compound nouns.
+
+[Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.]
+- [S&W] Make the paragraph the unit of composition: one paragraph to each topic: This single paragraph introduces three distinct problems related to wearable data in healthcare: data format inconsistency/regulatory oversight, patient non-compliance/data quality, and healthcare system integration issues. While all are "problems," they represent separate facets or sub-topics that could benefit from individual focus.
+
+[Sentence: “III. Problem Statement”]
+- [IEEE] Text Section Heading: Primary section headings must be in ALL CAPS, suggestion: “III. PROBLEM STATEMENT”
+
+[[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.]
+- [S&W] Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Sleep," "Tracking," and "Smartwatches" are not proper nouns.
+- [S&W] Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+- [S&W] References Formatting and Citation Rules: The reference format is incomplete. The publication details for the proceedings ("Proc. 22, no.") are insufficient to identify the source. It is missing the full conference name, location, year, and specific page or article numbers.
+
+[[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.]
+- [S&W] Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. "Wearable," "Health," and "Devices" are not proper nouns.
+- [S&W] Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+- [S&W] References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
+- [S&W] Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.
+- [S&W] References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like "IEEE J. Biomed." and "ACM Health" within a single entry).
+
+[Sentence: “References”]
+- [IEEE] Text Section Heading: The special section heading "REFERENCES" must be in ALL CAPS, not title case, suggestion: REFERENCES
+
+[The system aim to provide real-time alerts while minimizing energy usage.]
+- [S&W] Express co-ordinate ideas in similar form: The two main objectives of the system, "to provide real-time alerts" and "minimizing energy usage," are not expressed in parallel grammatical form. One is an infinitive phrase, and the other is a participial phrase.
+
+[Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.]
+- [S&W] Use the active voice: The sentence uses passive voice constructions ("is encrypted," "transmitted," "analyzed"), which makes the subject of the action unclear. While sometimes acceptable, active voice generally makes writing more direct and concise.
+- [IEEE] Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: The comma after "(BLE)" is unnecessary. It separates parts of a compound predicate ("is encrypted and transmitted" and "then analyzed") where the subject "Data" applies to both. A comma is generally not used in such cases unless it introduces a non-essential phrase or a strong break, which is not the case here.
+
+[Sentence: “IV. System Overview”]
+- [IEEE] Text Section Heading: Primary section headings must be in ALL CAPS. "System Overview" is not all caps, suggestion: “IV. SYSTEM OVERVIEW”
+
+[Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.]
+- [S&W] Omit needless words: The word "only" is redundant when used with "intermittently." "Intermittently" already implies that activation is not continuous, thus it "only" occurs at certain times.
+- [S&W] Use the active voice: The sentence uses the passive voice ("is extended") where the active voice would be clearer and more direct. The agent performing the action (duty-cycled sampling) is presented as a prepositional phrase rather than the subject of the verb.
+
+[The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.]
+- [S&W] Express co-ordinate ideas in similar form: The sentence describes two primary functions/components of the device but presents them in non-parallel grammatical structures. "to measure pulse" is an infinitive phrase, while "combined with accelerometers for activity tracking" is a participial phrase. For coordinate ideas (the two ways the device functions), a consistent grammatical form should be used.
+
+[We applied a hybrid filtering algorithm to remove noise from motion artifacts.]
+- [S&W] In summaries, keep to one tense: This sentence uses past tense ("applied"), while the subsequent sentences in this section describe the device's current functionality using present tense ("uses," "is extended," "activates"). For consistency in a summary of the technical approach, a single tense should be maintained throughout the section.
+- [IEEE] Hyphenation Consistency and Standards: The compound modifier "hybrid filtering" precedes the noun "algorithm" and should be hyphenated to form a single conceptual unit describing the type of algorithm.
+
+[Sentence: “V. Technical Approach”]
+- [IEEE] Text Section Heading: The primary section heading text is not in ALL CAPS, suggestion: V. TECHNICAL APPROACH
+
+[X. Acknowledgement]
+- [IEEE] Acknowledgment Formatting: The section heading "X. Acknowledgement" violates the rule that the heading should be 'ACKNOWLEDGMENT' (singular, without 'e') and in all caps. The Roman numeral 'X.' is also not standard for this section's heading.
