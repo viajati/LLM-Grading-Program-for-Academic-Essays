@@ -210,15 +210,15 @@
     "removed": false
   },
   {
-    "id": "e0f6fe71",
-    "text": "2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.",
+    "id": "397e74fd",
+    "text": "[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc.",
     "feedback": "• Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. \"Sleep,\" \"Tracking,\" and \"Smartwatches\" are not proper nouns.\n• Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.\n• References Formatting and Citation Rules: The reference format is incomplete. The publication details for the proceedings (\"Proc. 22, no.\") are insufficient to identify the source. It is missing the full conference name, location, year, and specific page or article numbers.",
     "type": "style",
     "removed": false
   },
   {
-    "id": "e52ae31e",
-    "text": "1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.",
+    "id": "b6de3180",
+    "text": "[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.",
     "feedback": "• Capitalization: In IEEE style, only the first word of an article title and proper nouns within the title should be capitalized. \"Wearable,\" \"Health,\" and \"Devices\" are not proper nouns.\n• Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.\n• References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like \"IEEE J. Biomed.\" and \"ACM Health\" within a single entry).\n• Rules of Grammar: Possessives, Commas, Parentheses, and Clauses: According to Rule 10, Note 7, punctuation (like a comma) should be placed inside quotation marks, except for colons and semicolons. The comma after the title is currently outside the closing quotation mark.\n• References Formatting and Citation Rules: The reference format is incomplete and inconsistent. It appears to combine information from multiple sources or is severely malformed, making it impossible to identify the correct publication details (e.g., journal name, volume, issue, page numbers, and year are jumbled or refer to different entities like \"IEEE J. Biomed.\" and \"ACM Health\" within a single entry).",
     "type": "style",
     "removed": false

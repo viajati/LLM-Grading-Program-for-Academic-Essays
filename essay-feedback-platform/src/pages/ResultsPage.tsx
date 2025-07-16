@@ -13,8 +13,10 @@ interface ResultsPageProps {
 interface GrammarIssue {
   id: string;
   text: string;
-  feedback: string;
-  type: 'grammar' | 'style';
+  grammar?: string[];  // Optional array of grammar feedback
+  "S&W"?: string[];    // Optional array of Strunk & White suggestions
+  IEEE?: string[];     // Optional array of IEEE suggestions
+  type: 'combined';
   removed: boolean;
 }
 
@@ -121,15 +123,21 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   let htmlContent = essayContent;
 
   activeIssues.forEach(issue => {
-    const highlightClass = issue.type === 'grammar' ? 'grammar-highlight' : 'style-highlight';
+  let highlightClass = '';
+  if (issue.grammar && issue.grammar.length > 0) {
+    highlightClass = 'grammar-highlight';
+  } else if ((issue["S&W"] && issue["S&W"].length > 0) || (issue.IEEE && issue.IEEE.length > 0)) {
+    highlightClass = 'style-highlight';
+  }
 
-    const escapedText = issue.text.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&'); // escape regex
-    const regex = new RegExp(escapedText, 'g'); // global match
+  const escapedText = issue.text.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&'); // escape regex
+  const regex = new RegExp(escapedText, 'g'); // global match
 
-    htmlContent = htmlContent.replace(regex, (match) => {
-      return `<span class="${highlightClass}" data-issue-id="${issue.id}">${match}</span>`;
-    });
+  htmlContent = htmlContent.replace(regex, (match) => {
+    return `<span class="${highlightClass}" data-issue-id="${issue.id}">${match}</span>`;
   });
+});
+
 
   return (
     <div
@@ -458,49 +466,82 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
 
       {/* Hover Tooltip */}
       {hoveredIssue && hoveredIssueData && (
-        <div
-          style={{
-            position: 'fixed',
-            left: `${hoverPosition.x + 10}px`,
-            top: `${hoverPosition.y - 10}px`,
-            background: 'rgba(0, 0, 0, 0.95)',
-            color: 'white',
-            padding: '15px',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            maxWidth: '300px',
-            fontSize: '14px',
-            zIndex: 1000,
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
-          }}
-        >
-          <div style={{ marginBottom: '10px' }}>
-            <strong style={{
-              color: hoveredIssueData.type === 'grammar' ? '#ff6b6b' : '#ffc107'
-            }}>
-              {hoveredIssueData.type === 'grammar' ? 'Grammar Issue' : 'Style Suggestion'}
-            </strong>
-          </div>
-          <p style={{ margin: '0 0 15px 0', lineHeight: '1.4' }}>
-            {hoveredIssueData.feedback}
-          </p>
-          <button
-            onClick={() => removeIssue(hoveredIssueData.id)}
-            style={{
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: 'white',
-              padding: '8px 12px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              transition: 'background 0.3s ease'
-            }}
-          >
-            Remove Feedback
-          </button>
-        </div>
-      )}
+  <div
+    style={{
+      position: 'fixed',
+      left: `${hoverPosition.x + 10}px`,
+      top: `${hoverPosition.y - 10}px`,
+      background: 'rgba(0, 0, 0, 0.95)',
+      color: 'white',
+      padding: '15px',
+      borderRadius: '8px',
+      border: '1px solid rgba(255, 255, 255, 0.2)',
+      maxWidth: '300px',
+      fontSize: '14px',
+      zIndex: 1000,
+      boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+    }}
+  >
+    <div style={{ marginBottom: '10px' }}>
+      <strong style={{ color: '#ffc107' }}>Feedback</strong>
+    </div>
+
+    {/* Grammar */}
+    {hoveredIssueData.grammar && hoveredIssueData.grammar.length > 0 && (
+      <div style={{ marginBottom: '10px' }}>
+        <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
+        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+          {hoveredIssueData.grammar.map((item, index) => (
+            <li key={`g-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {/* Strunk & White */}
+    {hoveredIssueData["S&W"] && hoveredIssueData["S&W"].length > 0 && (
+      <div style={{ marginBottom: '10px' }}>
+        <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
+        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+          {hoveredIssueData["S&W"].map((item, index) => (
+            <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {/* IEEE */}
+    {hoveredIssueData.IEEE && hoveredIssueData.IEEE.length > 0 && (
+      <div>
+        <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
+        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+          {hoveredIssueData.IEEE.map((item, index) => (
+            <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {/* Remove button */}
+    <button
+      onClick={() => removeIssue(hoveredIssueData.id)}
+      style={{
+        background: 'rgba(255, 255, 255, 0.1)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        color: 'white',
+        padding: '8px 12px',
+        borderRadius: '4px',
+        cursor: 'pointer',
+        fontSize: '12px',
+        marginTop: '12px',
+        transition: 'background 0.3s ease'
+      }}
+    >
+      Remove Feedback
+    </button>
+  </div>
+)}
+
 
       <style>{`
         .grammar-highlight {

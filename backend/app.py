@@ -23,7 +23,7 @@ class EssayRequest(BaseModel):
 @app.post("/api/analyze")
 async def analyze_essay(request: EssayRequest):
     essay_path = os.path.join("..", "essay", "student_essay.txt")
-    grammar_and_stylistic_path = os.path.join("grammar_and_stylistic_issues.json")
+    grammar_and_stylistic_path = os.path.join("sentence_feedback.json")
     section_path = "section_feedback.json"
 
     # Load essay content
