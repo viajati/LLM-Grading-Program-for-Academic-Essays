@@ -117,53 +117,59 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   };
 
   const renderHighlightedText = () => {
-  if (!essayContent) return null;
+    if (!essayContent) return null;
 
-  const activeIssues = grammarIssues.filter(issue => !issue.removed);
-  let htmlContent = essayContent;
+    const activeIssues = grammarIssues.filter(issue => !issue.removed);
+    let htmlContent = essayContent;
 
-  activeIssues.forEach(issue => {
-  let highlightClass = '';
-  if (issue.grammar && issue.grammar.length > 0) {
-    highlightClass = 'grammar-highlight';
-  } else if ((issue["S&W"] && issue["S&W"].length > 0) || (issue.IEEE && issue.IEEE.length > 0)) {
-    highlightClass = 'style-highlight';
-  }
+    activeIssues.forEach(issue => {
+      const hasGrammar = Array.isArray(issue.grammar) && issue.grammar.length > 0;
+      const hasSW = Array.isArray(issue["S&W"]) && issue["S&W"].length > 0;
+      const hasIEEE = Array.isArray(issue.IEEE) && issue.IEEE.length > 0;
 
-  const escapedText = issue.text.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&'); // escape regex
-  const regex = new RegExp(escapedText, 'g'); // global match
+      let highlightClass = '';
+      if (hasGrammar && !hasSW && !hasIEEE) {
+        highlightClass = 'highlight-grammar-only';
+      } else if (!hasGrammar && (hasSW || hasIEEE) && !(hasSW && hasIEEE)) {
+        highlightClass = 'highlight-style-only';
+      } else if (!hasGrammar && hasSW && hasIEEE) {
+        highlightClass = 'highlight-style-both';
+      } else if (hasGrammar && (hasSW || hasIEEE)) {
+        highlightClass = 'highlight-grammar-style';
+      }
 
-  htmlContent = htmlContent.replace(regex, (match) => {
-    return `<span class="${highlightClass}" data-issue-id="${issue.id}">${match}</span>`;
-  });
-});
+      const escapedText = issue.text.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&');
+      const regex = new RegExp(escapedText, 'g');
+      htmlContent = htmlContent.replace(regex, (match) =>
+        `<span class="${highlightClass}" data-issue-id="${issue.id}">${match}</span>`
+      );
+    });
 
-
-  return (
-    <div
-      className="essay-content"
-      dangerouslySetInnerHTML={{ __html: htmlContent.replace(/\n/g, '<br />') }}
-      onMouseOver={(e) => {
-        const target = e.target as HTMLElement;
-        if (target.classList.contains('grammar-highlight') || target.classList.contains('style-highlight')) {
-          const issueId = target.getAttribute('data-issue-id');
-          const issue = grammarIssues.find(i => i.id === issueId);
-          if (issue) {
-            handleIssueHover(issue, e as any);
+    return (
+      <div
+        className="essay-content"
+        dangerouslySetInnerHTML={{ __html: htmlContent.replace(/\n/g, '<br />') }}
+        onMouseOver={(e) => {
+          const target = e.target as HTMLElement;
+          if (
+            target.classList.contains('highlight-grammar-only') ||
+            target.classList.contains('highlight-style-only') ||
+            target.classList.contains('highlight-style-both') ||
+            target.classList.contains('highlight-grammar-style')
+          ) {
+            const issueId = target.getAttribute('data-issue-id');
+            const issue = grammarIssues.find(i => i.id === issueId);
+            if (issue) handleIssueHover(issue, e as any);
           }
-        }
-      }}
-      onMouseLeave={handleIssueLeave}
-    />
-  );
-};
+        }}
+        onMouseLeave={handleIssueLeave}
+      />
+    );
+  };
 
-
-  if (!essayData) {
-    return null;
-  }
-
+  if (!essayData) return null;
   const hoveredIssueData = grammarIssues.find(issue => issue.id === hoveredIssue);
+
 
   return (
     <div className="container">
@@ -251,6 +257,7 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
                       {renderHighlightedText()}
                     </div>
 
+                    {/* Updated Legend */}
                     <div style={{
                       marginTop: '30px',
                       padding: '20px',
@@ -259,26 +266,34 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
                       border: '1px solid rgba(255, 255, 255, 0.1)'
                     }}>
                       <h4 style={{ marginBottom: '15px', color: '#fff' }}>Legend:</h4>
-                      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <div style={{
-                            width: '20px',
-                            height: '20px',
-                            background: 'rgba(255, 107, 107, 0.3)',
-                            borderRadius: '4px',
-                            border: '1px solid rgba(255, 107, 107, 0.5)'
+                            width: '20px', height: '20px', background: 'rgba(255, 107, 107, 0.3)',
+                            borderRadius: '4px', border: '1px solid rgba(255, 107, 107, 0.5)'
                           }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar Issues</span>
+                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar Only</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <div style={{
-                            width: '20px',
-                            height: '20px',
-                            background: 'rgba(255, 193, 7, 0.3)',
-                            borderRadius: '4px',
-                            border: '1px solid rgba(255, 193, 7, 0.5)'
+                            width: '20px', height: '20px', background: 'rgba(255, 193, 7, 0.3)',
+                            borderRadius: '4px', border: '1px solid rgba(255, 193, 7, 0.5)'
                           }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Style Suggestions</span>
+                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Style Only</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div style={{
+                            width: '20px', height: '20px', background: 'rgba(100, 181, 246, 0.3)',
+                            borderRadius: '4px', border: '1px solid rgba(100, 181, 246, 0.5)'
+                          }}></div>
+                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Strunk & IEEE</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div style={{
+                            width: '20px', height: '20px', background: 'rgba(186, 104, 200, 0.3)',
+                            borderRadius: '4px', border: '1px solid rgba(186, 104, 200, 0.5)'
+                          }}></div>
+                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar + Style</span>
                         </div>
                       </div>
                     </div>
@@ -543,52 +558,34 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
 )}
 
 
-      <style>{`
-        .grammar-highlight {
+            <style>{`
+        .highlight-grammar-only {
           background: rgba(255, 107, 107, 0.3);
           border-bottom: 2px solid rgba(255, 107, 107, 0.6);
           cursor: pointer;
-          transition: background 0.3s ease;
         }
-        
-        .grammar-highlight:hover {
-          background: rgba(255, 107, 107, 0.5);
-        }
-        
-        .style-highlight {
+
+        .highlight-style-only {
           background: rgba(255, 193, 7, 0.3);
           border-bottom: 2px solid rgba(255, 193, 7, 0.6);
           cursor: pointer;
-          transition: background 0.3s ease;
         }
-        
-        .style-highlight:hover {
-          background: rgba(255, 193, 7, 0.5);
+
+        .highlight-style-both {
+          background: rgba(100, 181, 246, 0.3);
+          border-bottom: 2px solid rgba(100, 181, 246, 0.6);
+          cursor: pointer;
         }
-        
+
+        .highlight-grammar-style {
+          background: rgba(186, 104, 200, 0.3);
+          border-bottom: 2px solid rgba(186, 104, 200, 0.6);
+          cursor: pointer;
+        }
+
         .essay-content {
           white-space: pre-wrap;
           word-wrap: break-word;
-        }
-        
-        @media (max-width: 768px) {
-          .container > div > .card {
-            max-width: 100% !important;
-            margin: 0 10px !important;
-          }
-          
-          .card > h1 {
-            font-size: 2rem !important;
-          }
-          
-          .card > div {
-            flex-direction: column !important;
-          }
-          
-          .card > div > div:last-child {
-            width: 100% !important;
-            position: static !important;
-          }
         }
       `}</style>
     </div>
