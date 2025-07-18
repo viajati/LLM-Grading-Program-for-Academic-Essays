@@ -1,3 +1,3 @@
 - Status: Present
-- Heading: X. Acknowledgement
-- Content: We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.
+- Heading: ACKNOWLEDGEMENTS
+- Content: Support for this work was provided by MOST (Ministry of Science and Technology) Grant R1234-56K. We wish to thank A1 for their help with the experiments, and A2 for assistance with mechanical design.

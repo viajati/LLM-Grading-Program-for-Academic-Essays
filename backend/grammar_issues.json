@@ -1,85 +1,428 @@
 [
   {
     "id": "1",
-    "text": "Smart wearable devices has become increasingly prevalent in modern society.",
-    "feedback": "Subject-verb agreement. \"Devices\" is plural, so \"have\" is required.",
+    "text": "An inexpensive and simple way to control mouse by head tilt with optical sensors",
+    "feedback": "Missing article \"a\" before \"mouse\" for general reference. Capitalization for title.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "2",
-    "text": "The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.",
-    "feedback": "Subject-verb agreement (\"results\" is plural, so \"show\"; \"challenges\" is plural, so \"remain\"). Also, improved word order for \"also\".",
+    "text": "Zi-Ling Huang1, Ching-Yuan Lin2[1] 12Department of Electrical Engineering",
+    "feedback": "Formatting error with author numbers and department affiliation. Assumed \"1,2\" for clarity. Removed misplaced \"[1]\".",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "3",
-    "text": "These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities",
-    "feedback": "Subject-verb agreement. \"Devices\" is plural, so \"offer\" is required.",
+    "text": "When we think of using computer, mouse is definitely one of the important part that you don't want to miss.",
+    "feedback": "Missing article \"a\" before \"computer\"; missing article \"the\" before \"mouse\"; \"part\" should be plural \"parts\"; \"you\" is informal, changed to \"we\" for consistency with the rest of the sentence.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "4",
-    "text": "The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.",
-    "feedback": "Parallelism. All verbs in the series (\"cover,\" \"propose,\" \"discuss\") should be in the same grammatical form.",
+    "text": "However, it is not easy for everyone to control the movement of a mouse by their hands because of their disability.",
+    "feedback": "\"by their hands\" is less common than \"with their hands\"; \"their disability\" implies a specific, shared disability, changed to \"a disability\" for generality.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "5",
-    "text": "Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.",
-    "feedback": "Subject-verb agreement. \"Studies\" is plural, so \"have\" is required.",
+    "text": "To solve this problem, we invent a device that combines an LED with a photo sensor to measuring distance from the collar bone area to side chins, by which the mouse can be controlled by head tilt only.",
+    "feedback": "\"invent\" should be past participle \"have invented\" for a completed action; \"photo sensor\" should be \"photosensor\" (compound word); \"to measuring\" should be \"to measure\" (infinitive); \"collar bone\" should be \"collarbone\" (compound word); missing article \"the\" before \"side chins\"; \"by which\" is clunky, replaced with \"whereby\" for better flow and formality.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "6",
-    "text": "Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.",
-    "feedback": "Consistency in treating \"data\" as a singular mass noun, which is common in technical writing and implied by \"Data was collected\" later in the essay.",
+    "text": "The device is cheaper than others, and by evaluating with real people, it shows outstanding performance.",
+    "feedback": "\"by evaluating with real people\" is awkward, rephrased to \"through evaluation with real people\"; \"shows\" is less formal than \"demonstrates\" in academic context.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "7",
-    "text": "The system aim to provide real-time alerts while minimizing energy usage.",
-    "feedback": "Subject-verb agreement. \"System\" is singular, so \"aims\" is required.",
+    "text": "It is easy for people to use the computer with pointing device such as mouse, trackball, trackpad and so on.",
+    "feedback": "\"device\" should be plural \"devices\" as examples follow; missing article \"a\" before \"mouse\"; missing comma before \"and so on\".",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "8",
-    "text": "The device use photoplethysmography (PPG) to measure pulse",
-    "feedback": "Subject-verb agreement. \"Device\" is singular, so \"uses\" is required.",
+    "text": "For example, as reported, the US has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital or injury.",
+    "feedback": "\"US\" should be \"U.S.\" (standard abbreviation); \"congenital\" is an adjective and needs a noun, added \"conditions\".",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "9",
-    "text": "The device lacks capability for ECG-level diagnostics.",
-    "feedback": "Missing definite article. \"The\" is needed for natural phrasing when referring to a specific capability.",
+    "text": "By 2050, the number of people who cannot use their hands will be twice as many.",
+    "feedback": "\"will be\" is less precise than \"is projected to be\" for future predictions.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "10",
-    "text": "Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.",
-    "feedback": "Noun form and subject-verb agreement. \"Wearable technology\" is typically treated as a singular concept or field.",
+    "text": "So, how to design proper pointing devices for them is a great challenge for researchers.",
+    "feedback": "\"So,\" is informal, replaced with \"Therefore,\"; \"how to design\" is a question phrase, changed to gerund \"designing\" as the subject of the sentence.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "11",
-    "text": "However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.",
-    "feedback": "Subject-verb agreement. \"Issues\" is plural, so \"need\" is required.",
+    "text": "Instead of using their hands, these people can use other parts of their body, such as their eyes, tongue, head, neck or other muscles.",
+    "feedback": "\"body\" should be plural \"bodies\" as it refers to multiple people; missing comma before \"or\" in a list.",
     "type": "grammar",
     "removed": false
   },
   {
     "id": "12",
-    "text": "We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.",
-    "feedback": "Preposition usage. \"Support for\" and \"funding for\" are more idiomatic than \"support on\" and \"funding of\" in this context.",
+    "text": "Recently, many other researchers have started developing the head-controlled pointing devices [7]because if one cannot move the head or neck then he/she is probably [8]in really bad shape in the first place.",
+    "feedback": "\"other\" is redundant with \"many researchers\"; \"the\" before \"head-controlled pointing devices\" is unnecessary (general reference); informal phrasing \"in really bad shape in the first place\" rephrased for academic tone; \"then he/she\" is awkward, rephrased for better flow.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "13",
+    "text": "With this idea, we develop our device with cheaper components, namelyLEDs and photo sensors, to measure the chin distance to the collarbone on each side.",
+    "feedback": "\"develop\" should be \"have developed\" (completed action); \"namelyLEDs\" needs a space; \"photo sensors\" should be \"photosensors\" (compound word); rephrased \"chin distance to the collarbone\" for more natural phrasing.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "14",
+    "text": "The device is tested on real users, and we get positive returns from them.",
+    "feedback": "\"is tested\" should be \"was tested\" (past action); \"get positive returns\" is informal and \"returns\" is financial, changed to \"received positive feedback\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "15",
+    "text": "The result demonstrates that our devices performs well and it can surely help people, who cannot use their hands, to control the computer.",
+    "feedback": "\"devices\" should be singular \"device\" to match \"performs\"; \"surely\" is less formal than \"certainly\"; commas around \"who cannot use their hands\" are incorrect as it's a restrictive clause.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "16",
+    "text": "Take eye tracking devices for example.",
+    "feedback": "\"eye tracking\" should be hyphenated as a compound adjective; missing comma after the introductory phrase.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "17",
+    "text": "Head pointers, which [10]is usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard.",
+    "feedback": "Subject \"Head pointers\" is plural, so verb should be \"are\" instead of \"is\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "18",
+    "text": "Moreover, these kinds of devices have been smaller, consume lower power, and much cheaper[11] recently.",
+    "feedback": "\"have been smaller\" is awkward, changed to \"have become smaller\"; \"consume lower power\" is awkward, changed to \"consume less power\"; \"and much cheaper\" needs a verb, added \"are\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "19",
+    "text": "There are many advantages and limitations of tongue-operated assistive technologies for accessing computer by people who have disabilities nowadays.",
+    "feedback": "\"accessing computer\" should be \"accessing computers\" (general plural); \"by people who have disabilities\" is wordy, changed to \"by people with disabilities\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "20",
+    "text": "One of the characteristics of tongue-operated assistive technologies may be that even if you can’t move other parts of your body, you should be able to move your tongue anyway to control these devices.",
+    "feedback": "\"you can't\" and \"you should\" are informal, changed to \"one cannot\" and \"one should\"; \"anyway\" is informal, removed.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "21",
+    "text": "Despite these advantages, there are still several challenges on using these kinds of tongue-operated devices.",
+    "feedback": "\"challenges on using\" should be \"challenges in using\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "22",
+    "text": "First, most people probably don’t want to have sensors in their mouth unless they can’t feel them.",
+    "feedback": "Contractions \"don't\" and \"can't\" are informal, changed to \"do not\" and \"cannot\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "23",
+    "text": "Second, it is also hard to build waterproof case to keep the device clean.",
+    "feedback": "Missing article \"a\" before \"waterproof case\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "24",
+    "text": "Third, there may be a chance that the battery will overheat in their mouth or leak chemicals.",
+    "feedback": "\"a chance\" is less formal than \"a risk\" when discussing potential negative outcomes.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "25",
+    "text": "These are all the problems of tongue-operated assistive technologies that need to be solved.",
+    "feedback": "\"the\" is unnecessary before \"problems\" in this general statement.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "26",
+    "text": "Another alternative is speech-input software, which providse people with difficulties in typing an alternate way to type text and also control the computer.",
+    "feedback": "Typo \"providse\" corrected to \"provides\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "27",
+    "text": "But for these kinds of voice controlled devices, several issues remain to be solved.",
+    "feedback": "\"voice controlled\" should be hyphenated as a compound adjective.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "28",
+    "text": "To solve these problems, we invent a device that combines LEDs with photo sensors to measuring distances from the collar bone area to side chins, by which the mouse can be controlled by head tilt only.",
+    "feedback": "Repetition of previous errors: \"invent\" to \"have invented\"; \"photo sensors\" to \"photosensors\"; \"to measuring\" to \"to measure\"; \"collar bone\" to \"collarbone\"; \"by which\" to \"whereby\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "29",
+    "text": "We design a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer.",
+    "feedback": "\"design\" should be \"have designed\" as the system has already been designed.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "30",
+    "text": "[15]How to control mouse clicks? To solve the problem of mouse clicking, we adopt the FSR because it performs best compared to other methods.",
+    "feedback": "Question in a descriptive section rephrased to a statement; \"adopt\" should be \"adopted\" (past decision); \"performs\" should be \"performed\" (past evaluation).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "31",
+    "text": "In our system, each pair of optical sensor can be viewed as an IR transmitter and a receiver.",
+    "feedback": "\"sensor\" should be plural \"sensors\" after \"pair of\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "32",
+    "text": "A set is put on each collar bone, [16]both project IR light up to the chin on [17]its side to measure reflection [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side.",
+    "feedback": "\"collar bone\" should be \"collarbone\" (compound word); run-on sentence corrected with a semicolon; missing comma before \"whose\" for a non-restrictive clause.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "33",
+    "text": "[19]It is needed to interpret the raw data into the mouse coordinates.",
+    "feedback": "\"It is needed to interpret\" is awkward, rephrased for better flow.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "34",
+    "text": "Our system includes two ways [20]to do it: the direct-mapped mode (absolute), and the joystick mode (relative).",
+    "feedback": "\"do it\" is informal, changed to \"do so\"; comma before \"and\" in a list of two is optional, removed for conciseness.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "35",
+    "text": "when the cursor is in the right half of the screen,the X position is determined by:",
+    "feedback": "Missing space after comma.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "36",
+    "text": "In addition to calculating the position of cursor, we also need a way to click.",
+    "feedback": "Missing article \"the\" before \"cursor\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "37",
+    "text": "To solve this problem, we use a force-sensing resistor(FSR) on the cheek of the users.",
+    "feedback": "Missing space before \"(FSR)\"; \"users\" should be singular \"user\" for consistency with \"the cheek\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "38",
+    "text": "The users can inflate their cheeks for left click, or poke it with their tongues for right click.",
+    "feedback": "Missing article \"a\" before \"left click\"; \"poke it\" is ambiguous, clarified to \"poke their cheek\"; \"tongues\" should be singular \"tongue\" for consistency with \"cheek\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "39",
+    "text": "Computers nowadays all support plug-and play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. So you don’t have to install the driver.",
+    "feedback": "\"plug-and play\" should be hyphenated \"plug-and-play\"; \"So\" is informal, changed to \"Therefore,\"; \"you don't\" is informal, changed to \"users do not\"; \"the driver\" should be \"a driver\" (general).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "40",
+    "text": "In this section, we recruited some volunteers to test our prototype, and we compare our results with those of existing methods in the following subsections.[22]",
+    "feedback": "\"compare\" should be \"compared\" (past tense, as the evaluation is complete).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "41",
+    "text": "First, we ask two volunteers to test the usability of the system. In our test program, we generate a random target location with a random size, ask the user to move the cursor to the box, and then measure the move time (MT) and the path length (P). If they can’t get to the target within 2 seconds, they fail the test. The users repeat the test for 50 times.",
+    "feedback": "Verbs \"ask\", \"generate\", \"ask\", \"measure\", \"fail\", \"repeat\" should be in past tense (\"asked\", \"generated\", \"asked\", \"measured\", \"failed\", \"repeated\") to describe the experimental procedure; \"can't\" is informal, changed to \"cannot\"; \"for 50 times\" is less common than \"50 times\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "42",
+    "text": "The vertical axis shows the path efficiency (PE), which is defined to be PE = D/P.",
+    "feedback": "\"defined to be\" is less common than \"defined as\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "43",
+    "text": "The throughput is TP = ID / MT, where MT is the move time that has the same definition as in the above.",
+    "feedback": "\"as in the above\" is awkward, changed to \"as defined above\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "44",
+    "text": "Our prototype of the mouse has two optical sensors, which is controlled by an MCU integrated on a 3D-printed collar piece and a battery.",
+    "feedback": "Subject \"sensors\" is plural, so verb should be \"are\" instead of \"is\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "45",
+    "text": "The two FSRs are adhered onto the cheeks and [24]run wires down to the collar piece.",
+    "feedback": "\"run wires\" is informal, rephrased to \"wires run\" for better flow; added comma before \"and\" to separate independent clauses.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "46",
+    "text": "Moreover, the gap of PE between two users increases with ID in the joystick mode, but inversely proportional to ID in the direct-mapped mode.",
+    "feedback": "Missing verb \"is\" before \"inversely proportional\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "47",
+    "text": "We also measure the power consumption and found that BLE consumes 15 mA when it is actively transmitting.",
+    "feedback": "\"measure\" should be \"measured\" (past tense, describing a completed action).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "48",
+    "text": "The total consumption of LEDs and a photodetector is less than 3 mA max.",
+    "feedback": "\"a photodetector\" implies one, but there are two sensors, changed to plural \"photodetectors\"; \"max.\" should be \"maximum\" (full word).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "49",
+    "text": "The joystick mode is good for simple movements that can be done by relative motion.",
+    "feedback": "\"good for\" is informal, changed to \"suitable for\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "50",
+    "text": "The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since you are dividing it by a smaller target area.",
+    "feedback": "\"you are dividing it\" is informal, changed to passive voice \"it is divided\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "51",
+    "text": "We compare the usability of two different modes.",
+    "feedback": "\"compare\" should be \"compared\" (past tense, describing a completed action).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "52",
+    "text": "They can make any trajectories they want, not just 90-degree X and Y lines, so it is more efficient.",
+    "feedback": "\"They\" is vague, changed to \"Users\"; \"want\" is informal, changed to \"desire\"; \"X and Y lines\" is vague, changed to \"X and Y axis movements\"; \"so it is more efficient\" rephrased to \"making it more efficient\" for better flow.",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "53",
+    "text": "We also compare our results with the results of camera-based and IMU-based systems.",
+    "feedback": "\"compare\" should be \"compared\" (past tense, describing a completed action).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "54",
+    "text": "Despite little difference in the PE-over-ID curves, our system is much more comfortable to wear[27] and the cost is substantially less.",
+    "feedback": "\"little difference\" implies almost no difference, \"minor differences\" is more appropriate; \"cost is substantially less\" is awkward, changed to \"cost is substantially lower\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "55",
+    "text": "Due to these advantages, we are confident that our system will be one of the top technologies of choice for head-controlled mouse.",
+    "feedback": "\"top technologies of choice\" is wordy, rephrased to \"leading choices\"; added article \"a\" before \"head-controlled mouse\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "56",
+    "text": "In this paper, we have proposed a new head-controlled mouse based on the optical reflection off the chins from the collarbones for disabled person.",
+    "feedback": "\"off the chins from the collarbones\" is awkward, rephrased for clarity; \"disabled person\" is less respectful, changed to \"individuals with disabilities\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "57",
+    "text": "Compare to other existing devices, our device is much more user-friendly and consumes lower power.",
+    "feedback": "\"Compare to\" should be \"Compared to\"; \"consumes lower power\" is awkward, changed to \"consumes less power\".",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "58",
+    "text": "Also, since we are able to lower the cost, we find it more practical to make the assistive technology for wider availability to help the motion-impaired users.",
+    "feedback": "\"are able to lower\" should be \"have been able to lower\" (past action with present relevance); \"make the assistive technology for wider availability\" is awkward, rephrased for clarity; \"the motion-impaired users\" should be \"motion-impaired users\" (general).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "59",
+    "text": "For future work, firstly we plan to replace FSR with an alternative that is less intrusive and more comfortable.",
+    "feedback": "\"firstly\" is less common than \"first\" in lists; missing article \"the\" before \"FSR\" (specific component).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "60",
+    "text": "We will also make the mechanical design more integrated into the shirts or clothing instead of a collar.",
+    "feedback": "\"the shirts\" is unnecessary, changed to \"shirts\" (general).",
+    "type": "grammar",
+    "removed": false
+  },
+  {
+    "id": "61",
+    "text": "Thirdly, we aim to simplify or eliminate the calibration step of our device.",
+    "feedback": "\"Thirdly\" is less common than \"Third\" in lists.",
     "type": "grammar",
     "removed": false
   }

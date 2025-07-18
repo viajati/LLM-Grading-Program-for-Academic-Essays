@@ -2,46 +2,57 @@
 
 No violations of **Put statements in positive form**.
 
-Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
-– Rule: **Omit needless words**
-– Why it’s wrong: The word "only" is redundant. The phrase "activates sensors intermittently" already implies that the activation is not continuous or constant. Removing "only" does not diminish the clarity or meaning of the sentence.
-– Suggestion: “Battery life is extended using duty-cycled sampling, which activates sensors intermittently.”
-– Severity: 🟨 Style improvement
+No violations of **Omit needless words**.
 
 No violations of **Avoid a succession of loose sentences**.
 
-Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
-– Rule: **Express co-ordinate ideas in similar form**
-– Why it’s wrong: The two primary functions of the device (measuring pulse and tracking activity) are not expressed in parallel grammatical structures. "To measure pulse" is an infinitive phrase indicating purpose, while "combined with accelerometers for activity tracking" is a participial phrase introducing an additional component and its purpose. For coordinate ideas, a consistent grammatical form enhances clarity and conciseness.
-– Suggestion: "The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity." OR "The device uses photoplethysmography (PPG) for pulse measurement and accelerometers for activity tracking."
+No violations of **Express co-ordinate ideas in similar form**.
+
+Sentence: “In the direct-mapped mode, when the cursor is in the left half of the screen, the X position can be determined by: when the cursor is in the right half of the screen, the X position is determined by: Then, the Y position is determined by: D. Clicking In addition to calculating the position of the cursor, we also need a way to click.”
+– Rule: **Keep related words together**
+– Why it’s wrong: The heading "D. Clicking" is improperly merged with the end of the preceding sentence, separating it from its explanatory text "In addition to calculating the position of the cursor, we also need a way to click." The heading and its content are closely related and should be presented together, ideally as a distinct section or paragraph.
+– Suggestion: Reformat "D. Clicking" as a sub-heading, followed by its descriptive text. For example:
+"In the direct-mapped mode, when the cursor is in the left half of the screen, the X position can be determined by [details]; when the cursor is in the right half of the screen, the X position is determined by [details]. Then, the Y position is determined by [details].
+D. Clicking
+In addition to calculating the position of the cursor, we also need a way to click."
+– Severity: 🟥 Critical
+
+Sentence: “C. Mouse position computing [19]The raw data needs to be interpreted into the mouse coordinates.”
+– Rule: **Keep related words together**
+– Why it’s wrong: The citation "[19]" separates the sub-heading "C. Mouse position computing" from the first sentence of its content, "The raw data needs to be interpreted into the mouse coordinates." A heading and its immediate introductory sentence are closely related and should not be interrupted.
+– Suggestion: Place the citation after the first sentence of the content, or rephrase to integrate the citation more smoothly. For example: "C. Mouse position computing. The raw data needs to be interpreted into the mouse coordinates [19]."
 – Severity: 🟨 Style improvement
 
-No violations of **Keep related words together**.
+Sentence: “Our system includes two ways [20]to do so: the direct-mapped mode (absolute) and the joystick mode (relative).”
+– Rule: **Keep related words together**
+– Why it’s wrong: The citation "[20]" separates the phrase "two ways" from its infinitive complement "to do so," which explains the purpose of those ways. These words are functionally related and should be kept contiguous for better flow.
+– Suggestion: Move the citation to the end of the phrase or sentence it refers to. For example: "Our system includes two ways to do so [20]: the direct-mapped mode (absolute) and the joystick mode (relative)."
+– Severity: 🟨 Style improvement
 
 No violations of **Misuse of "Worth while"**.
 
 No violations of **Misuse of "Would"**.
 
-Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+Sentence: “[15]The control of mouse clicks is also addressed.”
 – Rule: **Use the active voice**
-– Why it’s wrong: The sentence uses the passive voice ("is extended"). The subject ("Battery life") is receiving the action, rather than performing it. While the agent (duty-cycled sampling) is mentioned, rephrasing in the active voice makes the sentence more direct and concise.
-– Suggestion: “Duty-cycled sampling extends battery life, as it only activates sensors intermittently.” or “We extend battery life using duty-cycled sampling, which only activates sensors intermittently.”
+– Why it’s wrong: The sentence uses the passive voice ("is addressed"), which obscures the agent performing the action.
+– Suggestion: Rephrase to specify who or what is addressing the control of mouse clicks. For example, "We also address the control of mouse clicks." or "This paper also addresses the control of mouse clicks."
 – Severity: 🟨 Style improvement
 
-Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts. The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking. Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
-– Rule: **In summaries, keep to one tense**
-– Why it’s wrong: The first sentence uses the past tense ("We applied") to describe an action, while the subsequent sentences use the present tense ("The device uses", "is extended", "activates") to describe the current characteristics and functions of the device. In a summary of a technical approach, maintaining a consistent tense throughout (e.g., all present tense for system description) enhances coherence.
-– Suggestion: Rephrase the first sentence to align with the present tense used for the device's description. For example: "A hybrid filtering algorithm *is applied* to remove noise from motion artifacts." or "The system *applies* a hybrid filtering algorithm to remove noise from motion artifacts."
-– Severity: 🟨 Style improvement
+No violations of **In summaries, keep to one tense**.
 
 No violations of **Place the emphatic words of a sentence at the end**.
 
-No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
+Sentence: “A. Computers nowadays all support plug-and-play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip.”
+– Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
+– Why it’s wrong: This sentence introduces a new topic (general information about existing computer mouse technology and solutions) that is distinct from the preceding sentences, which describe the specific steps and sensing mechanism of the proposed method. It appears to be the start of a new sub-section (indicated by "A.") but is not separated into a new paragraph, thus violating the principle of one paragraph per coherent topic.
+– Suggestion: Start a new paragraph (and potentially a new sub-section) for this new topic to maintain paragraph unity.
+– Severity: 🟨 Style improvement
 
-Sentence: “Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.”
+Sentence: “Although nodding movement is analogous to tapping on a trackpad, it can be confusing. Our proposed method includes four steps: sensing, computing mouse position, clicking, and connecting to the computer. A set is put on each collarbone; [16]both project IR light up to the chin on [17]its side to measure reflection, [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side. [15]The control of mouse clicks is also addressed. E. Connecting to computer The Bluetooth Low Energy protocol is used to link to the computer wirelessly.”
 – Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
-– Why it’s wrong: The paragraph begins by introducing the device's core sensing technologies (PPG and accelerometers for pulse and activity tracking). While the second sentence elaborates on signal processing, the final sentence introduces a new, distinct technical aspect (battery life extension through duty-cycled sampling) that does not directly conform to or conclude the initial topic of measurement and tracking. The ending does not circle back to or summarize the main idea introduced at the beginning of the paragraph.
-– Suggestion: To improve conformity, either broaden the initial topic sentence to encompass all technical aspects discussed (e.g., "The device integrates advanced sensing, signal processing, and power management strategies...") or consider splitting the content into separate paragraphs if the topics are distinct enough (e.g., one for sensing/processing, another for power management).
+– Why it’s wrong: The paragraph begins by discussing the confusion of nodding movement, but then immediately shifts to describing a proposed method and its steps. The concluding sentence details one specific aspect of the proposed method's implementation ("Connecting to computer"). The initial topic (confusion of nodding) does not align with the concluding topic (detail of connection protocol for the proposed method), indicating a lack of conformity between the beginning and end of the paragraph's focus. The true topic sentence for the bulk of the paragraph ("Our proposed method includes four steps...") is not the opening sentence.
+– Suggestion: Rephrase the opening sentence to clearly introduce the main topic of the paragraph, which appears to be the "proposed method." Alternatively, split the paragraph: begin a new paragraph with "Our proposed method includes four steps..." and ensure the preceding paragraph concludes appropriately. The inline sub-heading "E. Connecting to computer" should be either integrated smoothly into the paragraph or made into a proper sub-section/new paragraph.
 – Severity: 🟨 Style improvement
 
 No violations of **Do not break sentences in two**.
@@ -86,7 +97,8 @@ No violations of **Misuse of "One of the most"**.
 
 No violations of **Misuse of "People"**.
 
-No violations of **Misuse of "Phase"**.
+⚠️ Error: Maximum retries reached for Misuse of "Phase"
+
 
 No violations of **Misuse of "Possess"**.
 
@@ -118,13 +130,7 @@ No violations of **Misuse of "Worth while"**.
 
 No violations of **Misuse of "Would"**.
 
-Sentence: “The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.”
-– Rule: **Express co-ordinate ideas in similar form**
-– Why it’s wrong: The two purposes, "to measure pulse" (an infinitive phrase) and "for activity tracking" (a prepositional phrase), are not expressed in parallel grammatical form, even though they serve similar functions for different components.
-– Suggestion: To achieve parallelism, either use two infinitive phrases or two prepositional phrases.
-    *   Option 1 (Infinitive phrases): "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers to track activity."
-    *   Option 2 (Prepositional phrases): "The device uses photoplethysmography (PPG) for pulse measurement, combined with accelerometers for activity tracking."
-– Severity: 🟨 Style improvement
+No violations of **Express co-ordinate ideas in similar form**.
 
 No violations of **Misuse of "As to whether"**.
 

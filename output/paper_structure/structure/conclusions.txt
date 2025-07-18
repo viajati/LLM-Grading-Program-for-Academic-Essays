@@ -1,3 +1,3 @@
 - Status: Present
-- Heading: IX. Conclusions
-- Content: Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+- Heading: V. CONCLUSIONS
+- Content: In this paper, we have proposed a new head-controlled mouse based on optical reflection from the collarbones off the chins for individuals with disabilities. Compared to other existing devices, our device is much more user-friendly and consumes less power. Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users. For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable. We will also make the mechanical design more integrated into shirts or clothing instead of a collar. Third, we aim to simplify or eliminate the calibration step of our device.

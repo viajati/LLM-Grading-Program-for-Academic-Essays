@@ -2,7 +2,17 @@
 
 No violations of **Put statements in positive form**.
 
-No violations of **Omit needless words**.
+Sentence: “For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "first" is redundant when already introduced by "For future work." Additionally, "that is" can be omitted for conciseness.
+– Suggestion: For future work, we plan to replace the FSR with a less intrusive and more comfortable alternative.
+– Severity: 🟨 Style improvement
+
+Sentence: “Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "have been able to" is often wordy and can be replaced with a more direct verb.
+– Suggestion: Also, since we lowered the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users.
+– Severity: 🟨 Style improvement
 
 No violations of **Avoid a succession of loose sentences**.
 
@@ -14,26 +24,22 @@ No violations of **Misuse of "Worth while"**.
 
 No violations of **Misuse of "Would"**.
 
-Sentence: “However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.”
-– Rule: **Use the active voice**
-– Why it’s wrong: The sentence uses the passive voice ("need to be addressed"). The agent performing the action of addressing is not explicitly stated, making the sentence less direct.
-– Suggestion: “However, we need to address issues such as interoperability, power consumption, and user comfort before large-scale deployment is feasible.”
-– Severity: 🟨 Style improvement
+No violations of **Use the active voice**.
 
 No violations of **In summaries, keep to one tense**.
 
 No violations of **Place the emphatic words of a sentence at the end**.
 
-Sentence: “However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible. Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention.”
+Sentence: “Third, we aim to simplify or eliminate the calibration step of our device. We will also make the mechanical design more integrated into shirts or clothing instead of a collar. Compared to other existing devices, our device is much more user-friendly and consumes less power. For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable. Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users.”
 – Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
-– Why it’s wrong: This paragraph discusses two distinct topics. The first sentence addresses challenges and prerequisites for large-scale deployment, while the second sentence shifts to the current transformative impact of wearable technology on healthcare. While both relate to wearable technology, they represent different aspects (obstacles vs. benefits) that could be better served by separate paragraphs to maintain focus and clarity.
-– Suggestion: Consider separating these two ideas into distinct paragraphs. For example, one paragraph could focus on the remaining challenges, and another on the current positive impact. Alternatively, if kept in one paragraph, ensure a stronger logical connection or transition between the two ideas to present them as facets of a single overarching topic.
+– Why it’s wrong: This single paragraph discusses two distinct main topics: the current features and advantages of the device, and future work/plans. For better clarity and organization, these two topics should be separated.
+– Suggestion: Break this into two paragraphs. The first paragraph could cover the current device's characteristics and benefits. The second paragraph, starting with "For future work," could detail the planned future developments.
 – Severity: 🟨 Style improvement
 
-Sentence: “Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention.”
+Sentence: “Third, we aim to simplify or eliminate the calibration step of our device. We will also make the mechanical design more integrated into shirts or clothing instead of a collar. Compared to other existing devices, our device is much more user-friendly and consumes less power. For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable. Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users.”
 – Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
-– Why it’s wrong: The paragraph begins by introducing issues that need to be addressed for the large-scale deployment of wearable technology. However, the final sentence shifts focus to the general benefits and transformative power of wearable technology in healthcare, rather than concluding the discussion on the initial topic of deployment challenges or their implications. This creates a thematic disconnect between the beginning and the end of the paragraph.
-– Suggestion: To conform to the rule, the paragraph should either elaborate on the challenges and conclude by reiterating their importance for successful deployment, or the final sentence should be developed into a new paragraph focusing on the benefits. Alternatively, the paragraph could be restructured to ensure the ending directly relates to and concludes the idea presented in the topic sentence. For example, it could end by stating how addressing the mentioned issues is crucial for the full realization of wearable technology's transformative potential.
+– Why it’s wrong: The paragraph begins by discussing current aims and advantages of the device (simplifying calibration, integrated design, user-friendliness, power consumption). However, it then abruptly shifts to a new topic, "For future work," without a new paragraph or a broader topic sentence to encompass both current aspects and future plans. The ending sentence relates to future work, which does not conform to the initial topic sentence about current aims. This creates a lack of unity within the paragraph.
+– Suggestion: Split this into two paragraphs. The first paragraph could focus on the current device's features and advantages. The second paragraph, starting with "For future work," would detail future plans. Alternatively, if kept as one paragraph, the topic sentence needs to be much broader to introduce both current and future aspects.
 – Severity: 🟨 Style improvement
 
 No violations of **Do not break sentences in two**.
@@ -110,7 +116,11 @@ No violations of **Misuse of "Worth while"**.
 
 No violations of **Misuse of "Would"**.
 
-No violations of **Express co-ordinate ideas in similar form**.
+Sentence: “Compared to other existing devices, our device is much more user-friendly and consumes less power.”
+– Rule: **Express co-ordinate ideas in similar form**
+– Why it’s wrong: The two coordinated ideas describing the device's advantages ("is much more user-friendly" and "consumes less power") are not expressed in parallel grammatical form. The first uses a linking verb ("is") followed by an adjective phrase, while the second uses an action verb ("consumes") followed by a noun phrase. For strict parallelism, both should follow a similar structure.
+– Suggestion: “Compared to other existing devices, our device is much more user-friendly and less power-consuming.” (This makes both coordinated elements predicate adjectives.)
+– Severity: 🟨 Style improvement
 
 No violations of **Misuse of "As to whether"**.
 

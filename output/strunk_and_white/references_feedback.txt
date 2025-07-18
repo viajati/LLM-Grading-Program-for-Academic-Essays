@@ -2,7 +2,11 @@
 
 No violations of **Put statements in positive form**.
 
-No violations of **Omit needless words**.
+Sentence: “IEEE Journal of Translational Engineering in Health and Medicine, 1:2100212– 2100212, 2013.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The page range "2100212– 2100212" is redundant. If the article is on a single page, the range notation is unnecessary. If it spans multiple pages, the start and end page numbers should be different.
+– Suggestion: If the article is on a single page, write "1:2100212". If it spans a range, ensure the start and end page numbers are distinct (e.g., "1:2100212–2100213").
+– Severity: 🟨 Style improvement
 
 No violations of **Avoid a succession of loose sentences**.
 
@@ -20,9 +24,13 @@ No violations of **In summaries, keep to one tense**.
 
 No violations of **Place the emphatic words of a sentence at the end**.
 
-No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
+Sentence: “IEEE Journal of Translational Engineering in Health and Medicine, 1:2100212– 2100212, 2013. Journal of Neural Engineering, 5(2):101, 2008. Journal of Experimental Psychology, 121(3):262–269, October 1992. [7] Industrial Safety & Hygene News. [4] P. M. Fitts.”
+– Rule: **Make the paragraph the unit of composition: one paragraph to each topic**
+– Why it’s wrong: The text presents multiple distinct bibliographic references as a single continuous block. In a references section, each individual reference constitutes a separate "topic" and should be presented as a distinct unit of composition, typically on its own line, rather than being run together.
+– Suggestion: Each reference should be listed as a separate, distinct entry, usually on its own line, and formatted according to a consistent citation style (e.g., as a numbered or bulleted list).
+– Severity: 🟨 Style improvement
 
-No violations of **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**. The provided text is a reference entry, not a prose paragraph, and therefore the rule regarding topic sentences does not apply.
+No violations of **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**.
 
 No violations of **Do not break sentences in two**.
 
@@ -68,7 +76,8 @@ No violations of **Misuse of "People"**.
 
 No violations of **Misuse of "Phase"**.
 
-No violations of **Misuse of "Possess"**.
+⚠️ Error: Maximum retries reached for Misuse of "Possess"
+
 
 No violations of **Misuse of "Respective, respectively"**.
 
@@ -92,7 +101,8 @@ No violations of **Misuse of "Viewpoint"**.
 
 No violations of **Misuse of "While"**.
 
-No violations of **Misuse of "Whom"**.
+⚠️ Error: Maximum retries reached for Misuse of "Whom"
+
 
 No violations of **Misuse of "Worth while"**.
 

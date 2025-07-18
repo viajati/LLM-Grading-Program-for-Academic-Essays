@@ -1,8 +1,34 @@
 ## Strunk & White Feedback — Abstract
 
-No violations of **Put statements in positive form**.
+Sentence: “When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss.”
+– Rule: **Put statements in positive form**
+– Why it’s wrong: The statement uses a negative construction ("don't want to miss") instead of a more direct and positive phrasing.
+– Suggestion: “When we think of using a computer, the mouse is definitely one of the important parts that we consider essential.”
+– Severity: 🟨 Style improvement
 
-No violations of **Omit needless words**.
+Sentence: “However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability.”
+– Rule: **Put statements in positive form**
+– Why it’s wrong: The statement uses a negative construction ("not easy") instead of a more direct and positive phrasing.
+– Suggestion: “However, it is difficult for some people to control the movement of a mouse with their hands because of a disability.”
+– Severity: 🟨 Style improvement
+
+Sentence: “When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "definitely one of the important parts that we don't want to miss" is wordy and contains redundancies. "Definitely" is often a needless intensifier. If something is "important," it is implied that one would not want to miss it. The opening phrase "When we think of using a computer" can also be more concise.
+– Suggestion: “When using a computer, the mouse is an important part.” or “The mouse is an important part of computer use.”
+– Severity: 🟨 Style improvement
+
+Sentence: “The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.”
+– Rule: **Omit needless words**
+– Why it’s wrong: The phrase "with real people" is redundant. Evaluation, especially in a technical context, inherently implies testing with actual subjects or data, making "real people" unnecessary.
+– Suggestion: “The device is cheaper than others, and through evaluation, it demonstrates outstanding performance.”
+– Severity: 🟨 Style improvement
+
+Sentence: “However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability.”
+– Rule: **Omit needless words**
+– Why it’s wrong: "The movement of a mouse" is redundant; "control a mouse" implies controlling its movement. "With their hands" is also redundant in the context of controlling a traditional mouse, as manual control is the default method being discussed as problematic.
+– Suggestion: “However, it is not easy for everyone to control a mouse because of a disability.”
+– Severity: 🟨 Style improvement
 
 No violations of **Avoid a succession of loose sentences**.
 
@@ -14,33 +40,34 @@ No violations of **Misuse of "Worth while"**.
 
 No violations of **Misuse of "Would"**.
 
-No violations of **Use the active voice**.
-
-Sentence: “Smart wearable devices have become increasingly prevalent in modern society.”
-– Rule: **In summaries, keep to one tense**
-– Why it’s wrong: The abstract mixes present simple tense (e.g., "explores", "show", "remain") with present perfect tense ("have become"). For consistency in a summary, a single tense should be maintained.
-– Suggestion: Rephrase the sentence to use the present simple tense, aligning with the rest of the abstract. For example, "Smart wearable devices are increasingly prevalent in modern society."
+Sentence: “To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only.”
+– Rule: **Use the active voice**
+– Why it’s wrong: The phrase "can be controlled" uses the passive voice. While grammatically correct, active voice generally leads to more direct and concise phrasing.
+– Suggestion: "To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby head tilt alone can control the mouse."
 – Severity: 🟨 Style improvement
 
-Sentence: “Smart wearable devices have become increasingly prevalent in modern society.”
-– Rule: **Place the emphatic words of a sentence at the end**
-– Why it’s wrong: While the phrase "increasingly prevalent in modern society" conveys the main idea, the most emphatic word, "prevalent," is not positioned at the absolute end of the sentence. Placing the contextual phrase "in modern society" after "prevalent" slightly diminishes the direct impact and emphasis on the core idea of prevalence itself.
-– Suggestion: "In modern society, smart wearable devices have become increasingly prevalent."
-– Severity: 🟩 Minor polish
+Sentence: “To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only.”
+– Rule: **In summaries, keep to one tense**
+– Why it’s wrong: The sentence mixes the present perfect tense ("have invented") to describe the completed action of invention with the present simple tense ("combines") and present modal ("can be controlled") to describe the device's current features and capabilities. This shift in tense violates the principle of maintaining a single, consistent tense throughout a summary.
+– Suggestion: To adhere strictly to one tense, consider rephrasing to use a consistent present tense throughout the abstract, for example, "To solve this problem, we invent a device that combines..." or "A device is invented that combines..." Alternatively, if the primary tense for the abstract is present perfect for actions, ensure all verbs align. However, in scientific abstracts, it is common practice to use present perfect for the research action and present simple for the device's current properties and results. If the intent is to allow for logical tense shifts, this rule might need re-evaluation or clarification.
+– Severity: 🟨 Style improvement
+
+No violations of **Place the emphatic words of a sentence at the end**.
 
 No violations of **Make the paragraph the unit of composition: one paragraph to each topic**.
 
-Sentence: “This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. Smart wearable devices have become increasingly prevalent in modern society.”
-– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
-– Why it’s wrong: The first sentence, intended as the topic sentence, uses the pronoun "their" without a clear antecedent. The necessary context ("Smart wearable devices") is provided in the subsequent sentence, which disrupts the clarity and effectiveness of the paragraph's opening. A topic sentence should clearly establish the subject and main point at the outset.
-– Suggestion: Reorder the sentences to introduce "Smart wearable devices" first, then state the paper's focus. For example: "Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment."
-– Severity: 🟨 Style improvement
+No violations of **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**.
 
 No violations of **Form the possessive singular of nouns with 's**.
 
 No violations of **Use a comma after each term in a series of three or more with a single conjunction**.
 
-No violations of **Enclose parenthetic expressions between commas**.
+Sentence: “The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.”
+– Rule: **Enclose parenthetic expressions between commas**
+– Why it’s wrong: The phrase "through evaluation with real people" is a parenthetic expression that provides additional, non-essential information about how the performance was demonstrated. While it is correctly followed by a comma, it is not preceded by one, which is necessary to fully enclose the parenthetic element.
+– Suggestion: Enclose the parenthetic expression "through evaluation with real people" with commas on both sides.
+Revised: "The device is cheaper than others, and, through evaluation with real people, it demonstrates outstanding performance."
+– Severity: 🟨 Style improvement
 
 No violations of **Place a comma before 'and' or 'but' introducing an independent clause**.
 

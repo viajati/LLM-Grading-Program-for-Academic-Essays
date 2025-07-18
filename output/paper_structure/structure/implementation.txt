@@ -1,3 +1,3 @@
-- Status: Present
-- Heading: VI. Implementation
-- Content: We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. Details about the implementation (e.g., "MCU integrated on a 3D-printed collar piece", "Bluetooth Low Energy protocol", "FSRs are adhered onto the cheeks") are integrated within the Technical Approach and Evaluation sections.

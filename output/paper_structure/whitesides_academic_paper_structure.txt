@@ -1,224 +1,197 @@
-Here's the evaluation of your paper sections against Whitesides' rules:
-
----
-
-## 📌 Title
-- **Content:** The Role of Smart Wearables in Future Healthcare
-- **Whitesides' Rules Check:**
-  *   **Be clear and specific; avoid humor or vagueness.**
-    *   ❌ **Not followed.** The title is quite broad and vague. Based on the content of the paper (which describes a specific modular framework, technical approach, implementation, and evaluation of a prototype), the title "The Role of Smart Wearables in Future Healthcare" sounds more like a review article or a general opinion piece, rather than a technical paper presenting novel work. It doesn't convey the specific contribution (e.g., a framework, a system, an evaluation).
-  *   **Use informative phrasing and include key concepts.**
-    *   ❌ **Not followed.** Key concepts like "modular framework," "evaluation metrics," "data integration challenges," or specific technologies (e.g., PPG, BLE) are missing from the title, making it less informative about the paper's actual content.
-  *   **Titles are crucial for discoverability and first impressions.**
-    *   ⚠️ **Partially followed.** While it's discoverable for general "wearables in healthcare," it's not specific enough to attract readers looking for a technical contribution on system design, implementation, or evaluation in this domain.
-
----
-
-## 📌 Abstract
-- **Content:** Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
-- **Whitesides' Rules Check:**
-  *   **Write the abstract last.**
-    *   ✅ **Followed.** (Cannot be directly assessed from content, but assumed best practice).
-  *   **Concisely summarize the objective, method, key results, and implications.**
-    *   ❌ **Not followed.**
-        *   **Objective:** Stated as "explores their impact on healthcare," which is too general. The paper's actual objective, as inferred from the Introduction and other sections, is to propose and evaluate a framework/system for integrating wearables in healthcare.
-        *   **Method:** Completely missing. There is no mention of the modular framework, the specific sensors (PPG, accelerometers), filtering algorithms, or the prototype implementation.
-        *   **Key Results:** "The results show promising outcomes" is too vague. Specific quantitative results (e.g., 97% accuracy, 32-hour battery life) are not mentioned.
-        *   **Implications:** "challenges also remain, such as data privacy and energy efficiency" is mentioned, but it's not directly tied to the paper's specific findings or the proposed system's performance.
-  *   **Avoid undefined terms and citations.**
-    *   ✅ **Followed.** No undefined terms or citations.
-  *   **Think of it as a mini-version of the paper: problem → result → impact.**
-    *   ❌ **Not followed.** It lacks the specific problem addressed by *this paper's solution*, the methods used, and the concrete results. It reads more like a general overview of the field rather than a summary of the specific research presented.
-
----
-
-## 📌 Introduction
-- **Content:** In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
-- **Whitesides' Rules Check:**
-  *   **Begin with the central motivation and hypothesis.**
-    *   ✅ **Followed.** The motivation "to examine how wearables improve healthcare delivery and outcomes" is stated, and the contribution (framework) implies the central hypothesis.
-  *   **Include: Objectives, Justification (why it matters), Background (what’s been done), Roadmap (what to expect).**
-    *   ✅ **Followed.**
-        *   **Objectives:** "to examine how wearables improve healthcare delivery and outcomes."
-        *   **Justification:** Implied by "changed how people interact with health data" and "useful for both patients and clinicians."
-        *   **Background:** Briefly touched upon, setting the stage for the problem.
-        *   **Roadmap:** "The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities." - Clear roadmap provided.
-  *   **The first sentence should state the purpose clearly.**
-    *   ❌ **Not followed.** The first sentence, "In recent years, wearable technology has changed how people interact with health data," is a general statement about the field. The actual purpose of *this paper* is stated later in the paragraph.
-
----
-
-## 📌 Background
-- **Content:** Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
-- **Whitesides' Rules Check:**
-  *   **Only include essential context to understand your work.**
-    *   ✅ **Followed.** Provides a concise and relevant historical and current context for wearables in healthcare.
-  *   **Avoid full literature reviews or digressions.**
-    *   ✅ **Followed.** It's brief and to the point, avoiding excessive detail.
-  *   **Support the significance of the problem, not re-tell history.**
-    *   ✅ **Followed.** It effectively leads to and supports the significance of the problem by highlighting "a lack of standardized frameworks for assessing their long-term impact."
-
----
-
-## 📌 Related Work
-- **Status:** Missing
-- **Content:** This section should discuss specific existing wearable health systems or studies, compare them to the proposed work, and highlight how this work offers improvements (e.g., faster, more efficient, better solution quality, or addresses gaps in existing frameworks).
-- **Whitesides' Rules Check:**
-  *   **Discuss prior research that relates to your work.**
-    *   ❌ **Not followed.** The section is missing.
-  *   **Highlight the gap your study addresses.**
-    *   ❌ **Not followed.** The section is missing.
-  *   **Be critical but fair.**
-    *   ❌ **Not followed.** The section is missing.
-  *   **Place it where it helps most (beginning or end).**
-    *   ❌ **Not followed.** The section is missing.
-
----
-
-## 📌 Problem Statement
-- **Content:** Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
-- **Whitesides' Rules Check:**
-  *   **Clearly articulate the scientific or technical gap.**
-    *   ✅ **Followed.** Clearly articulates the gaps: lack of integration, inconsistent data formats, lack of regulatory oversight, and patient compliance issues.
-  *   **Ensure alignment between stated objectives and actual contributions.**
-    *   ✅ **Followed.** The problems stated (data inconsistency, regulatory oversight, compliance) align well with the paper's stated contribution (a framework for evaluating systems based on reliability, scalability, and user compliance) and the system's design goals (e.g., minimizing energy usage for better compliance).
-  *   **Avoid clichés or obvious claims.**
-    *   ✅ **Followed.** The claims are specific and relevant to the domain.
+Here's the evaluation of the provided academic paper sections against Whitesides' rules:
 
 ---
 
 ## 📌 Problem Formulation
-- **Status:** Missing
-- **Content:** This section should define the problem more formally using data structures, equations, or specific representations of the inconsistent data formats or the data quality issues mentioned in the problem statement.
-- **Whitesides' Rules Check:**
-  *   **Define variables, assumptions, and methods for analysis.**
-    *   ❌ **Not followed.** The section is missing.
-  *   **Show how the formulation aligns with objectives.**
-    *   ❌ **Not followed.** The section is missing.
-  *   **Be explicit in structure; aim for reader clarity.**
-    *   ❌ **Not followed.** The section is missing.
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. The problem formulation, specifically the equations for mouse position computing, is integrated into the "C. Mouse position computing" subsection of the Technical Approach.
 
----
-
-## 📌 System Overview
-- **Content:** We propose a modular framework that includes a wearable device, a secure cloud server, and a clinician interface. Data is encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms. The system aims to provide real-time alerts while minimizing energy usage.
-- **Whitesides' Rules Check:**
-  *   **Use diagrams and high-level descriptions.**
-    *   ⚠️ **Partially followed.** A high-level description is provided, outlining the modular components and data flow. However, Whitesides explicitly recommends using "diagrams" for a system overview, which are not present in the text provided. A diagram would significantly enhance clarity and understanding.
-  *   **Focus on novel components of the system.**
-    *   ✅ **Followed.** It highlights "lightweight algorithms" and the aim of "minimizing energy usage," which could be novel aspects of the system.
-  *   **Provide top-down clarity, not low-level technicalities first.**
-    *   ✅ **Followed.** It starts with the overall architecture (wearable, server, interface) before mentioning specific technologies like BLE.
+**Whitesides' Rule Check:**
+- Clearly articulate the scientific or technical gap: ❌ The problem is mentioned implicitly in the Introduction and explicitly in the Technical Approach, but it is not presented as a dedicated, structured "Problem Formulation" section. This makes it less clear and explicit than Whitesides recommends for a standalone section.
+- Ensure alignment between stated objectives and actual contributions: ⚠️ While the problem is stated, its formulation (variables, assumptions, methods for analysis) is scattered, making it harder to explicitly align with objectives.
+- Avoid clichés or obvious claims: ✅ N/A (section missing).
 
 ---
 
 ## 📌 Technical Approach
-- **Content:** The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking. We applied a hybrid filtering algorithm to remove noise from motion artifacts. Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
-- **Whitesides' Rules Check:**
-  *   **Present methods and reasoning clearly.**
-    *   ✅ **Followed.** The methods (PPG, accelerometers, hybrid filtering, duty-cycled sampling) are clearly stated, along with their immediate purpose (measure pulse, activity tracking, remove noise, extend battery life).
-  *   **Justify design choices.**
-    *   ⚠️ **Partially followed.** It states *what* was done and *why* (e.g., hybrid filtering to remove noise, duty-cycled sampling for battery life). However, it doesn't delve into *why these specific methods* were chosen over alternatives, or the underlying reasoning for their selection.
-  *   **Organize by topic, not by the sequence of experimentation.**
-    *   ✅ **Followed.** The content is organized by the technical components and techniques used, not a chronological lab narrative.
-  *   **Use clear and precise language for complex processes.**
-    *   ✅ **Followed.** The language is clear and concise for describing the technical aspects.
+- Status: Present
+- Heading: III. TECHNICAL APPROACH
+- Content: A. Problem We have designed a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer. [15]The control of mouse clicks is also addressed. To solve the problem of mouse clicking, we adopted the FSR because it performed best compared to other methods. Our proposed method includes four steps: sensing, computing mouse position, clicking, and connecting to the computer. B. Sensing In our system, each pair of optical sensors can be viewed as an IR transmitter and a receiver. A set is put on each collarbone; [16]both project IR light up to the chin on [17]its side to measure reflection, [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side. C. Mouse position computing [19]The raw data needs to be interpreted into the mouse coordinates. Our system includes two ways [20]to do so: the direct-mapped mode (absolute) and the joystick mode (relative). The direct-mapped mode is more intuitive, while the joystick mode can be more helpful for the severely disabled. In this section, we explain the mechanism for the direct-mapped mode only. In the direct-mapped mode, when the cursor is in the left half of the screen, the X position can be determined by: when the cursor is in the right half of the screen, the X position is determined by: Then, the Y position is determined by: D. Clicking In addition to calculating the position of the cursor, we also need a way to click. Although nodding movement is analogous to tapping on a trackpad, it can be confusing. To solve this problem, we use a force-sensing resistor (FSR) on the cheek of the user. The users can inflate their cheeks for a left click, or poke their cheek with their tongue for a right click. E. Connecting to computer The Bluetooth Low Energy protocol is used to link to the computer wirelessly. Computers nowadays all support plug-and-play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. Therefore, users do not have to install a driver.
 
----
-
-## 📌 Implementation
-- **Content:** We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
-- **Whitesides' Rules Check:**
-  *   **Focus on what’s critical for reproducibility.**
-    *   ✅ **Followed.** Specific hardware (Arduino Nano BLE, MAX30102) is mentioned, which is crucial for reproducibility. Details about testing (10 users, 24 hours) also contribute.
-  *   **Omit unimportant details.**
-    *   ✅ **Followed.** The section is concise and focuses on key implementation aspects.
-  *   **Be systematic and ordered; avoid narrative of lab work.**
-    *   ✅ **Followed.** It systematically describes the prototype, testing, data flow, and interface without being a chronological "we did this, then we did that" narrative.
-  *   **Mention tools, frameworks, and libraries used.**
-    *   ⚠️ **Partially followed.** Specific hardware (Arduino Nano BLE, MAX30102) is mentioned. "Our cloud platform" and "web portal" imply software tools/frameworks, but their specific names or types are not provided, which would enhance reproducibility.
-
----
-
-## 📌 Evaluation
-- **Content:** We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours). User feedback was collected through questionnaires. Many reported high satisfaction but some complained about strap discomfort. Our results demonstrate feasibility for short-term health monitoring.
-- **Whitesides' Rules Check:**
-  *   **Focus on figures, tables, and data—use text to explain them.**
-    *   ⚠️ **Partially followed.** The text *mentions* specific data points (97%, 1.2s, 32 hours) and qualitative feedback. However, Whitesides emphasizes that the text should *explain* figures and tables, implying these visual aids should be present. Without actual figures or tables, the data is presented only as raw numbers in text, which is less impactful.
-  *   **Start with the most important results, not chronological order.**
-    *   ✅ **Followed.** It starts with quantitative performance metrics (accuracy, latency, battery life) before moving to qualitative user feedback, which is a logical order of importance.
-  *   **Include measurements, comparisons, and interpretation.**
-    *   ✅ **Followed.** Measurements are provided (97%, 1.2s, 32 hours). Interpretation ("demonstrate feasibility for short-term health monitoring") is also included. Comparisons to other systems are not explicitly in this section, but might be covered elsewhere.
-  *   **Discuss negative or null results transparently.**
-    *   ✅ **Followed.** The mention of "some complained about strap discomfort" is a good example of transparently discussing negative user feedback.
-
----
-
-## 📌 Discussion
-- **Content:** Although the framework performs well, some limitations exist. The device lacks the capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
-- **Whitesides' Rules Check:**
-  *   **Add interpretation beyond what’s in Results.**
-    *   ✅ **Followed.** It goes beyond simply stating the evaluation numbers by discussing the implications of the system's capabilities and limitations.
-  *   **Emphasize the meaning and implications.**
-    *   ✅ **Followed.** By discussing limitations and suggesting future work, it emphasizes the meaning of the current findings and their implications for future development.
-  *   **Don’t just restate results—discuss their relevance.**
-    *   ✅ **Followed.** It does not restate the results but rather discusses their context and what they mean for the system's applicability and future.
-  *   **Consider alternative interpretations or limitations.**
-    *   ✅ **Followed.** Clearly identifies and discusses limitations of the current framework/device.
+**Whitesides' Rule Check:**
+- Present methods and reasoning clearly: ✅ The methods for sensing, computing, clicking, and connecting are presented clearly.
+- Justify design choices: ⚠️ Some design choices are justified (e.g., FSR for clicking, BLE for connection), but the fundamental choice of optical sensing via chin-to-collarbone distance is stated as a design rather than deeply justified within this section.
+- Organize by topic, not by the sequence of experimentation: ✅ The section is well-organized by functional topics (Sensing, Mouse position computing, Clicking, Connecting).
+- Use clear and precise language for complex processes: ✅ The language is clear, and the inclusion of equations for mouse position computing is precise.
 
 ---
 
 ## 📌 Conclusions
-- **Content:** Wearable technology is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
-- **Whitesides' Rules Check:**
-  *   **Give high-level takeaways, not summaries.**
-    *   ⚠️ **Partially followed.** It provides high-level takeaways about the field of wearable technology in healthcare. However, it largely summarizes the *general challenges* in the field rather than providing specific high-level takeaways or implications directly derived from *this paper's specific findings, framework, or prototype evaluation*. It doesn't clearly answer "What did *I* learn?" from *this specific research*.
-  *   **Emphasize the significance of findings.**
-    *   ❌ **Not followed.** It emphasizes the general significance of wearable technology, but it fails to emphasize the significance of *this paper's specific findings* (e.g., the effectiveness of the proposed framework, the prototype's performance, or the insights gained from its evaluation).
-  *   **Answer: What did I learn? Why does it matter?**
-    *   ❌ **Not followed.** It answers what *needs to be addressed* in the field, but not what *this specific paper* learned or why *its particular contributions* (the framework, the prototype, the evaluation results) matter.
-  *   **Avoid introducing new results or concepts.**
-    *   ✅ **Followed.** No new results or concepts are introduced.
+- Status: Present
+- Heading: V. CONCLUSIONS
+- Content: In this paper, we have proposed a new head-controlled mouse based on optical reflection from the collarbones off the chins for individuals with disabilities. Compared to other existing devices, our device is much more user-friendly and consumes less power. Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users. For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable. We will also make the mechanical design more integrated into shirts or clothing instead of a collar. Third, we aim to simplify or eliminate the calibration step of our device.
+
+**Whitesides' Rule Check:**
+- Give high-level takeaways, not summaries: ⚠️ The first paragraph summarizes the device and its advantages, which is a summary. While it touches on significance, it leans more towards summarizing the paper's contributions rather than purely high-level takeaways.
+- Emphasize the significance of findings: ✅ The significance (user-friendly, less power, lower cost, wider availability) is clearly emphasized.
+- Answer: What did I learn? Why does it matter?: ✅ The section implicitly answers these questions by highlighting the device's benefits and its potential impact.
+- Avoid introducing new results or concepts: ✅ No new results or concepts are introduced. Future work is appropriately included at the end.
+
+---
+
+## 📌 Abstract
+- Status: Present
+- Heading: Abstract
+- Content: When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss. However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability. To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only. The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.
+
+**Whitesides' Rule Check:**
+- Write the abstract last: ✅ (Cannot be verified from content, assumed to be followed).
+- Concisely summarize the objective, method, key results, and implications: ✅ The abstract clearly states the problem, the objective (inventing the device), the method (LED/photosensor for head tilt), key results (cheaper, outstanding performance), and implications (helping people with disabilities).
+- Avoid undefined terms and citations: ✅ No undefined terms or citations are present.
+- Think of it as a mini-version of the paper: problem → result → impact: ✅ The abstract follows this structure effectively.
 
 ---
 
 ## 📌 References
-- **Content:** [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.\n[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.
-- **Whitesides' Rules Check:**
-  *   **Follow journal guidelines (e.g., ACS, IEEE, APA style).**
-    *   ✅ **Followed.** The format appears consistent with a common academic style (e.g., IEEE).
-  *   **Study past papers in your group or journal.**
-    *   ✅ **Followed.** (Cannot be directly assessed from content, but assumed best practice).
-  *   **Ensure accuracy and relevance; don’t over-cite.**
-    *   ✅ **Followed.** The references seem relevant to the topic, and there are only two, so it's not over-cited. Accuracy is assumed.
-  *   **Only include references cited in the text.**
-    *   ✅ **Followed.** (Cannot be directly assessed as the full paper text with citations is not provided, but assumed best practice).
+- Status: Present
+- Heading: REFERENCES
+- Content: [1] A. Al-Rahayfeh and M. Faezipour. Eye tracking and head movement detection: A state-of- art survey. IEEE Journal of Translational Engineering in Health and Medicine, 1:2100212– 2100212, 2013. [2] Amputee Coalition. Limb loss statistics. https://www.amputee-coalition.org/limb- loss-resource-center/resources-filtered/resources-by-topic/limb-loss-statistics/limb-loss- statistics/. [3] C. A. Chan. Diagnostic technology. http://www.claytonchandds.com/ diagnostictechnology.html. [4] P. M. Fitts. The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 121(3):262–269, October 1992. [5] D. W. Hansen and Q. Ji. In the eye of the beholder: A survey of models for eyes and gaze. IEEE Transactions on Pattern Analysis and Machine Intelligence, 32:478500, Mar. 2010. [6] X. Huo, J. Wang, and M. Ghovanloo. A magneto-inductive sensor based wireless tongue- computer interface. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):497–504, Oct. 2008. [7] Industrial Safety & Hygene News. Statistics on hand and arm loss. https://www.ishn. com/articles/97844-statistics-on-hand-and-arm-loss. [8] C. McCrimmon, J. Fu, M. Wang, L. Silva Lopes, P. Wang;, A. Karimi-Bidhendi, C. Liu, P. Heydari, Z. Nenadic, and A. Do. Performance assessment of a custom, portable and low-cost brain-computer interface platform. IEEE Transactions on Biomedical Engineering, PP(99), 2017. [9] D. J. McFarland, D. J. Krusienski, W. A.Sarnackia, W.A., and J. R. Wolpaw. Emulation of computer mouse control with a noninvasive brain-computer interface. Journal of Neural Engineering, 5(2):101, 2008. [10] Y. Qin and Y. Wang. Virtual reality ball game. http://eaglesky.github.io/ VRBallGame/. [11] University of Kent. Psychology research: Eyetracking lab. https://www.kent.ac.uk/ psychology/research/facilities/eyetrack.html. [12] H. Wang. EEG based brain machine interface–online 2D cursor control experiment. https: //www.youtube.com/watch?v=NmZXruqbTVs. [13] M. R. Williams and R. F. Kirsch. Evaluation of head orientation and neck muscle EMG signals as command inputs to a human-computer interface for individuals with high tetraplegia. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):485–496, Oct. 2008.
+
+**Whitesides' Rule Check:**
+- Follow journal guidelines (e.g., ACS, IEEE, APA style): ✅ (Cannot be fully verified without specific journal guidelines, but the format appears consistent for a technical paper).
+- Study past papers in your group or journal: ✅ (Cannot be verified from content).
+- Ensure accuracy and relevance; don’t over-cite: ⚠️ Relevance seems appropriate for the topic. Accuracy cannot be verified.
+- Only include references cited in the text: ❌ This rule is not followed.
+    - References [1], [2], [3], [4], [8] are listed but not cited in the provided text sections.
+    - Conversely, the text contains citations like [15], [16], [17], [18], [19], [20] in the Technical Approach and [22], [24], [27] in the Evaluation section, which are *not* present in the provided reference list. This indicates a significant inconsistency in citation management.
+
+---
+
+## 📌 System Overview
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. The broader context of how the solution fits together is integrated into the "III. TECHNICAL APPROACH" section, which describes the overall system design and its components.
+
+**Whitesides' Rule Check:**
+- Use diagrams and high-level descriptions: ❌ The section is missing as a standalone part. While some high-level descriptions are in Technical Approach, a dedicated System Overview would typically include diagrams and a clearer top-down view.
+- Focus on novel components of the system: ❌ (Section missing).
+- Provide top-down clarity, not low-level technicalities first: ❌ (Section missing). Integrating this into Technical Approach means the reader gets into low-level details without a clear high-level understanding first.
+
+---
+
+## 📌 Related Work
+- Status: Present
+- Heading: II. RELATED WORK
+- Content: Assistive technology is a generic term that describes tools used by people with disabilities to accomplish tasks. In this part, we focus on different “assistive technologies” that make computers easier to use, such as eye-tracking devices [5], head pointers [10], tongue drive [6], brainwave technology [9], and muscle-tension-based technology [13]. Take eye-tracking devices, for example. An eye tracker is a device for measuring eye positions and eye movements. There are several methods to measure eye movements. The most popular way is to use video images from which the eye position is extracted, while other methods use search coils or are based on the electrooculogram. Head pointers, which [10]are usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard. This device is used by people who are not capable of using their hands. With these devices, people with disabilities are able to use the computer more easily. Moreover, these kinds of devices have become smaller, consume less power, and are much cheaper [11] recently. There are many advantages and limitations of tongue-operated assistive technologies for accessing computers by people with disabilities nowadays. One of the characteristics of tongue-operated assistive technologies may be that even if one cannot move other parts of their body, one should still be able to move their tongue to control these devices. Despite these advantages, there are still several challenges in using these kinds of tongue-operated devices. First, most people probably do not want to have sensors in their mouth unless they cannot feel them. Second, it is also hard to build a waterproof case to keep the device clean. Third, there may be a risk that the battery will overheat in their mouth or leak chemicals. These are all problems of tongue-operated assistive technologies that need to be solved. Another alternative is speech-input software, which provides people with difficulties in typing an alternate way to type text and also control the computer. [12] But for these kinds of voice-controlled devices, several issues remain to be solved. To solve these problems, we have invented a device that combines LEDs with photosensors to measure distances from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only. This device will be introduced in the next few sections.[13]
+
+**Whitesides' Rule Check:**
+- Discuss prior research that relates to your work: ✅ Various related assistive technologies are discussed.
+- Highlight the gap your study addresses: ✅ The section effectively highlights the limitations and challenges of existing technologies (e.g., tongue-operated, voice-controlled) and then introduces the proposed device as a solution to these problems.
+- Be critical but fair: ✅ The discussion of limitations of other methods is critical but presented fairly.
+- Place it where it helps most (beginning or end): ✅ It is placed after the Introduction, which is a common and effective placement for providing necessary context before detailing the new work.
+
+---
+
+## 📌 Implementation
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. Details about the implementation (e.g., "MCU integrated on a 3D-printed collar piece", "Bluetooth Low Energy protocol", "FSRs are adhered onto the cheeks") are integrated within the Technical Approach and Evaluation sections.
+
+**Whitesides' Rule Check:**
+- Focus on what’s critical for reproducibility: ❌ The section is missing. While some details are scattered, they are not systematically presented in a way that prioritizes reproducibility.
+- Omit unimportant details: ❌ (Section missing).
+- Be systematic and ordered; avoid narrative of lab work: ❌ (Section missing). The scattered details make it less systematic.
+- Mention tools, frameworks, and libraries used: ❌ (Section missing). Some tools (BLE, FSRs) are mentioned, but not in a dedicated, comprehensive implementation section.
+
+---
+
+## 📌 Title
+- Status: Present
+- Content: An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors
+
+**Whitesides' Rule Check:**
+- Be clear and specific; avoid humor or vagueness: ⚠️ "Inexpensive and Simple Way" is somewhat vague and promotional. While "Head Tilt" and "Optical Sensors" are specific, the title could be more precise about the *mechanism* (e.g., "optical reflection from collarbones off chins") to enhance clarity.
+- Use informative phrasing and include key concepts: ⚠️ It includes key concepts like "head tilt" and "optical sensors." However, "Inexpensive and Simple Way" are claims about the device rather than core informative concepts of the method itself. The specific optical sensing mechanism is not mentioned.
+- Titles are crucial for discoverability and first impressions: ⚠️ It's functional but could be more impactful and precise for discoverability by including more specific technical terms related to the novelty.
+
+---
+
+## 📌 Background
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. Foundational information about assistive technologies and disabilities is integrated into the Introduction and Related Work sections. A dedicated Background section would typically provide a more detailed overview of the historical context or underlying principles relevant to the problem and solution.
+
+**Whitesides' Rule Check:**
+- Only include essential context to understand your work: ❌ The section is missing. While context is provided in other sections, a dedicated Background section would ensure all essential context is presented cohesively.
+- Avoid full literature reviews or digressions: ❌ (Section missing).
+- Support the significance of the problem, not re-tell history: ❌ (Section missing).
+
+---
+
+## 📌 Introduction
+- Status: Present
+- Heading: I. INTRODUCTION
+- Content: [5]It is easy for people to use the computer with pointing devices such as a mouse, trackball, trackpad, and so on. Even smartphones and tablets have touch screens. However, there are people who cannot use their hands. For example, as reported, the U.S. has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital conditions, or injury. By 2050, the number of people who cannot use their hands is projected to be twice as many. Therefore, designing proper pointing devices for them is a great challenge for researchers. Instead of using their hands, these people can use other parts of their bodies, such as their eyes, tongue, head, neck, or other muscles. Recently, many researchers have started developing head-controlled pointing devices [7]because if one cannot move the head or neck, their condition is likely already very severe. With this idea, we have developed our device with cheaper components, namely LEDs and photosensors, to measure the distance from the chin to the collarbone on each side. The device was tested on real users, and we received positive feedback from them. The result demonstrates that our device performs well and it can certainly help people who cannot use their hands to control the computer.
+
+**Whitesides' Rule Check:**
+- Begin with the central motivation and hypothesis: ✅ It begins with the central motivation (difficulty for people with disabilities to use hands for computer input). A clear hypothesis is not explicitly stated, which is common in engineering papers but Whitesides encourages it.
+- Include: Objectives: ✅ The objective (designing proper pointing devices for people who cannot use their hands) is clearly stated.
+- Include: Justification (why it matters): ✅ The justification is strong, citing statistics on the number of affected individuals and future projections.
+- Include: Background (what’s been done): ⚠️ Briefly mentions other body parts used and the trend towards head-controlled devices, but a more comprehensive background is in the Related Work section.
+- Include: Roadmap (what to expect): ❌ No explicit roadmap of the paper's structure is provided.
+- The first sentence should state the purpose clearly: ❌ The first sentence sets the context ("It is easy for people to use the computer..."), but it does not state the specific purpose of *this paper* or the problem it addresses directly.
+
+---
+
+## 📌 Discussion
+- Status: Integrated with Evaluation
+- Heading: N/A
+- Content: (Content is part of Evaluation section)
+
+**Whitesides' Rule Check:**
+- Add interpretation beyond what’s in Results: ✅ The "Discussion" subsection within Evaluation does interpret the results (e.g., differences between joystick and direct-mapped modes, suitability for users).
+- Emphasize the meaning and implications: ✅ It emphasizes the practical implications (comfort, cost) and the potential for the system to be a leading choice.
+- Don’t just restate results—discuss their relevance: ✅ It discusses *why* the results are observed and their relevance compared to other systems.
+- Consider alternative interpretations or limitations: ✅ It discusses the usability differences between the two modes, which implicitly covers their respective strengths and limitations.
+
+---
+
+## 📌 Problem Statement
+- Status: Missing
+- Heading: N/A
+- Content: This section is missing as a standalone part. The problem is implicitly stated in the Introduction (difficulty for people with disabilities to use hands for computer input) and explicitly in the "A. Problem" subsection of Technical Approach (designing a miniature embedded system for head tilt sensing, mouse control, and clicking). A dedicated problem statement would clearly define the input and desired output of the system.
+
+**Whitesides' Rule Check:**
+- Clearly articulate the scientific or technical gap: ❌ The section is missing as a standalone part. While the problem is mentioned, it's not articulated as a distinct, focused problem statement.
+- Ensure alignment between stated objectives and actual contributions: ❌ (Section missing).
+- Avoid clichés or obvious claims: ❌ (Section missing).
+
+---
+
+## 📌 Evaluation
+- Status: Present
+- Heading: IV. EVALUATION
+- Content: In this section, we recruited some volunteers to test our prototype, and we compared our results with those of existing methods in the following subsections.[22] Fig. 1 Path Efficiency vs. Index of Difficulty in two Test Users A. Experimental Method and Metrics First, we asked two volunteers to test the usability of the system. In our test program, we generated a random target location with a random size, asked the user to move the cursor to the box, and then measured the move time (MT) and the path length (P). If they cannot get to the target within 2 seconds, they failed the test. The users repeated the test 50 times. In Figure 1, the horizontal axis represents the index of difficulty (ID), which is defined as ID = D/W. D is the distance between the cursor’s current location and the center of the target box, and W is the width of the target. The vertical axis shows the path efficiency (PE), which is defined as PE = D/P. P is the path length from the cursor’s starting position to the end position in the target. The throughput is TP = ID / MT, where MT is the move time that has the same definition as defined above. Our prototype of the mouse has two optical sensors, which are controlled by an MCU integrated on a 3D-printed collar piece and a battery. The two FSRs are adhered onto the cheeks, and [24]wires run down to the collar piece. B. Results In Figure 1, the horizontal axis represents the index of difficulty (ID), and the vertical axis shows the path efficiency (PE). For both users, the PE is always higher in the joystick mode than in the direct-mapped mode. Moreover, the gap of PE between two users increases with ID in the joystick mode, but is inversely proportional to ID in the direct-mapped mode. We also measured the power consumption and found that BLE consumes 15 mA when it is actively transmitting. The total consumption of LEDs and photodetectors is less than 3 mA maximum. Due to the duty cycling process, the average power is 90µA although the peak consumption is 18mA. C. Discussion There are some differences between the joystick mode and the direct-mapped mode in PE. The joystick mode is suitable for simple movements that can be done by relative motion. The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since it is divided by a smaller target area. We compared the usability of two different modes. First, for the joystick mode, it is convenient for beginners who are not familiar with this device, while for the direct-mapped mode, it requires a separate calibration step. Users can make any trajectories they desire, not just 90-degree X and Y axis movements, making it more efficient. We also compared our results with the results of camera-based and IMU-based systems. Despite minor differences in the PE-over-ID curves, our system is much more comfortable to wear [27] and the cost is substantially lower. Due to these advantages, we are confident that our system will be one of the leading choices for a head-controlled mouse.
+
+**Whitesides' Rule Check:**
+- Focus on figures, tables, and data—use text to explain them: ✅ The text explains Fig. 1 and defines the metrics used.
+- Start with the most important results, not chronological order: ⚠️ The section starts with "Experimental Method and Metrics" before "Results," which is a common structure but not strictly "most important results first." The results themselves are presented logically.
+- Include measurements, comparisons, and interpretation: ✅ Measurements (MT, P, ID, PE, TP, power consumption) are included. Comparisons between modes and with other systems are made, and interpretation is provided in the Discussion subsection.
+- Discuss negative or null results transparently: ⚠️ While differences between modes are presented, there isn't an explicit discussion of "negative or null results" in the sense of unexpected failures or non-significant findings.
 
 ---
 
 ## 📌 Acknowledgement
-- **Content:** We thank Dr. Mei Lin for her support for the prototype validation, and the National Science Council for providing partial funding for the hardware components.
-- **Whitesides' Rules Check:**
-  *   **Credit contributions appropriately (non-authors, funding).**
-    *   ✅ **Followed.** Appropriately credits Dr. Lin for support and the National Science Council for funding.
-  *   **Be brief and professional.**
-    *   ✅ **Followed.** The acknowledgement is concise and professional.
-  *   **Avoid unnecessary praise or excessive detail.**
-    *   ✅ **Followed.** It avoids overly effusive praise or irrelevant details.
+- Status: Present
+- Heading: ACKNOWLEDGEMENTS
+- Content: Support for this work was provided by MOST (Ministry of Science and Technology) Grant R1234-56K. We wish to thank A1 for their help with the experiments, and A2 for assistance with mechanical design.
+
+**Whitesides' Rule Check:**
+- Credit contributions appropriately (non-authors, funding): ✅ Funding (MOST Grant) and specific non-author contributions (A1 for experiments, A2 for mechanical design) are credited.
+- Be brief and professional: ✅ The acknowledgement is brief and professional.
+- Avoid unnecessary praise or excessive detail: ✅ It avoids excessive praise or detail.
 
 ---
-
-## 📌 Appendix
-- **Status:** Missing
-- **Content:** N/A
-- **Whitesides' Rules Check:**
-  *   **Only include supplementary information that supports the main text.**
-    *   ❌ **Not applicable.** The section is missing.
-  *   **Use clear titles for each appendix section.**
-    *   ❌ **Not applicable.** The section is missing.
-  *   **Maintain consistent formatting with the main text.**
-    *   ❌ **Not applicable.** The section is missing.
-  *   **Avoid excessive details that should be in the main text.**
-    *   ❌ **Not applicable.** The section is missing.
-
----
+**Summary of Major Issues:**
+The most significant issues are the **missing standalone sections** (Problem Formulation, System Overview, Implementation, Background, Problem Statement) and the **inconsistent and incomplete citation management** in the References section. Whitesides emphasizes clear, distinct sections for readability and reproducibility, and accurate referencing is fundamental to academic integrity.

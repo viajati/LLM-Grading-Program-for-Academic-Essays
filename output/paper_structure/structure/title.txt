@@ -1,2 +1,2 @@
 - Status: Present
-- Content: The Role of Smart Wearables in Future Healthcare
+- Content: An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors
