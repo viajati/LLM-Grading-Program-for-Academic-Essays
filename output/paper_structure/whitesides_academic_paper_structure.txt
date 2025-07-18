@@ -1,197 +1,364 @@
-Here's the evaluation of the provided academic paper sections against Whitesides' rules:
-
----
-
-## 📌 Problem Formulation
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. The problem formulation, specifically the equations for mouse position computing, is integrated into the "C. Mouse position computing" subsection of the Technical Approach.
-
-**Whitesides' Rule Check:**
-- Clearly articulate the scientific or technical gap: ❌ The problem is mentioned implicitly in the Introduction and explicitly in the Technical Approach, but it is not presented as a dedicated, structured "Problem Formulation" section. This makes it less clear and explicit than Whitesides recommends for a standalone section.
-- Ensure alignment between stated objectives and actual contributions: ⚠️ While the problem is stated, its formulation (variables, assumptions, methods for analysis) is scattered, making it harder to explicitly align with objectives.
-- Avoid clichés or obvious claims: ✅ N/A (section missing).
-
----
-
-## 📌 Technical Approach
-- Status: Present
-- Heading: III. TECHNICAL APPROACH
-- Content: A. Problem We have designed a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer. [15]The control of mouse clicks is also addressed. To solve the problem of mouse clicking, we adopted the FSR because it performed best compared to other methods. Our proposed method includes four steps: sensing, computing mouse position, clicking, and connecting to the computer. B. Sensing In our system, each pair of optical sensors can be viewed as an IR transmitter and a receiver. A set is put on each collarbone; [16]both project IR light up to the chin on [17]its side to measure reflection, [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side. C. Mouse position computing [19]The raw data needs to be interpreted into the mouse coordinates. Our system includes two ways [20]to do so: the direct-mapped mode (absolute) and the joystick mode (relative). The direct-mapped mode is more intuitive, while the joystick mode can be more helpful for the severely disabled. In this section, we explain the mechanism for the direct-mapped mode only. In the direct-mapped mode, when the cursor is in the left half of the screen, the X position can be determined by: when the cursor is in the right half of the screen, the X position is determined by: Then, the Y position is determined by: D. Clicking In addition to calculating the position of the cursor, we also need a way to click. Although nodding movement is analogous to tapping on a trackpad, it can be confusing. To solve this problem, we use a force-sensing resistor (FSR) on the cheek of the user. The users can inflate their cheeks for a left click, or poke their cheek with their tongue for a right click. E. Connecting to computer The Bluetooth Low Energy protocol is used to link to the computer wirelessly. Computers nowadays all support plug-and-play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. Therefore, users do not have to install a driver.
-
-**Whitesides' Rule Check:**
-- Present methods and reasoning clearly: ✅ The methods for sensing, computing, clicking, and connecting are presented clearly.
-- Justify design choices: ⚠️ Some design choices are justified (e.g., FSR for clicking, BLE for connection), but the fundamental choice of optical sensing via chin-to-collarbone distance is stated as a design rather than deeply justified within this section.
-- Organize by topic, not by the sequence of experimentation: ✅ The section is well-organized by functional topics (Sensing, Mouse position computing, Clicking, Connecting).
-- Use clear and precise language for complex processes: ✅ The language is clear, and the inclusion of equations for mouse position computing is precise.
-
----
-
-## 📌 Conclusions
-- Status: Present
-- Heading: V. CONCLUSIONS
-- Content: In this paper, we have proposed a new head-controlled mouse based on optical reflection from the collarbones off the chins for individuals with disabilities. Compared to other existing devices, our device is much more user-friendly and consumes less power. Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users. For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable. We will also make the mechanical design more integrated into shirts or clothing instead of a collar. Third, we aim to simplify or eliminate the calibration step of our device.
-
-**Whitesides' Rule Check:**
-- Give high-level takeaways, not summaries: ⚠️ The first paragraph summarizes the device and its advantages, which is a summary. While it touches on significance, it leans more towards summarizing the paper's contributions rather than purely high-level takeaways.
-- Emphasize the significance of findings: ✅ The significance (user-friendly, less power, lower cost, wider availability) is clearly emphasized.
-- Answer: What did I learn? Why does it matter?: ✅ The section implicitly answers these questions by highlighting the device's benefits and its potential impact.
-- Avoid introducing new results or concepts: ✅ No new results or concepts are introduced. Future work is appropriately included at the end.
-
----
-
-## 📌 Abstract
-- Status: Present
-- Heading: Abstract
-- Content: When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss. However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability. To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only. The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.
-
-**Whitesides' Rule Check:**
-- Write the abstract last: ✅ (Cannot be verified from content, assumed to be followed).
-- Concisely summarize the objective, method, key results, and implications: ✅ The abstract clearly states the problem, the objective (inventing the device), the method (LED/photosensor for head tilt), key results (cheaper, outstanding performance), and implications (helping people with disabilities).
-- Avoid undefined terms and citations: ✅ No undefined terms or citations are present.
-- Think of it as a mini-version of the paper: problem → result → impact: ✅ The abstract follows this structure effectively.
-
----
-
-## 📌 References
-- Status: Present
-- Heading: REFERENCES
-- Content: [1] A. Al-Rahayfeh and M. Faezipour. Eye tracking and head movement detection: A state-of- art survey. IEEE Journal of Translational Engineering in Health and Medicine, 1:2100212– 2100212, 2013. [2] Amputee Coalition. Limb loss statistics. https://www.amputee-coalition.org/limb- loss-resource-center/resources-filtered/resources-by-topic/limb-loss-statistics/limb-loss- statistics/. [3] C. A. Chan. Diagnostic technology. http://www.claytonchandds.com/ diagnostictechnology.html. [4] P. M. Fitts. The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 121(3):262–269, October 1992. [5] D. W. Hansen and Q. Ji. In the eye of the beholder: A survey of models for eyes and gaze. IEEE Transactions on Pattern Analysis and Machine Intelligence, 32:478500, Mar. 2010. [6] X. Huo, J. Wang, and M. Ghovanloo. A magneto-inductive sensor based wireless tongue- computer interface. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):497–504, Oct. 2008. [7] Industrial Safety & Hygene News. Statistics on hand and arm loss. https://www.ishn. com/articles/97844-statistics-on-hand-and-arm-loss. [8] C. McCrimmon, J. Fu, M. Wang, L. Silva Lopes, P. Wang;, A. Karimi-Bidhendi, C. Liu, P. Heydari, Z. Nenadic, and A. Do. Performance assessment of a custom, portable and low-cost brain-computer interface platform. IEEE Transactions on Biomedical Engineering, PP(99), 2017. [9] D. J. McFarland, D. J. Krusienski, W. A.Sarnackia, W.A., and J. R. Wolpaw. Emulation of computer mouse control with a noninvasive brain-computer interface. Journal of Neural Engineering, 5(2):101, 2008. [10] Y. Qin and Y. Wang. Virtual reality ball game. http://eaglesky.github.io/ VRBallGame/. [11] University of Kent. Psychology research: Eyetracking lab. https://www.kent.ac.uk/ psychology/research/facilities/eyetrack.html. [12] H. Wang. EEG based brain machine interface–online 2D cursor control experiment. https: //www.youtube.com/watch?v=NmZXruqbTVs. [13] M. R. Williams and R. F. Kirsch. Evaluation of head orientation and neck muscle EMG signals as command inputs to a human-computer interface for individuals with high tetraplegia. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):485–496, Oct. 2008.
-
-**Whitesides' Rule Check:**
-- Follow journal guidelines (e.g., ACS, IEEE, APA style): ✅ (Cannot be fully verified without specific journal guidelines, but the format appears consistent for a technical paper).
-- Study past papers in your group or journal: ✅ (Cannot be verified from content).
-- Ensure accuracy and relevance; don’t over-cite: ⚠️ Relevance seems appropriate for the topic. Accuracy cannot be verified.
-- Only include references cited in the text: ❌ This rule is not followed.
-    - References [1], [2], [3], [4], [8] are listed but not cited in the provided text sections.
-    - Conversely, the text contains citations like [15], [16], [17], [18], [19], [20] in the Technical Approach and [22], [24], [27] in the Evaluation section, which are *not* present in the provided reference list. This indicates a significant inconsistency in citation management.
-
----
-
-## 📌 System Overview
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. The broader context of how the solution fits together is integrated into the "III. TECHNICAL APPROACH" section, which describes the overall system design and its components.
-
-**Whitesides' Rule Check:**
-- Use diagrams and high-level descriptions: ❌ The section is missing as a standalone part. While some high-level descriptions are in Technical Approach, a dedicated System Overview would typically include diagrams and a clearer top-down view.
-- Focus on novel components of the system: ❌ (Section missing).
-- Provide top-down clarity, not low-level technicalities first: ❌ (Section missing). Integrating this into Technical Approach means the reader gets into low-level details without a clear high-level understanding first.
-
----
-
-## 📌 Related Work
-- Status: Present
-- Heading: II. RELATED WORK
-- Content: Assistive technology is a generic term that describes tools used by people with disabilities to accomplish tasks. In this part, we focus on different “assistive technologies” that make computers easier to use, such as eye-tracking devices [5], head pointers [10], tongue drive [6], brainwave technology [9], and muscle-tension-based technology [13]. Take eye-tracking devices, for example. An eye tracker is a device for measuring eye positions and eye movements. There are several methods to measure eye movements. The most popular way is to use video images from which the eye position is extracted, while other methods use search coils or are based on the electrooculogram. Head pointers, which [10]are usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard. This device is used by people who are not capable of using their hands. With these devices, people with disabilities are able to use the computer more easily. Moreover, these kinds of devices have become smaller, consume less power, and are much cheaper [11] recently. There are many advantages and limitations of tongue-operated assistive technologies for accessing computers by people with disabilities nowadays. One of the characteristics of tongue-operated assistive technologies may be that even if one cannot move other parts of their body, one should still be able to move their tongue to control these devices. Despite these advantages, there are still several challenges in using these kinds of tongue-operated devices. First, most people probably do not want to have sensors in their mouth unless they cannot feel them. Second, it is also hard to build a waterproof case to keep the device clean. Third, there may be a risk that the battery will overheat in their mouth or leak chemicals. These are all problems of tongue-operated assistive technologies that need to be solved. Another alternative is speech-input software, which provides people with difficulties in typing an alternate way to type text and also control the computer. [12] But for these kinds of voice-controlled devices, several issues remain to be solved. To solve these problems, we have invented a device that combines LEDs with photosensors to measure distances from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only. This device will be introduced in the next few sections.[13]
-
-**Whitesides' Rule Check:**
-- Discuss prior research that relates to your work: ✅ Various related assistive technologies are discussed.
-- Highlight the gap your study addresses: ✅ The section effectively highlights the limitations and challenges of existing technologies (e.g., tongue-operated, voice-controlled) and then introduces the proposed device as a solution to these problems.
-- Be critical but fair: ✅ The discussion of limitations of other methods is critical but presented fairly.
-- Place it where it helps most (beginning or end): ✅ It is placed after the Introduction, which is a common and effective placement for providing necessary context before detailing the new work.
-
----
-
-## 📌 Implementation
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. Details about the implementation (e.g., "MCU integrated on a 3D-printed collar piece", "Bluetooth Low Energy protocol", "FSRs are adhered onto the cheeks") are integrated within the Technical Approach and Evaluation sections.
-
-**Whitesides' Rule Check:**
-- Focus on what’s critical for reproducibility: ❌ The section is missing. While some details are scattered, they are not systematically presented in a way that prioritizes reproducibility.
-- Omit unimportant details: ❌ (Section missing).
-- Be systematic and ordered; avoid narrative of lab work: ❌ (Section missing). The scattered details make it less systematic.
-- Mention tools, frameworks, and libraries used: ❌ (Section missing). Some tools (BLE, FSRs) are mentioned, but not in a dedicated, comprehensive implementation section.
-
----
-
-## 📌 Title
-- Status: Present
-- Content: An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors
-
-**Whitesides' Rule Check:**
-- Be clear and specific; avoid humor or vagueness: ⚠️ "Inexpensive and Simple Way" is somewhat vague and promotional. While "Head Tilt" and "Optical Sensors" are specific, the title could be more precise about the *mechanism* (e.g., "optical reflection from collarbones off chins") to enhance clarity.
-- Use informative phrasing and include key concepts: ⚠️ It includes key concepts like "head tilt" and "optical sensors." However, "Inexpensive and Simple Way" are claims about the device rather than core informative concepts of the method itself. The specific optical sensing mechanism is not mentioned.
-- Titles are crucial for discoverability and first impressions: ⚠️ It's functional but could be more impactful and precise for discoverability by including more specific technical terms related to the novelty.
-
----
-
-## 📌 Background
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. Foundational information about assistive technologies and disabilities is integrated into the Introduction and Related Work sections. A dedicated Background section would typically provide a more detailed overview of the historical context or underlying principles relevant to the problem and solution.
-
-**Whitesides' Rule Check:**
-- Only include essential context to understand your work: ❌ The section is missing. While context is provided in other sections, a dedicated Background section would ensure all essential context is presented cohesively.
-- Avoid full literature reviews or digressions: ❌ (Section missing).
-- Support the significance of the problem, not re-tell history: ❌ (Section missing).
-
----
-
-## 📌 Introduction
-- Status: Present
-- Heading: I. INTRODUCTION
-- Content: [5]It is easy for people to use the computer with pointing devices such as a mouse, trackball, trackpad, and so on. Even smartphones and tablets have touch screens. However, there are people who cannot use their hands. For example, as reported, the U.S. has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital conditions, or injury. By 2050, the number of people who cannot use their hands is projected to be twice as many. Therefore, designing proper pointing devices for them is a great challenge for researchers. Instead of using their hands, these people can use other parts of their bodies, such as their eyes, tongue, head, neck, or other muscles. Recently, many researchers have started developing head-controlled pointing devices [7]because if one cannot move the head or neck, their condition is likely already very severe. With this idea, we have developed our device with cheaper components, namely LEDs and photosensors, to measure the distance from the chin to the collarbone on each side. The device was tested on real users, and we received positive feedback from them. The result demonstrates that our device performs well and it can certainly help people who cannot use their hands to control the computer.
-
-**Whitesides' Rule Check:**
-- Begin with the central motivation and hypothesis: ✅ It begins with the central motivation (difficulty for people with disabilities to use hands for computer input). A clear hypothesis is not explicitly stated, which is common in engineering papers but Whitesides encourages it.
-- Include: Objectives: ✅ The objective (designing proper pointing devices for people who cannot use their hands) is clearly stated.
-- Include: Justification (why it matters): ✅ The justification is strong, citing statistics on the number of affected individuals and future projections.
-- Include: Background (what’s been done): ⚠️ Briefly mentions other body parts used and the trend towards head-controlled devices, but a more comprehensive background is in the Related Work section.
-- Include: Roadmap (what to expect): ❌ No explicit roadmap of the paper's structure is provided.
-- The first sentence should state the purpose clearly: ❌ The first sentence sets the context ("It is easy for people to use the computer..."), but it does not state the specific purpose of *this paper* or the problem it addresses directly.
-
----
-
-## 📌 Discussion
-- Status: Integrated with Evaluation
-- Heading: N/A
-- Content: (Content is part of Evaluation section)
-
-**Whitesides' Rule Check:**
-- Add interpretation beyond what’s in Results: ✅ The "Discussion" subsection within Evaluation does interpret the results (e.g., differences between joystick and direct-mapped modes, suitability for users).
-- Emphasize the meaning and implications: ✅ It emphasizes the practical implications (comfort, cost) and the potential for the system to be a leading choice.
-- Don’t just restate results—discuss their relevance: ✅ It discusses *why* the results are observed and their relevance compared to other systems.
-- Consider alternative interpretations or limitations: ✅ It discusses the usability differences between the two modes, which implicitly covers their respective strengths and limitations.
-
----
-
-## 📌 Problem Statement
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. The problem is implicitly stated in the Introduction (difficulty for people with disabilities to use hands for computer input) and explicitly in the "A. Problem" subsection of Technical Approach (designing a miniature embedded system for head tilt sensing, mouse control, and clicking). A dedicated problem statement would clearly define the input and desired output of the system.
-
-**Whitesides' Rule Check:**
-- Clearly articulate the scientific or technical gap: ❌ The section is missing as a standalone part. While the problem is mentioned, it's not articulated as a distinct, focused problem statement.
-- Ensure alignment between stated objectives and actual contributions: ❌ (Section missing).
-- Avoid clichés or obvious claims: ❌ (Section missing).
-
----
-
-## 📌 Evaluation
-- Status: Present
-- Heading: IV. EVALUATION
-- Content: In this section, we recruited some volunteers to test our prototype, and we compared our results with those of existing methods in the following subsections.[22] Fig. 1 Path Efficiency vs. Index of Difficulty in two Test Users A. Experimental Method and Metrics First, we asked two volunteers to test the usability of the system. In our test program, we generated a random target location with a random size, asked the user to move the cursor to the box, and then measured the move time (MT) and the path length (P). If they cannot get to the target within 2 seconds, they failed the test. The users repeated the test 50 times. In Figure 1, the horizontal axis represents the index of difficulty (ID), which is defined as ID = D/W. D is the distance between the cursor’s current location and the center of the target box, and W is the width of the target. The vertical axis shows the path efficiency (PE), which is defined as PE = D/P. P is the path length from the cursor’s starting position to the end position in the target. The throughput is TP = ID / MT, where MT is the move time that has the same definition as defined above. Our prototype of the mouse has two optical sensors, which are controlled by an MCU integrated on a 3D-printed collar piece and a battery. The two FSRs are adhered onto the cheeks, and [24]wires run down to the collar piece. B. Results In Figure 1, the horizontal axis represents the index of difficulty (ID), and the vertical axis shows the path efficiency (PE). For both users, the PE is always higher in the joystick mode than in the direct-mapped mode. Moreover, the gap of PE between two users increases with ID in the joystick mode, but is inversely proportional to ID in the direct-mapped mode. We also measured the power consumption and found that BLE consumes 15 mA when it is actively transmitting. The total consumption of LEDs and photodetectors is less than 3 mA maximum. Due to the duty cycling process, the average power is 90µA although the peak consumption is 18mA. C. Discussion There are some differences between the joystick mode and the direct-mapped mode in PE. The joystick mode is suitable for simple movements that can be done by relative motion. The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since it is divided by a smaller target area. We compared the usability of two different modes. First, for the joystick mode, it is convenient for beginners who are not familiar with this device, while for the direct-mapped mode, it requires a separate calibration step. Users can make any trajectories they desire, not just 90-degree X and Y axis movements, making it more efficient. We also compared our results with the results of camera-based and IMU-based systems. Despite minor differences in the PE-over-ID curves, our system is much more comfortable to wear [27] and the cost is substantially lower. Due to these advantages, we are confident that our system will be one of the leading choices for a head-controlled mouse.
-
-**Whitesides' Rule Check:**
-- Focus on figures, tables, and data—use text to explain them: ✅ The text explains Fig. 1 and defines the metrics used.
-- Start with the most important results, not chronological order: ⚠️ The section starts with "Experimental Method and Metrics" before "Results," which is a common structure but not strictly "most important results first." The results themselves are presented logically.
-- Include measurements, comparisons, and interpretation: ✅ Measurements (MT, P, ID, PE, TP, power consumption) are included. Comparisons between modes and with other systems are made, and interpretation is provided in the Discussion subsection.
-- Discuss negative or null results transparently: ⚠️ While differences between modes are presented, there isn't an explicit discussion of "negative or null results" in the sense of unexpected failures or non-significant findings.
-
----
-
-## 📌 Acknowledgement
-- Status: Present
-- Heading: ACKNOWLEDGEMENTS
-- Content: Support for this work was provided by MOST (Ministry of Science and Technology) Grant R1234-56K. We wish to thank A1 for their help with the experiments, and A2 for assistance with mechanical design.
-
-**Whitesides' Rule Check:**
-- Credit contributions appropriately (non-authors, funding): ✅ Funding (MOST Grant) and specific non-author contributions (A1 for experiments, A2 for mechanical design) are credited.
-- Be brief and professional: ✅ The acknowledgement is brief and professional.
-- Avoid unnecessary praise or excessive detail: ✅ It avoids excessive praise or detail.
-
----
-**Summary of Major Issues:**
-The most significant issues are the **missing standalone sections** (Problem Formulation, System Overview, Implementation, Background, Problem Statement) and the **inconsistent and incomplete citation management** in the References section. Whitesides emphasizes clear, distinct sections for readability and reproducibility, and accurate referencing is fundamental to academic integrity.
+```json
+[
+  {
+    "section": "Problem Formulation",
+    "rules": [
+      {
+        "rule": "Define variables, assumptions, and methods for analysis.",
+        "status": "⚠️",
+        "explanation": "Equations for mouse position computing are present within the Technical Approach, but a dedicated section for full variable/assumption definition for the overall problem formulation is missing."
+      },
+      {
+        "rule": "Show how the formulation aligns with objectives.",
+        "status": "⚠️",
+        "explanation": "The formulation is presented as part of the technical approach, implying alignment, but a dedicated section would explicitly link the mathematical formulation to the paper's objectives."
+      },
+      {
+        "rule": "Be explicit in structure; aim for reader clarity.",
+        "status": "❌",
+        "explanation": "The problem formulation is embedded within the technical approach, lacking a clear, explicit, standalone structure as a dedicated section, which can hinder reader clarity."
+      }
+    ]
+  },
+  {
+    "section": "Technical Approach",
+    "rules": [
+      {
+        "rule": "Present methods and reasoning clearly.",
+        "status": "✅",
+        "explanation": "The section clearly outlines the four main steps (sensing, computing, clicking, connecting) and provides detailed explanations for each."
+      },
+      {
+        "rule": "Justify design choices.",
+        "status": "✅",
+        "explanation": "The paper justifies the choice of FSR for clicking and Bluetooth Low Energy for wireless connection."
+      },
+      {
+        "rule": "Organize by topic, not by the sequence of experimentation.",
+        "status": "✅",
+        "explanation": "The section is organized logically by the functional components of the system (Sensing, Mouse position computing, Clicking, Connecting to computer)."
+      },
+      {
+        "rule": "Use clear and precise language for complex processes.",
+        "status": "✅",
+        "explanation": "The language used is generally clear and precise, explaining technical concepts like optical sensing and FSR operation in an understandable manner."
+      }
+    ]
+  },
+  {
+    "section": "Conclusions",
+    "rules": [
+      {
+        "rule": "Give high-level takeaways, not summaries.",
+        "status": "✅",
+        "explanation": "The conclusion provides the main contributions and advantages (user-friendly, low power, low cost, practical) rather than just summarizing the methods or results."
+      },
+      {
+        "rule": "Emphasize the significance of findings.",
+        "status": "✅",
+        "explanation": "The section emphasizes the significance by stating the device is 'more practical to make this assistive technology more widely available to help motion-impaired users.'"
+      },
+      {
+        "rule": "Answer: What did I learn? Why does it matter?",
+        "status": "✅",
+        "explanation": "The paper implicitly answers 'what was learned' by stating the successful development of a user-friendly, low-cost, low-power device, and 'why it matters' by highlighting its potential to help motion-impaired users."
+      },
+      {
+        "rule": "Avoid introducing new results or concepts.",
+        "status": "✅",
+        "explanation": "The conclusion focuses on summarizing the main findings and discussing future work, without introducing any new experimental results or previously unmentioned concepts."
+      }
+    ]
+  },
+  {
+    "section": "Abstract",
+    "rules": [
+      {
+        "rule": "Write the abstract last.",
+        "status": "✅",
+        "explanation": "The abstract summarizes the entire paper, including the problem, method, results, and implications, suggesting it was written after the main content was complete."
+      },
+      {
+        "rule": "Concisely summarize the objective, method, key results, and implications.",
+        "status": "✅",
+        "explanation": "The abstract clearly states the problem, objective, method, key results (cheaper, outstanding performance), and implication (solving the problem for disabled users)."
+      },
+      {
+        "rule": "Avoid undefined terms and citations.",
+        "status": "✅",
+        "explanation": "The abstract uses common terms and does not include any citations, adhering to this rule."
+      },
+      {
+        "rule": "Think of it as a mini-version of the paper: problem → result → impact.",
+        "status": "✅",
+        "explanation": "The abstract follows this structure: it introduces the problem, presents the solution/method, states the key results, and implies the impact."
+      }
+    ]
+  },
+  {
+    "section": "References",
+    "rules": [
+      {
+        "rule": "Follow journal guidelines (e.g., ACS, IEEE, APA style).",
+        "status": "✅",
+        "explanation": "The references appear to follow a consistent numerical style, common in engineering and computer science (e.g., IEEE)."
+      },
+      {
+        "rule": "Study past papers in your group or journal.",
+        "status": "N/A",
+        "explanation": "This rule is about the process of writing and cannot be checked from the provided text."
+      },
+      {
+        "rule": "Ensure accuracy and relevance; don’t over-cite.",
+        "status": "✅",
+        "explanation": "The references listed are relevant to assistive technologies and related interfaces, supporting the background and related work. The number of citations seems appropriate."
+      },
+      {
+        "rule": "Only include references cited in the text.",
+        "status": "⚠️",
+        "explanation": "Some citations in the text (e.g., [15], [16], [17], [18], [19], [20], [22], [24], [27]) are not present in the provided reference list, or the numbers are out of sequence with the provided list (which only goes up to [13])."
+      }
+    ]
+  },
+  {
+    "section": "System Overview",
+    "rules": [
+      {
+        "rule": "Use diagrams and high-level descriptions.",
+        "status": "❌",
+        "explanation": "A dedicated System Overview section with diagrams and high-level descriptions is missing. While some descriptions are in the Technical Approach, a standalone section is absent."
+      },
+      {
+        "rule": "Focus on novel components of the system.",
+        "status": "⚠️",
+        "explanation": "The Technical Approach section describes novel components, but without a dedicated System Overview, the emphasis on novel components within the broader system context is less explicit."
+      },
+      {
+        "rule": "Provide top-down clarity, not low-level technicalities first.",
+        "status": "❌",
+        "explanation": "The absence of a dedicated System Overview means the paper jumps directly into technical details without first providing a clear top-down view of the entire system architecture."
+      }
+    ]
+  },
+  {
+    "section": "Related Work",
+    "rules": [
+      {
+        "rule": "Discuss prior research that relates to your work.",
+        "status": "✅",
+        "explanation": "The section discusses various existing assistive technologies like eye-tracking, head pointers, and tongue drive, which are directly related to the paper's topic."
+      },
+      {
+        "rule": "Highlight the gap your study addresses.",
+        "status": "✅",
+        "explanation": "The section effectively highlights gaps and limitations of existing technologies (e.g., issues with tongue-operated devices, voice-controlled devices) before introducing the proposed solution."
+      },
+      {
+        "rule": "Be critical but fair.",
+        "status": "✅",
+        "explanation": "The discussion of existing technologies is critical (pointing out challenges) but fair, acknowledging their existence and purpose."
+      },
+      {
+        "rule": "Place it where it helps most (beginning or end).",
+        "status": "✅",
+        "explanation": "Placing the Related Work section after the Introduction (Section II) is a common and effective placement, providing necessary context and justification."
+      }
+    ]
+  },
+  {
+    "section": "Implementation",
+    "rules": [
+      {
+        "rule": "Focus on what’s critical for reproducibility.",
+        "status": "⚠️",
+        "explanation": "Some implementation details (e.g., MCU, 3D-printed collar, FSR placement, BLE protocol) are mentioned, but they are scattered across other sections rather than systematically presented in a dedicated section."
+      },
+      {
+        "rule": "Omit unimportant details.",
+        "status": "✅",
+        "explanation": "The paper generally avoids overly trivial details, focusing on the key components and their integration."
+      },
+      {
+        "rule": "Be systematic and ordered; avoid narrative of lab work.",
+        "status": "❌",
+        "explanation": "Without a dedicated Implementation section, the details are not presented systematically or in a structured order, appearing as incidental mentions within other sections."
+      },
+      {
+        "rule": "Mention tools, frameworks, and libraries used.",
+        "status": "⚠️",
+        "explanation": "Bluetooth Low Energy protocol is mentioned, but specific tools, frameworks, or libraries (e.g., specific MCU model, development environment) are not explicitly listed."
+      }
+    ]
+  },
+  {
+    "section": "Title",
+    "rules": [
+      {
+        "rule": "Be clear and specific; avoid humor or vagueness.",
+        "status": "✅",
+        "explanation": "The title is clear and specific, directly stating the method ('Head Tilt with Optical Sensors') and key attributes ('Inexpensive and Simple Way')."
+      },
+      {
+        "rule": "Use informative phrasing and include key concepts.",
+        "status": "✅",
+        "explanation": "The title is highly informative, including key concepts like 'Inexpensive,' 'Simple,' 'Mouse Control,' 'Head Tilt,' and 'Optical Sensors,' which are central to the paper's content."
+      },
+      {
+        "rule": "Titles are crucial for discoverability and first impressions.",
+        "status": "✅",
+        "explanation": "The title effectively conveys the core contribution and method, making it discoverable for researchers interested in assistive technology, human-computer interaction, or optical sensing."
+      },
+      {
+        "rule": "Check if the title is clear and specific based on this essay: \"An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors\"",
+        "status": "✅",
+        "explanation": "The title perfectly aligns with the essay's content, which details a low-cost, user-friendly device using optical sensors for head-tilt-controlled mouse movement."
+      }
+    ]
+  },
+  {
+    "section": "Background",
+    "rules": [
+      {
+        "rule": "Only include essential context to understand your work.",
+        "status": "⚠️",
+        "explanation": "Essential context is provided, but it's integrated into the Introduction and Related Work. A dedicated Background section would allow for a more focused and structured presentation of this context."
+      },
+      {
+        "rule": "Avoid full literature reviews or digressions.",
+        "status": "✅",
+        "explanation": "The paper avoids a full literature review in a dedicated background section, as the relevant literature is covered in 'Related Work.'"
+      },
+      {
+        "rule": "Support the significance of the problem, not re-tell history.",
+        "status": "✅",
+        "explanation": "The Introduction effectively supports the significance of the problem (difficulty for disabled users) by providing statistics, aligning with the spirit of this rule."
+      }
+    ]
+  },
+  {
+    "section": "Introduction",
+    "rules": [
+      {
+        "rule": "Begin with the central motivation and hypothesis.",
+        "status": "✅",
+        "explanation": "The introduction begins by highlighting the central motivation: the challenge of computer interaction for people with disabilities who cannot use their hands."
+      },
+      {
+        "rule": "Include Objectives",
+        "status": "✅",
+        "explanation": "The objective is clearly stated: 'designing proper pointing devices for them is a great challenge for researchers,' which the paper aims to address."
+      },
+      {
+        "rule": "Include Justification (why it matters).",
+        "status": "✅",
+        "explanation": "The justification is provided through statistics on the number of people with hand disabilities and projected increases, emphasizing the importance of the research."
+      },
+      {
+        "rule": "Include Background (what’s been done).",
+        "status": "⚠️",
+        "explanation": "Some background on alternative body parts for control and the trend towards head-controlled devices is mentioned, but a more comprehensive 'what's been done' is largely deferred to the 'Related Work' section."
+      },
+      {
+        "rule": "Include Roadmap (what to expect).",
+        "status": "❌",
+        "explanation": "The introduction does not provide a clear roadmap or outline of the paper's structure (e.g., 'Section II will discuss related work, Section III the technical approach...')."
+      },
+      {
+        "rule": "The first sentence should state the purpose clearly.",
+        "status": "❌",
+        "explanation": "The first sentence ('It is easy for people to use the computer with pointing devices...') sets the context but does not immediately state the paper's specific purpose or contribution."
+      }
+    ]
+  },
+  {
+    "section": "Discussion",
+    "rules": [
+      {
+        "rule": "Add interpretation beyond what’s in Results.",
+        "status": "✅",
+        "explanation": "The 'Discussion' subsection within Evaluation interprets the differences between joystick and direct-mapped modes, going beyond just stating the PE values."
+      },
+      {
+        "rule": "Emphasize the meaning and implications.",
+        "status": "✅",
+        "explanation": "The discussion emphasizes the meaning by comparing the usability of the two modes and highlighting the advantages of the proposed system (comfort, lower cost)."
+      },
+      {
+        "rule": "Don’t just restate results—discuss their relevance.",
+        "status": "✅",
+        "explanation": "The discussion does not merely restate the PE values but interprets why the PE differs between modes and what that means for usability and application."
+      },
+      {
+        "rule": "Consider alternative interpretations or limitations.",
+        "status": "⚠️",
+        "explanation": "The discussion compares the two modes and the system to others, but it doesn't explicitly delve into alternative interpretations of the results or significant limitations of the current system beyond what's implied by future work."
+      }
+    ]
+  },
+  {
+    "section": "Problem Statement",
+    "rules": [
+      {
+        "rule": "Clearly articulate the scientific or technical gap.",
+        "status": "⚠️",
+        "explanation": "The gap (lack of user-friendly, low-cost, low-power mouse control for disabled users) is articulated across the Introduction and Related Work, but not in a single, dedicated 'Problem Statement' section."
+      },
+      {
+        "rule": "Ensure alignment between stated objectives and actual contributions.",
+        "status": "✅",
+        "explanation": "The paper's contributions (a new head-controlled mouse) clearly align with the stated objective of providing better pointing devices for disabled users."
+      },
+      {
+        "rule": "Avoid clichés or obvious claims.",
+        "status": "✅",
+        "explanation": "The problem is presented with specific context (statistics on disability, limitations of existing tech) rather than relying on generic clichés."
+      }
+    ]
+  },
+  {
+    "section": "Evaluation",
+    "rules": [
+      {
+        "rule": "Focus on figures, tables, and data—use text to explain them.",
+        "status": "✅",
+        "explanation": "The section explicitly refers to 'Fig. 1' and uses text to explain the data presented in it, and also presents numerical data for power consumption."
+      },
+      {
+        "rule": "Start with the most important results, not chronological order.",
+        "status": "✅",
+        "explanation": "The 'Results' subsection immediately presents the findings regarding Path Efficiency (PE) for the two modes, which is a key performance metric."
+      },
+      {
+        "rule": "Include measurements, comparisons, and interpretation.",
+        "status": "✅",
+        "explanation": "The section includes measurements (PE, ID, MT, P, power consumption), comparisons (joystick vs. direct-mapped mode, and implicitly with camera/IMU-based systems), and interpretation."
+      },
+      {
+        "rule": "Discuss negative or null results transparently.",
+        "status": "⚠️",
+        "explanation": "While the paper discusses differences between modes and acknowledges 'minor differences' compared to other systems, it doesn't explicitly highlight or discuss any negative or null results in a transparent manner."
+      }
+    ]
+  },
+  {
+    "section": "Acknowledgement",
+    "rules": [
+      {
+        "rule": "Credit contributions appropriately (non-authors, funding).",
+        "status": "✅",
+        "explanation": "The section appropriately credits funding sources (MOST Grant) and individuals who provided specific assistance (A1 for experiments, A2 for mechanical design) but are not authors."
+      },
+      {
+        "rule": "Be brief and professional.",
+        "status": "✅",
+        "explanation": "The acknowledgement is concise and professional, directly stating the support and contributions without excessive detail or informal language."
+      },
+      {
+        "rule": "Avoid unnecessary praise or excessive detail.",
+        "status": "✅",
+        "explanation": "The section avoids overly effusive praise or unnecessary details, sticking to factual statements of support and assistance."
+      }
+    ]
+  }
+]
+```
