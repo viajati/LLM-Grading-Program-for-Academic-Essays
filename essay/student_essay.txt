@@ -1,84 +1,37 @@
-An inexpensive and simple way to control mouse by head tilt with optical sensors
-Zi-Ling Huang1, Ching-Yuan Lin2[1]
-12Department of Electrical Engineering, National Tsing Hua University, Hsinchu City, Taiwan 30013
-huangziling@gapp.nthu.edu.tw, [2] fantc.lin@gapp.nthu.edu.tw
+The Role of Smart Wearables in Future Healthcare
+Abstract
+Smart wearable devices has become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment. The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
 
-   Abstract— When we think of using computer, mouse is definitely one of the important part that you don't want to miss. However, it is not easy for everyone to control the movement of a mouse by their hands because of their disability. To solve this problem, we invent a device that combines an LED with a photo sensor to measuring distance from the collar bone area to side chins, by which the mouse can be controlled by head tilt only. The device is cheaper than others, and by evaluating with real people, it shows [3]outstanding performance.
-  I.  INTRODUCTION[4] 
-[5]It is easy for people to use the computer with pointing device such as mouse, trackball, trackpad and so on. Even smartphones and tablets have touch screens. However, there are people who cannot use their hands. For example, as reported, the US has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital or injury. By 2050, the number of people who cannot use their hands will be twice as many. So, how to design proper pointing devices for them is a great challenge for researchers.
+I. Introduction
+In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
 
-Instead of using their hands, these people can use other parts of their body, such as their eyes, tongue, head, neck or other muscles. Recently, many other researchers have started developing the head-controlled pointing devices [7]because if one cannot move the head or neck then he/she is probably [8]in really bad shape in the first place. With this idea, we develop our device with cheaper components, namelyLEDs and photo sensors, to measure the chin distance to the collarbone on each side. The device is tested on real users, and we get positive returns from them. The result demonstrates that our devices performs well and it can surely help people, who cannot use their hands, to control the computer.
+II. Background
+Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long term impact in clinical settings.
 
-  II. RELATED WORK[9]
-Assistive technology is a generic term that describes tools used by people with disabilities to accomplish tasks. In this part, we focus on different “assistive technologies” that make  computers easier to use, such as eye tracking devices [5], head pointers [10], tongue drive [6], brainwave technology [9], and muscle-tension-based technology [13]. 
-Take eye tracking devices for example. An eye tracker is a device for measuring eye positions and eye movements. There are several methods to measure eye movements. The most popular way is to use video images from which the eye position is extracted, while other methods use search coils or are based on the electrooculogram.
-Head pointers, which [10]is usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard. This device is used by people who are not capable of using their hands.
-With these devices, people with disabilities are able to use the computer more easily. Moreover, these kinds of devices have been smaller, consume lower power, and much cheaper[11] recently.
-There are many advantages and limitations of tongue-operated assistive technologies for accessing computer by people who have disabilities nowadays. One of the characteristics of tongue-operated assistive technologies may be that even if you can’t move other parts of your body, you should be able to move your tongue anyway to control these devices.
-Despite these advantages, there are still several challenges on using these kinds of tongue-operated devices. First, most people probably don’t want to have sensors in their mouth unless they can’t feel them. Second, it is also hard to build waterproof case to keep the device clean. Third, there may be a chance that the battery will overheat in their mouth or leak chemicals. These are all the problems of tongue-operated assistive technologies that need to  be solved.
-Another alternative is speech-input software, which providse people with difficulties in typing an alternate way to type text and also control the computer.[12] But for these kinds of voice controlled devices, several issues remain to be solved.
-To solve these problems, we invent a device that combines LEDs with photo sensors to measuring distances from the collar bone area to side chins, by which the mouse can be controlled by head tilt only. This device will be introduced in the next few sections.[13]
+III. Problem Statement
+Despite rapid adoption, many healthcare systems don’t fully integrate wearable data. One of the main problems is the inconsistency of data formats and lack of regulatory oversight. Furthermore, patients may not wear the devices consistently, reducing data quality.
 
-  III. TECHNICAL APPROACH[14]
-A.  Problem
-We design a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer. [15]How to control mouse clicks? To solve the problem of mouse clicking, we adopt the FSR because it performs best compared to other methods. Our proposed method includes four steps: sensing, computing mouse position, clicking, and connecting to the computer.
+IV. System Overview
+We propose a modular framework that includes a wearable device, a secure cloud server, and a clinician interface. Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms. The system aim to provide real-time alerts while minimizing energy usage.
 
-B. Sensing
-In our system, each pair of optical sensor can be viewed as an IR transmitter and a receiver.  A set is put on each collar bone, [16]both project IR light up to the chin on [17]its side to measure reflection [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side.
+V. Technical Approach
+The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking. We applied a hybrid filtering algorithm to remove noise from motion artifacts. Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.
 
-C. Mouse position computing
-[19]It is needed to interpret the raw data into the mouse coordinates. Our system includes two ways [20]to do it: the direct-mapped mode (absolute), and the joystick mode (relative). The direct-mapped mode is more intuitive, while the joystick mode can be more helpful for the severely disabled. In this section, we explain the mechanism for the direct-mapped mode only.
-In the direct-mapped mode, when the cursor is in the left half of the screen, the X position can be determined by:
- 
-when the cursor is in the right half of the screen,the  X position is determined by:
+VI. Implementation
+We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data was collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.
 
-Then, the Y position is determined by:
+VII. Evaluation
+We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours). User feedback was collected through questionnaires. Many reported high satisfaction but some complained about strap discomfort. Our results demonstrate feasibility for short-term health monitoring.
 
+VIII. Discussion
+Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
 
-D. Clicking
-In addition to calculating the position of cursor, we also need a way to click. Although nodding movement is analogous to tapping on a trackpad, it can be confusing. To solve this problem, we use a force-sensing resistor(FSR) on the cheek of the users. The users can inflate their cheeks for left click, or poke it with their tongues for right click.
+IX. Conclusions
+Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
 
-E. Connecting to computer
-The Bluetooth Low Energy protocol is used to link to the computer wirelessly. Computers nowadays all support plug-and play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. So you don’t have to install the driver.
+X. Acknowledgement
+We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
 
-  IV. EVALUATION[21]
-In this section, we recruited some volunteers to test our prototype, and we compare our results with those of existing methods in the following subsections.[22]
-
-Fig. 1 Path Efficiency vs. Index of Difficulty in two Test Users
-
-A. Experimental Method and Metrics[23]
-First, we ask two volunteers to test the usability of the system. In our test program, we generate a random target location with a random size, ask the user to move the cursor to the box, and then measure the move time (MT) and the path length (P). If they can’t get to the target within 2 seconds, they fail the test. The users repeat the test for 50 times.
-In Figure 1, the horizontal axis represents the index of difficulty (ID), which is defined as  ID = D/W. D is the distance between the cursor’s current location and the center of the target box, and W is the width of the target. The vertical axis shows the path efficiency (PE), which is defined to be PE = D/P. P is the path length from the cursor’s starting position to the end position in the target. The throughput is TP = ID / MT, where MT is the move time that has the same definition as in the above.
-Our prototype of the mouse has two optical sensors, which is  controlled by an MCU integrated on a 3D-printed collar piece and a battery. The two FSRs are adhered onto the cheeks and [24]run wires down to the collar piece.
-
-B. Results[25]
-In Figure 1, the horizontal axis represents the index of difficulty (ID), and the vertical axis shows the path efficiency (PE). For both users, the PE is always higher in the joystick mode than in the direct-mapped mode. Moreover, the gap of PE between two users increases with ID in the joystick mode, but inversely proportional to ID in the direct-mapped mode.
-We also measure the power  consumption and found that BLE consumes 15 mA when it is actively transmitting. The total consumption of LEDs and a photodetector is less than 3 mA max. Due to the duty cycling process, the average power is 90µA although the peak consumption is 18mA.
-
-C. Discussion[26]
-There are some differences between the joystick mode and the direct-mapped mode in PE. The  joystick mode is good for simple movements that can be done by relative motion. The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since you are dividing it by a smaller target area.
-We compare the usability of two different modes. First, for the joystick mode, it is convenient for beginners who are not familiar with this device, while for the direct-mapped mode, it requires a separate calibration step. They can make  any trajectories they want, not just 90-degree X and Y lines, so it is more efficient.
-We also compare our results with the results of camera-based and IMU-based systems. Despite little difference in the PE-over-ID curves, our system is much more comfortable to wear[27] and the cost is substantially less. Due to these advantages, we are confident that our system will be one of the top technologies of choice for head-controlled mouse.
- 
-  V. CONCLUSIONS[28]
-In this paper, we have proposed a new head-controlled mouse based on the optical reflection off the chins from the collarbones for disabled person. Compare to other existing devices, our device is much more user-friendly and consumes lower power. Also, since we are able to lower the cost, we find it more practical to make the assistive technology for wider availability to help the motion-impaired users.
-For future work, firstly we plan to replace FSR with an alternative that is less intrusive and more comfortable. We will also make the mechanical design more integrated into the shirts or clothing instead of a collar.  Thirdly, we aim to simplify or eliminate the calibration step of our device.
-
-ACKNOWLEDGEMENTS
-Support for this work was provided by MOST (Ministry of Science and Technology) Grant R1234-56K. We wish to thank A1 for their help with the experiments,  and A2 for assistance with mechanical design.
-
-REFERENCES
-[1] A. Al-Rahayfeh and M. Faezipour. Eye tracking and head movement detection: A state-of- art survey. IEEE Journal of Translational Engineering in Health and Medicine, 1:2100212– 2100212, 2013.
-[2] Amputee Coalition. Limb loss statistics. https://www.amputee-coalition.org/limb- loss-resource-center/resources-filtered/resources-by-topic/limb-loss-statistics/limb-loss- statistics/.
-[3] C. A. Chan. Diagnostic technology. http://www.claytonchandds.com/ diagnostictechnology.html.
-[4] P. M. Fitts. The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 121(3):262–269, October 1992.
-[5] D. W. Hansen and Q. Ji. In the eye of the beholder: A survey of models for eyes and gaze. IEEE Transactions on Pattern Analysis and Machine Intelligence, 32:478500, Mar. 2010.
-[6] X. Huo, J. Wang, and M. Ghovanloo. A magneto-inductive sensor based wireless tongue- computer interface. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):497–504, Oct. 2008.
-[7] Industrial Safety & Hygene News. Statistics on hand and arm loss. https://www.ishn. com/articles/97844-statistics-on-hand-and-arm-loss.
-[8] C. McCrimmon, J. Fu, M. Wang, L. Silva Lopes, P. Wang;, A. Karimi-Bidhendi, C. Liu, P. Heydari, Z. Nenadic, and A. Do. Performance assessment of a custom, portable and low-cost brain-computer interface platform. IEEE Transactions on Biomedical Engineering, PP(99), 2017.
-[9] D. J. McFarland, D. J. Krusienski, W. A.Sarnackia, W.A., and J. R. Wolpaw. Emulation of computer mouse control with a noninvasive brain-computer interface. Journal of Neural Engineering, 5(2):101, 2008.
-[10] Y. Qin and Y. Wang. Virtual reality ball game. http://eaglesky.github.io/ VRBallGame/.
-[11] University of Kent. Psychology research: Eyetracking lab. https://www.kent.ac.uk/ psychology/research/facilities/eyetrack.html.
-[12] H. Wang. EEG based brain machine interface–online 2D cursor control experiment. https: //www.youtube.com/watch?v=NmZXruqbTVs.
-[13] M. R. Williams and R. F. Kirsch. Evaluation of head orientation and neck muscle EMG signals as command inputs to a human-computer interface for individuals with high tetraplegia. IEEE Transactions on Neural Systems and Rehabilitation Engineering, 16(5):485–496, Oct. 2008.
-
+References
+[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.
+[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.

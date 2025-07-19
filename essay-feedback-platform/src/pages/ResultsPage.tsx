@@ -56,34 +56,34 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-  if (!essayData) {
-    navigate('/');
-    return;
-  }
+    if (!essayData) {
+      navigate('/');
+      return;
+    }
 
-  fetch('/api/analyze', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    text: "This is just a test text", 
-  }),
-})
-  .then((res) => res.json())
-  .then((data) => {
-    console.log("✅ Backend responded with:", data);
-    setEssayContent(data.content);
-    setGrammarIssues(data.grammarIssues);
-    setSectionFeedback(data.sectionFeedback);
-    setOverallScore(data.overallScore || 0);
-  })
-  .catch((err) => {
-    console.error("❌ Backend connection failed:", err);
-    alert("Backend connection failed");
-  });
+    fetch('/api/analyze', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        text: "This is just a test text",
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("✅ Backend responded with:", data);
+        setEssayContent(data.content);
+        setGrammarIssues(data.grammarIssues);
+        setSectionFeedback(data.sectionFeedback);
+        setOverallScore(data.overallScore || 0);
+      })
+      .catch((err) => {
+        console.error("❌ Backend connection failed:", err);
+        alert("Backend connection failed");
+      });
 
-}, [essayData, navigate]);
+  }, [essayData, navigate]);
 
 
   const handleIssueHover = (issue: GrammarIssue, event: React.MouseEvent) => {
@@ -351,10 +351,9 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
                                   padding: '15px',
                                   borderRadius: '8px',
                                   background: 'rgba(255, 255, 255, 0.04)',
-                                  borderLeft: `4px solid ${
-                                    rule.status === 'Followed' ? '#4CAF50' :
-                                    rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
-                                  }`
+                                  borderLeft: `4px solid ${rule.status === 'Followed' ? '#4CAF50' :
+                                      rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
+                                    }`
                                 }}>
                                   <div style={{ fontWeight: 'bold', color: '#ffd166', marginBottom: '6px' }}>
                                     {rule.statusIcon} {rule.rule}
@@ -481,84 +480,84 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
 
       {/* Hover Tooltip */}
       {hoveredIssue && hoveredIssueData && (
-  <div
-    style={{
-      position: 'fixed',
-      left: `${hoverPosition.x + 10}px`,
-      top: `${hoverPosition.y - 10}px`,
-      background: 'rgba(0, 0, 0, 0.95)',
-      color: 'white',
-      padding: '15px',
-      borderRadius: '8px',
-      border: '1px solid rgba(255, 255, 255, 0.2)',
-      maxWidth: '300px',
-      fontSize: '14px',
-      zIndex: 1000,
-      boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
-    }}
-  >
-    <div style={{ marginBottom: '10px' }}>
-      <strong style={{ color: '#ffc107' }}>Feedback</strong>
-    </div>
+        <div
+          style={{
+            position: 'fixed',
+            left: `${hoverPosition.x + 10}px`,
+            top: `${hoverPosition.y - 10}px`,
+            background: 'rgba(0, 0, 0, 0.95)',
+            color: 'white',
+            padding: '15px',
+            borderRadius: '8px',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            maxWidth: '300px',
+            fontSize: '14px',
+            zIndex: 1000,
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+          }}
+        >
+          <div style={{ marginBottom: '10px' }}>
+            <strong style={{ color: '#ffc107' }}>Feedback</strong>
+          </div>
 
-    {/* Grammar */}
-    {hoveredIssueData.grammar && hoveredIssueData.grammar.length > 0 && (
-      <div style={{ marginBottom: '10px' }}>
-        <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
-        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-          {hoveredIssueData.grammar.map((item, index) => (
-            <li key={`g-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    )}
+          {/* Grammar */}
+          {hoveredIssueData.grammar && hoveredIssueData.grammar.length > 0 && (
+            <div style={{ marginBottom: '10px' }}>
+              <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
+              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+                {hoveredIssueData.grammar.map((item, index) => (
+                  <li key={`g-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-    {/* Strunk & White */}
-    {hoveredIssueData["S&W"] && hoveredIssueData["S&W"].length > 0 && (
-      <div style={{ marginBottom: '10px' }}>
-        <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
-        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-          {hoveredIssueData["S&W"].map((item, index) => (
-            <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    )}
+          {/* Strunk & White */}
+          {hoveredIssueData["S&W"] && hoveredIssueData["S&W"].length > 0 && (
+            <div style={{ marginBottom: '10px' }}>
+              <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
+              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+                {hoveredIssueData["S&W"].map((item, index) => (
+                  <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-    {/* IEEE */}
-    {hoveredIssueData.IEEE && hoveredIssueData.IEEE.length > 0 && (
-      <div>
-        <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
-        <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-          {hoveredIssueData.IEEE.map((item, index) => (
-            <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    )}
+          {/* IEEE */}
+          {hoveredIssueData.IEEE && hoveredIssueData.IEEE.length > 0 && (
+            <div>
+              <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
+              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+                {hoveredIssueData.IEEE.map((item, index) => (
+                  <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-    {/* Remove button */}
-    <button
-      onClick={() => removeIssue(hoveredIssueData.id)}
-      style={{
-        background: 'rgba(255, 255, 255, 0.1)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        color: 'white',
-        padding: '8px 12px',
-        borderRadius: '4px',
-        cursor: 'pointer',
-        fontSize: '12px',
-        marginTop: '12px',
-        transition: 'background 0.3s ease'
-      }}
-    >
-      Remove Feedback
-    </button>
-  </div>
-)}
+          {/* Remove button */}
+          <button
+            onClick={() => removeIssue(hoveredIssueData.id)}
+            style={{
+              background: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: 'white',
+              padding: '8px 12px',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              fontSize: '12px',
+              marginTop: '12px',
+              transition: 'background 0.3s ease'
+            }}
+          >
+            Remove Feedback
+          </button>
+        </div>
+      )}
 
 
-            <style>{`
+      <style>{`
         .highlight-grammar-only {
           background: rgba(255, 107, 107, 0.3);
           border-bottom: 2px solid rgba(255, 107, 107, 0.6);

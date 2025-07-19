@@ -1,92 +1,449 @@
 [
   {
-    "id": "1",
+    "id": "problem_formulation",
     "title": "Problem Formulation",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Define variables, assumptions, and methods for analysis.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Equations for mouse position computing are present within the Technical Approach, but a dedicated section for full variable/assumption definition for the overall problem formulation is missing."
+      },
+      {
+        "rule": "Show how the formulation aligns with objectives.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "The formulation is presented as part of the technical approach, implying alignment, but a dedicated section would explicitly link the mathematical formulation to the paper's objectives."
+      },
+      {
+        "rule": "Be explicit in structure; aim for reader clarity.",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "The problem formulation is embedded within the technical approach, lacking a clear, explicit, standalone structure as a dedicated section, which can hinder reader clarity."
+      }
+    ]
   },
   {
-    "id": "2",
+    "id": "technical_approach",
     "title": "Technical Approach",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Present methods and reasoning clearly.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section clearly outlines the four main steps (sensing, computing, clicking, connecting) and provides detailed explanations for each."
+      },
+      {
+        "rule": "Justify design choices.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The paper justifies the choice of FSR for clicking and Bluetooth Low Energy for wireless connection."
+      },
+      {
+        "rule": "Organize by topic, not by the sequence of experimentation.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section is organized logically by the functional components of the system (Sensing, Mouse position computing, Clicking, Connecting to computer)."
+      },
+      {
+        "rule": "Use clear and precise language for complex processes.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The language used is generally clear and precise, explaining technical concepts like optical sensing and FSR operation in an understandable manner."
+      }
+    ]
   },
   {
-    "id": "3",
+    "id": "conclusions",
     "title": "Conclusions",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Give high-level takeaways, not summaries.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The conclusion provides the main contributions and advantages (user-friendly, low power, low cost, practical) rather than just summarizing the methods or results."
+      },
+      {
+        "rule": "Emphasize the significance of findings.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section emphasizes the significance by stating the device is 'more practical to make this assistive technology more widely available to help motion-impaired users.'"
+      },
+      {
+        "rule": "Answer: What did I learn? Why does it matter?",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The paper implicitly answers 'what was learned' by stating the successful development of a user-friendly, low-cost, low-power device, and 'why it matters' by highlighting its potential to help motion-impaired users."
+      },
+      {
+        "rule": "Avoid introducing new results or concepts.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The conclusion focuses on summarizing the main findings and discussing future work, without introducing any new experimental results or previously unmentioned concepts."
+      }
+    ]
   },
   {
-    "id": "4",
+    "id": "abstract",
     "title": "Abstract",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Write the abstract last.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The abstract summarizes the entire paper, including the problem, method, results, and implications, suggesting it was written after the main content was complete."
+      },
+      {
+        "rule": "Concisely summarize the objective, method, key results, and implications.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The abstract clearly states the problem, objective, method, key results (cheaper, outstanding performance), and implication (solving the problem for disabled users)."
+      },
+      {
+        "rule": "Avoid undefined terms and citations.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The abstract uses common terms and does not include any citations, adhering to this rule."
+      },
+      {
+        "rule": "Think of it as a mini-version of the paper: problem → result → impact.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The abstract follows this structure: it introduces the problem, presents the solution/method, states the key results, and implies the impact."
+      }
+    ]
   },
   {
-    "id": "5",
+    "id": "references",
     "title": "References",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Follow journal guidelines (e.g., ACS, IEEE, APA style).",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The references appear to follow a consistent numerical style, common in engineering and computer science (e.g., IEEE)."
+      },
+      {
+        "rule": "Study past papers in your group or journal.",
+        "status": "N/A",
+        "statusIcon": "N/A",
+        "explanation": "This rule is about the process of writing and cannot be checked from the provided text."
+      },
+      {
+        "rule": "Ensure accuracy and relevance; don’t over-cite.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The references listed are relevant to assistive technologies and related interfaces, supporting the background and related work. The number of citations seems appropriate."
+      },
+      {
+        "rule": "Only include references cited in the text.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Some citations in the text (e.g., [15], [16], [17], [18], [19], [20], [22], [24], [27]) are not present in the provided reference list, or the numbers are out of sequence with the provided list (which only goes up to [13])."
+      }
+    ]
   },
   {
-    "id": "6",
+    "id": "system_overview",
     "title": "System Overview",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Use diagrams and high-level descriptions.",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "A dedicated System Overview section with diagrams and high-level descriptions is missing. While some descriptions are in the Technical Approach, a standalone section is absent."
+      },
+      {
+        "rule": "Focus on novel components of the system.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "The Technical Approach section describes novel components, but without a dedicated System Overview, the emphasis on novel components within the broader system context is less explicit."
+      },
+      {
+        "rule": "Provide top-down clarity, not low-level technicalities first.",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "The absence of a dedicated System Overview means the paper jumps directly into technical details without first providing a clear top-down view of the entire system architecture."
+      }
+    ]
   },
   {
-    "id": "7",
+    "id": "related_work",
     "title": "Related Work",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Discuss prior research that relates to your work.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section discusses various existing assistive technologies like eye-tracking, head pointers, and tongue drive, which are directly related to the paper's topic."
+      },
+      {
+        "rule": "Highlight the gap your study addresses.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section effectively highlights gaps and limitations of existing technologies (e.g., issues with tongue-operated devices, voice-controlled devices) before introducing the proposed solution."
+      },
+      {
+        "rule": "Be critical but fair.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The discussion of existing technologies is critical (pointing out challenges) but fair, acknowledging their existence and purpose."
+      },
+      {
+        "rule": "Place it where it helps most (beginning or end).",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "Placing the Related Work section after the Introduction (Section II) is a common and effective placement, providing necessary context and justification."
+      }
+    ]
   },
   {
-    "id": "8",
+    "id": "implementation",
     "title": "Implementation",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Focus on what’s critical for reproducibility.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Some implementation details (e.g., MCU, 3D-printed collar, FSR placement, BLE protocol) are mentioned, but they are scattered across other sections rather than systematically presented in a dedicated section."
+      },
+      {
+        "rule": "Omit unimportant details.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The paper generally avoids overly trivial details, focusing on the key components and their integration."
+      },
+      {
+        "rule": "Be systematic and ordered; avoid narrative of lab work.",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "Without a dedicated Implementation section, the details are not presented systematically or in a structured order, appearing as incidental mentions within other sections."
+      },
+      {
+        "rule": "Mention tools, frameworks, and libraries used.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Bluetooth Low Energy protocol is mentioned, but specific tools, frameworks, or libraries (e.g., specific MCU model, development environment) are not explicitly listed."
+      }
+    ]
   },
   {
-    "id": "9",
+    "id": "title",
     "title": "Title",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Be clear and specific; avoid humor or vagueness.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The title is clear and specific, directly stating the method ('Head Tilt with Optical Sensors') and key attributes ('Inexpensive and Simple Way')."
+      },
+      {
+        "rule": "Use informative phrasing and include key concepts.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The title is highly informative, including key concepts like 'Inexpensive,' 'Simple,' 'Mouse Control,' 'Head Tilt,' and 'Optical Sensors,' which are central to the paper's content."
+      },
+      {
+        "rule": "Titles are crucial for discoverability and first impressions.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The title effectively conveys the core contribution and method, making it discoverable for researchers interested in assistive technology, human-computer interaction, or optical sensing."
+      },
+      {
+        "rule": "Check if the title is clear and specific based on this essay: \"An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors\"",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The title perfectly aligns with the essay's content, which details a low-cost, user-friendly device using optical sensors for head-tilt-controlled mouse movement."
+      }
+    ]
   },
   {
-    "id": "10",
+    "id": "background",
     "title": "Background",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Only include essential context to understand your work.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Essential context is provided, but it's integrated into the Introduction and Related Work. A dedicated Background section would allow for a more focused and structured presentation of this context."
+      },
+      {
+        "rule": "Avoid full literature reviews or digressions.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The paper avoids a full literature review in a dedicated background section, as the relevant literature is covered in 'Related Work.'"
+      },
+      {
+        "rule": "Support the significance of the problem, not re-tell history.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The Introduction effectively supports the significance of the problem (difficulty for disabled users) by providing statistics, aligning with the spirit of this rule."
+      }
+    ]
   },
   {
-    "id": "11",
+    "id": "introduction",
     "title": "Introduction",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Begin with the central motivation and hypothesis.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The introduction begins by highlighting the central motivation: the challenge of computer interaction for people with disabilities who cannot use their hands."
+      },
+      {
+        "rule": "Include Objectives",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The objective is clearly stated: 'designing proper pointing devices for them is a great challenge for researchers,' which the paper aims to address."
+      },
+      {
+        "rule": "Include Justification (why it matters).",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The justification is provided through statistics on the number of people with hand disabilities and projected increases, emphasizing the importance of the research."
+      },
+      {
+        "rule": "Include Background (what’s been done).",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "Some background on alternative body parts for control and the trend towards head-controlled devices is mentioned, but a more comprehensive 'what's been done' is largely deferred to the 'Related Work' section."
+      },
+      {
+        "rule": "Include Roadmap (what to expect).",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "The introduction does not provide a clear roadmap or outline of the paper's structure (e.g., 'Section II will discuss related work, Section III the technical approach...')."
+      },
+      {
+        "rule": "The first sentence should state the purpose clearly.",
+        "status": "❌",
+        "statusIcon": "❌",
+        "explanation": "The first sentence ('It is easy for people to use the computer with pointing devices...') sets the context but does not immediately state the paper's specific purpose or contribution."
+      }
+    ]
   },
   {
-    "id": "12",
+    "id": "discussion",
     "title": "Discussion",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Add interpretation beyond what’s in Results.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The 'Discussion' subsection within Evaluation interprets the differences between joystick and direct-mapped modes, going beyond just stating the PE values."
+      },
+      {
+        "rule": "Emphasize the meaning and implications.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The discussion emphasizes the meaning by comparing the usability of the two modes and highlighting the advantages of the proposed system (comfort, lower cost)."
+      },
+      {
+        "rule": "Don’t just restate results—discuss their relevance.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The discussion does not merely restate the PE values but interprets why the PE differs between modes and what that means for usability and application."
+      },
+      {
+        "rule": "Consider alternative interpretations or limitations.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "The discussion compares the two modes and the system to others, but it doesn't explicitly delve into alternative interpretations of the results or significant limitations of the current system beyond what's implied by future work."
+      }
+    ]
   },
   {
-    "id": "13",
+    "id": "problem_statement",
     "title": "Problem Statement",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Clearly articulate the scientific or technical gap.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "The gap (lack of user-friendly, low-cost, low-power mouse control for disabled users) is articulated across the Introduction and Related Work, but not in a single, dedicated 'Problem Statement' section."
+      },
+      {
+        "rule": "Ensure alignment between stated objectives and actual contributions.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The paper's contributions (a new head-controlled mouse) clearly align with the stated objective of providing better pointing devices for disabled users."
+      },
+      {
+        "rule": "Avoid clichés or obvious claims.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The problem is presented with specific context (statistics on disability, limitations of existing tech) rather than relying on generic clichés."
+      }
+    ]
   },
   {
-    "id": "14",
+    "id": "evaluation",
     "title": "Evaluation",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Focus on figures, tables, and data—use text to explain them.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section explicitly refers to 'Fig. 1' and uses text to explain the data presented in it, and also presents numerical data for power consumption."
+      },
+      {
+        "rule": "Start with the most important results, not chronological order.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The 'Results' subsection immediately presents the findings regarding Path Efficiency (PE) for the two modes, which is a key performance metric."
+      },
+      {
+        "rule": "Include measurements, comparisons, and interpretation.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section includes measurements (PE, ID, MT, P, power consumption), comparisons (joystick vs. direct-mapped mode, and implicitly with camera/IMU-based systems), and interpretation."
+      },
+      {
+        "rule": "Discuss negative or null results transparently.",
+        "status": "⚠️",
+        "statusIcon": "⚠️",
+        "explanation": "While the paper discusses differences between modes and acknowledges 'minor differences' compared to other systems, it doesn't explicitly highlight or discuss any negative or null results in a transparent manner."
+      }
+    ]
   },
   {
-    "id": "15",
+    "id": "acknowledgement",
     "title": "Acknowledgement",
     "expanded": false,
-    "rules": []
+    "rules": [
+      {
+        "rule": "Credit contributions appropriately (non-authors, funding).",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section appropriately credits funding sources (MOST Grant) and individuals who provided specific assistance (A1 for experiments, A2 for mechanical design) but are not authors."
+      },
+      {
+        "rule": "Be brief and professional.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The acknowledgement is concise and professional, directly stating the support and contributions without excessive detail or informal language."
+      },
+      {
+        "rule": "Avoid unnecessary praise or excessive detail.",
+        "status": "✅",
+        "statusIcon": "✅",
+        "explanation": "The section avoids overly effusive praise or unnecessary details, sticking to factual statements of support and assistance."
+      }
+    ]
   }
 ]
