@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import UploadPage from './pages/UploadPage';
 import LoadingPage from './pages/LoadingPage';
 import ResultsPage from './pages/ResultsPage';
+import HistoryPage from './pages/HistoryPage'; // ✅ import your new history page
 
 export interface EssayData {
   file: File;
@@ -47,9 +48,13 @@ function App() {
             />
           } 
         />
+        <Route 
+          path="/history" 
+          element={<HistoryPage />} // ✅ history route added here
+        />
       </Routes>
     </div>
   );
 }
 
-export default App; 
+export default App;
