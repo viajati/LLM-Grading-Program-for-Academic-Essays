@@ -4,8 +4,6 @@ import { EssayData } from '../App';
 import ReactMarkdown from 'react-markdown';
 import { Components } from 'react-markdown';
 
-
-
 interface ResultsPageProps {
   essayData: EssayData | null;
 }
@@ -72,11 +70,13 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
     })
       .then((res) => res.json())
       .then((data) => {
+        console.log("✅ Full API response:", data)
         console.log("✅ Backend responded with:", data);
+        console.log("🎯 Extracted score:", data.scoringSummary?.final_score);
         setEssayContent(data.content);
         setGrammarIssues(data.grammarIssues);
         setSectionFeedback(data.sectionFeedback);
-        setOverallScore(data.overallScore || 0);
+        setOverallScore(data.scoringSummary?.final_score || 0);
       })
       .catch((err) => {
         console.error("❌ Backend connection failed:", err);

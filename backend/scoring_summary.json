@@ -1,0 +1,40 @@
+{
+  "final_score": 41.0,
+  "deductions": {
+    "grammar": 9.0,
+    "S&W": 20,
+    "IEEE": 10.0,
+    "structure": 20
+  },
+  "total_deductions": 59.0,
+  "raw_counts": {
+    "grammar": 9,
+    "S&W": 27,
+    "IEEE": 5,
+    "structure_\u274c": 6,
+    "structure_\u26a0\ufe0f": 11
+  },
+  "policy_used": {
+    "base_score": 100,
+    "grammar_deduction": 1.0,
+    "style_deduction": {
+      "S&W": 1.2,
+      "IEEE": 2.0
+    },
+    "structure_deduction": {
+      "\u274c": 3.0,
+      "\u26a0\ufe0f": 1.5
+    },
+    "adjustments": {
+      "readability": 0,
+      "organization": 0,
+      "coherence": 0
+    },
+    "max_deductions": {
+      "grammar": 15,
+      "S&W": 20,
+      "IEEE": 10,
+      "structure": 20
+    }
+  }
+}

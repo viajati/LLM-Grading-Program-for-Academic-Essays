@@ -1,304 +1,49 @@
-- 🔍 Title:
-  ✘ Original: An inexpensive and simple way to control mouse by head tilt with optical sensors
-  ✅ Corrected: An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors
-  💡 Issue: Missing article "a" before "mouse" for general reference. Capitalization for title.
-
-- 🔍 Authors and Affiliations:
-  ✘ Original: Zi-Ling Huang1, Ching-Yuan Lin2[1] 12Department of Electrical Engineering
-  ✅ Corrected: Zi-Ling Huang1, Ching-Yuan Lin2 1,2Department of Electrical Engineering
-  💡 Issue: Formatting error with author numbers and department affiliation. Assumed "1,2" for clarity. Removed misplaced "[1]".
+- 🔍 Abstract:
+  ✘ Original: Smart wearable devices has become increasingly prevalent in modern society.
+  ✅ Corrected: Smart wearable devices have become increasingly prevalent in modern society.
+  💡 Issue: Subject-verb agreement. "Devices" (plural subject) requires "have" (plural verb), not "has" (singular verb).
 
 - 🔍 Abstract:
-  ✘ Original: When we think of using computer, mouse is definitely one of the important part that you don't want to miss.
-  ✅ Corrected: When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss.
-  💡 Issue: Missing article "a" before "computer"; missing article "the" before "mouse"; "part" should be plural "parts"; "you" is informal, changed to "we" for consistency with the rest of the sentence.
+  ✘ Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+  ✅ Corrected: The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
+  💡 Issue: Subject-verb agreement and word order. "Result" should be plural "results" to match "show". "Challenges" (plural subject) requires "remain" (plural verb), not "remains" (singular verb). "Also" is repositioned for better flow.
 
-- 🔍 Abstract:
-  ✘ Original: However, it is not easy for everyone to control the movement of a mouse by their hands because of their disability.
-  ✅ Corrected: However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability.
-  💡 Issue: "by their hands" is less common than "with their hands"; "their disability" implies a specific, shared disability, changed to "a disability" for generality.
+- 🔍 I. Introduction:
+  ✘ Original: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.
+  ✅ Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
+  💡 Issue: Subject-verb agreement. "Devices" (plural subject) requires "offer" (plural verb), not "offers" (singular verb).
 
-- 🔍 Abstract:
-  ✘ Original: To solve this problem, we invent a device that combines an LED with a photo sensor to measuring distance from the collar bone area to side chins, by which the mouse can be controlled by head tilt only.
-  ✅ Corrected: To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only.
-  💡 Issue: "invent" should be past participle "have invented" for a completed action; "photo sensor" should be "photosensor" (compound word); "to measuring" should be "to measure" (infinitive); "collar bone" should be "collarbone" (compound word); missing article "the" before "side chins"; "by which" is clunky, replaced with "whereby" for better flow and formality.
+- 🔍 I. Introduction:
+  ✘ Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+  ✅ Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
+  💡 Issue: Parallelism. The verbs in the series ("cover," "propose," "discuss") should be in the same form. "Discusses" should be "discuss" to match "cover" and "propose."
 
-- 🔍 Abstract:
-  ✘ Original: The device is cheaper than others, and by evaluating with real people, it shows outstanding performance.
-  ✅ Corrected: The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.
-  💡 Issue: "by evaluating with real people" is awkward, rephrased to "through evaluation with real people"; "shows" is less formal than "demonstrates" in academic context.
+- 🔍 II. Background:
+  ✘ Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+  ✅ Corrected: Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+  💡 Issue: Subject-verb agreement. "Studies" (plural subject) requires "have" (plural verb), not "has" (singular verb).
 
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: It is easy for people to use the computer with pointing device such as mouse, trackball, trackpad and so on.
-  ✅ Corrected: It is easy for people to use the computer with pointing devices such as a mouse, trackball, trackpad, and so on.
-  💡 Issue: "device" should be plural "devices" as examples follow; missing article "a" before "mouse"; missing comma before "and so on".
+- 🔍 IV. System Overview:
+  ✘ Original: The system aim to provide real-time alerts while minimizing energy usage.
+  ✅ Corrected: The system aims to provide real-time alerts while minimizing energy usage.
+  💡 Issue: Subject-verb agreement. "System" (singular subject) requires "aims" (singular verb), not "aim" (plural verb).
 
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: For example, as reported, the US has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital or injury.
-  ✅ Corrected: For example, as reported, the U.S. has more than 3 million people who cannot use their hands due to paralysis, orthopedic impairment, [6]congenital conditions, or injury.
-  💡 Issue: "US" should be "U.S." (standard abbreviation); "congenital" is an adjective and needs a noun, added "conditions".
+- 🔍 V. Technical Approach:
+  ✘ Original: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+  ✅ Corrected: The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+  💡 Issue: Subject-verb agreement. "Device" (singular subject) requires "uses" (singular verb), not "use" (plural verb).
 
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: By 2050, the number of people who cannot use their hands will be twice as many.
-  ✅ Corrected: By 2050, the number of people who cannot use their hands is projected to be twice as many.
-  💡 Issue: "will be" is less precise than "is projected to be" for future predictions.
+- 🔍 VI. Implementation:
+  ✘ Original: Data was collected for a 24-hour period and uploaded to our cloud platform.
+  ✅ Corrected: Data were collected for a 24-hour period and uploaded to our cloud platform.
+  💡 Issue: Subject-verb agreement and consistency. While "data" can sometimes be treated as singular in common usage, in academic contexts, it is often treated as a plural noun (the singular being "datum"). The student used "Data are" in Section IV, indicating a plural treatment. For consistency, "Data were" is used here.
 
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: So, how to design proper pointing devices for them is a great challenge for researchers.
-  ✅ Corrected: Therefore, designing proper pointing devices for them is a great challenge for researchers.
-  💡 Issue: "So," is informal, replaced with "Therefore,"; "how to design" is a question phrase, changed to gerund "designing" as the subject of the sentence.
+- 🔍 IX. Conclusions:
+  ✘ Original: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.
+  ✅ Corrected: Wearable technologies are transforming healthcare by enabling real-time monitoring and proactive intervention.
+  💡 Issue: Subject-verb agreement. "Technologies" (plural subject) requires "are" (plural verb), not "is" (singular verb).
 
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: Instead of using their hands, these people can use other parts of their body, such as their eyes, tongue, head, neck or other muscles.
-  ✅ Corrected: Instead of using their hands, these people can use other parts of their bodies, such as their eyes, tongue, head, neck, or other muscles.
-  💡 Issue: "body" should be plural "bodies" as it refers to multiple people; missing comma before "or" in a list.
-
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: Recently, many other researchers have started developing the head-controlled pointing devices [7]because if one cannot move the head or neck then he/she is probably [8]in really bad shape in the first place.
-  ✅ Corrected: Recently, many researchers have started developing head-controlled pointing devices [7]because if one cannot move the head or neck, their condition is likely already very severe.
-  💡 Issue: "other" is redundant with "many researchers"; "the" before "head-controlled pointing devices" is unnecessary (general reference); informal phrasing "in really bad shape in the first place" rephrased for academic tone; "then he/she" is awkward, rephrased for better flow.
-
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: With this idea, we develop our device with cheaper components, namelyLEDs and photo sensors, to measure the chin distance to the collarbone on each side.
-  ✅ Corrected: With this idea, we have developed our device with cheaper components, namely LEDs and photosensors, to measure the distance from the chin to the collarbone on each side.
-  💡 Issue: "develop" should be "have developed" (completed action); "namelyLEDs" needs a space; "photo sensors" should be "photosensors" (compound word); rephrased "chin distance to the collarbone" for more natural phrasing.
-
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: The device is tested on real users, and we get positive returns from them.
-  ✅ Corrected: The device was tested on real users, and we received positive feedback from them.
-  💡 Issue: "is tested" should be "was tested" (past action); "get positive returns" is informal and "returns" is financial, changed to "received positive feedback".
-
-- 🔍 Paragraph 1 (Introduction):
-  ✘ Original: The result demonstrates that our devices performs well and it can surely help people, who cannot use their hands, to control the computer.
-  ✅ Corrected: The result demonstrates that our device performs well and it can certainly help people who cannot use their hands to control the computer.
-  💡 Issue: "devices" should be singular "device" to match "performs"; "surely" is less formal than "certainly"; commas around "who cannot use their hands" are incorrect as it's a restrictive clause.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Take eye tracking devices for example.
-  ✅ Corrected: Take eye-tracking devices, for example.
-  💡 Issue: "eye tracking" should be hyphenated as a compound adjective; missing comma after the introductory phrase.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Head pointers, which [10]is usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard.
-  ✅ Corrected: Head pointers, which [10]are usually a stick or an object mounted directly on the head of the user, can be used to push keys on the keyboard.
-  💡 Issue: Subject "Head pointers" is plural, so verb should be "are" instead of "is".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Moreover, these kinds of devices have been smaller, consume lower power, and much cheaper[11] recently.
-  ✅ Corrected: Moreover, these kinds of devices have become smaller, consume less power, and are much cheaper [11] recently.
-  💡 Issue: "have been smaller" is awkward, changed to "have become smaller"; "consume lower power" is awkward, changed to "consume less power"; "and much cheaper" needs a verb, added "are".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: There are many advantages and limitations of tongue-operated assistive technologies for accessing computer by people who have disabilities nowadays.
-  ✅ Corrected: There are many advantages and limitations of tongue-operated assistive technologies for accessing computers by people with disabilities nowadays.
-  💡 Issue: "accessing computer" should be "accessing computers" (general plural); "by people who have disabilities" is wordy, changed to "by people with disabilities".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: One of the characteristics of tongue-operated assistive technologies may be that even if you can’t move other parts of your body, you should be able to move your tongue anyway to control these devices.
-  ✅ Corrected: One of the characteristics of tongue-operated assistive technologies may be that even if one cannot move other parts of their body, one should still be able to move their tongue to control these devices.
-  💡 Issue: "you can't" and "you should" are informal, changed to "one cannot" and "one should"; "anyway" is informal, removed.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Despite these advantages, there are still several challenges on using these kinds of tongue-operated devices.
-  ✅ Corrected: Despite these advantages, there are still several challenges in using these kinds of tongue-operated devices.
-  💡 Issue: "challenges on using" should be "challenges in using".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: First, most people probably don’t want to have sensors in their mouth unless they can’t feel them.
-  ✅ Corrected: First, most people probably do not want to have sensors in their mouth unless they cannot feel them.
-  💡 Issue: Contractions "don't" and "can't" are informal, changed to "do not" and "cannot".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Second, it is also hard to build waterproof case to keep the device clean.
-  ✅ Corrected: Second, it is also hard to build a waterproof case to keep the device clean.
-  💡 Issue: Missing article "a" before "waterproof case".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Third, there may be a chance that the battery will overheat in their mouth or leak chemicals.
-  ✅ Corrected: Third, there may be a risk that the battery will overheat in their mouth or leak chemicals.
-  💡 Issue: "a chance" is less formal than "a risk" when discussing potential negative outcomes.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: These are all the problems of tongue-operated assistive technologies that need to be solved.
-  ✅ Corrected: These are all problems of tongue-operated assistive technologies that need to be solved.
-  💡 Issue: "the" is unnecessary before "problems" in this general statement.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: Another alternative is speech-input software, which providse people with difficulties in typing an alternate way to type text and also control the computer.
-  ✅ Corrected: Another alternative is speech-input software, which provides people with difficulties in typing an alternate way to type text and also control the computer.
-  💡 Issue: Typo "providse" corrected to "provides".
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: But for these kinds of voice controlled devices, several issues remain to be solved.
-  ✅ Corrected: But for these kinds of voice-controlled devices, several issues remain to be solved.
-  💡 Issue: "voice controlled" should be hyphenated as a compound adjective.
-
-- 🔍 Paragraph 2 (Related Work):
-  ✘ Original: To solve these problems, we invent a device that combines LEDs with photo sensors to measuring distances from the collar bone area to side chins, by which the mouse can be controlled by head tilt only.
-  ✅ Corrected: To solve these problems, we have invented a device that combines LEDs with photosensors to measure distances from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only.
-  💡 Issue: Repetition of previous errors: "invent" to "have invented"; "photo sensors" to "photosensors"; "to measuring" to "to measure"; "collar bone" to "collarbone"; "by which" to "whereby".
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: We design a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer.
-  ✅ Corrected: We have designed a miniature embedded system to perform head tilt sensing optically, convert the movement data into the mouse coordinates, and transmit it to the computer.
-  💡 Issue: "design" should be "have designed" as the system has already been designed.
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: [15]How to control mouse clicks? To solve the problem of mouse clicking, we adopt the FSR because it performs best compared to other methods.
-  ✅ Corrected: [15]The control of mouse clicks is also addressed. To solve the problem of mouse clicking, we adopted the FSR because it performed best compared to other methods.
-  💡 Issue: Question in a descriptive section rephrased to a statement; "adopt" should be "adopted" (past decision); "performs" should be "performed" (past evaluation).
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: In our system, each pair of optical sensor can be viewed as an IR transmitter and a receiver.
-  ✅ Corrected: In our system, each pair of optical sensors can be viewed as an IR transmitter and a receiver.
-  💡 Issue: "sensor" should be plural "sensors" after "pair of".
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: A set is put on each collar bone, [16]both project IR light up to the chin on [17]its side to measure reflection [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side.
-  ✅ Corrected: A set is put on each collarbone; [16]both project IR light up to the chin on [17]its side to measure reflection, [18]whose intensity is proportional to the distance between the collarbone and the chin on the same side.
-  💡 Issue: "collar bone" should be "collarbone" (compound word); run-on sentence corrected with a semicolon; missing comma before "whose" for a non-restrictive clause.
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: [19]It is needed to interpret the raw data into the mouse coordinates.
-  ✅ Corrected: [19]The raw data needs to be interpreted into the mouse coordinates.
-  💡 Issue: "It is needed to interpret" is awkward, rephrased for better flow.
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: Our system includes two ways [20]to do it: the direct-mapped mode (absolute), and the joystick mode (relative).
-  ✅ Corrected: Our system includes two ways [20]to do so: the direct-mapped mode (absolute) and the joystick mode (relative).
-  💡 Issue: "do it" is informal, changed to "do so"; comma before "and" in a list of two is optional, removed for conciseness.
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: when the cursor is in the right half of the screen,the X position is determined by:
-  ✅ Corrected: when the cursor is in the right half of the screen, the X position is determined by:
-  💡 Issue: Missing space after comma.
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: In addition to calculating the position of cursor, we also need a way to click.
-  ✅ Corrected: In addition to calculating the position of the cursor, we also need a way to click.
-  💡 Issue: Missing article "the" before "cursor".
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: To solve this problem, we use a force-sensing resistor(FSR) on the cheek of the users.
-  ✅ Corrected: To solve this problem, we use a force-sensing resistor (FSR) on the cheek of the user.
-  💡 Issue: Missing space before "(FSR)"; "users" should be singular "user" for consistency with "the cheek".
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: The users can inflate their cheeks for left click, or poke it with their tongues for right click.
-  ✅ Corrected: The users can inflate their cheeks for a left click, or poke their cheek with their tongue for a right click.
-  💡 Issue: Missing article "a" before "left click"; "poke it" is ambiguous, clarified to "poke their cheek"; "tongues" should be singular "tongue" for consistency with "cheek".
-
-- 🔍 Paragraph 3 (Technical Approach):
-  ✘ Original: Computers nowadays all support plug-and play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. So you don’t have to install the driver.
-  ✅ Corrected: Computers nowadays all support plug-and-play for the mouse, and there are several single-chip solutions with a processor and a radio all on the same chip. Therefore, users do not have to install a driver.
-  💡 Issue: "plug-and play" should be hyphenated "plug-and-play"; "So" is informal, changed to "Therefore,"; "you don't" is informal, changed to "users do not"; "the driver" should be "a driver" (general).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: In this section, we recruited some volunteers to test our prototype, and we compare our results with those of existing methods in the following subsections.[22]
-  ✅ Corrected: In this section, we recruited some volunteers to test our prototype, and we compared our results with those of existing methods in the following subsections.[22]
-  💡 Issue: "compare" should be "compared" (past tense, as the evaluation is complete).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: First, we ask two volunteers to test the usability of the system. In our test program, we generate a random target location with a random size, ask the user to move the cursor to the box, and then measure the move time (MT) and the path length (P). If they can’t get to the target within 2 seconds, they fail the test. The users repeat the test for 50 times.
-  ✅ Corrected: First, we asked two volunteers to test the usability of the system. In our test program, we generated a random target location with a random size, asked the user to move the cursor to the box, and then measured the move time (MT) and the path length (P). If they cannot get to the target within 2 seconds, they failed the test. The users repeated the test 50 times.
-  💡 Issue: Verbs "ask", "generate", "ask", "measure", "fail", "repeat" should be in past tense ("asked", "generated", "asked", "measured", "failed", "repeated") to describe the experimental procedure; "can't" is informal, changed to "cannot"; "for 50 times" is less common than "50 times".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The vertical axis shows the path efficiency (PE), which is defined to be PE = D/P.
-  ✅ Corrected: The vertical axis shows the path efficiency (PE), which is defined as PE = D/P.
-  💡 Issue: "defined to be" is less common than "defined as".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The throughput is TP = ID / MT, where MT is the move time that has the same definition as in the above.
-  ✅ Corrected: The throughput is TP = ID / MT, where MT is the move time that has the same definition as defined above.
-  💡 Issue: "as in the above" is awkward, changed to "as defined above".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: Our prototype of the mouse has two optical sensors, which is controlled by an MCU integrated on a 3D-printed collar piece and a battery.
-  ✅ Corrected: Our prototype of the mouse has two optical sensors, which are controlled by an MCU integrated on a 3D-printed collar piece and a battery.
-  💡 Issue: Subject "sensors" is plural, so verb should be "are" instead of "is".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The two FSRs are adhered onto the cheeks and [24]run wires down to the collar piece.
-  ✅ Corrected: The two FSRs are adhered onto the cheeks, and [24]wires run down to the collar piece.
-  💡 Issue: "run wires" is informal, rephrased to "wires run" for better flow; added comma before "and" to separate independent clauses.
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: Moreover, the gap of PE between two users increases with ID in the joystick mode, but inversely proportional to ID in the direct-mapped mode.
-  ✅ Corrected: Moreover, the gap of PE between two users increases with ID in the joystick mode, but is inversely proportional to ID in the direct-mapped mode.
-  💡 Issue: Missing verb "is" before "inversely proportional".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: We also measure the power consumption and found that BLE consumes 15 mA when it is actively transmitting.
-  ✅ Corrected: We also measured the power consumption and found that BLE consumes 15 mA when it is actively transmitting.
-  💡 Issue: "measure" should be "measured" (past tense, describing a completed action).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The total consumption of LEDs and a photodetector is less than 3 mA max.
-  ✅ Corrected: The total consumption of LEDs and photodetectors is less than 3 mA maximum.
-  💡 Issue: "a photodetector" implies one, but there are two sensors, changed to plural "photodetectors"; "max." should be "maximum" (full word).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The joystick mode is good for simple movements that can be done by relative motion.
-  ✅ Corrected: The joystick mode is suitable for simple movements that can be done by relative motion.
-  💡 Issue: "good for" is informal, changed to "suitable for".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since you are dividing it by a smaller target area.
-  ✅ Corrected: The direct-mapped mode requires finer control, which becomes an advantage as the ID increases since it is divided by a smaller target area.
-  💡 Issue: "you are dividing it" is informal, changed to passive voice "it is divided".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: We compare the usability of two different modes.
-  ✅ Corrected: We compared the usability of two different modes.
-  💡 Issue: "compare" should be "compared" (past tense, describing a completed action).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: They can make any trajectories they want, not just 90-degree X and Y lines, so it is more efficient.
-  ✅ Corrected: Users can make any trajectories they desire, not just 90-degree X and Y axis movements, making it more efficient.
-  💡 Issue: "They" is vague, changed to "Users"; "want" is informal, changed to "desire"; "X and Y lines" is vague, changed to "X and Y axis movements"; "so it is more efficient" rephrased to "making it more efficient" for better flow.
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: We also compare our results with the results of camera-based and IMU-based systems.
-  ✅ Corrected: We also compared our results with the results of camera-based and IMU-based systems.
-  💡 Issue: "compare" should be "compared" (past tense, describing a completed action).
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: Despite little difference in the PE-over-ID curves, our system is much more comfortable to wear[27] and the cost is substantially less.
-  ✅ Corrected: Despite minor differences in the PE-over-ID curves, our system is much more comfortable to wear [27] and the cost is substantially lower.
-  💡 Issue: "little difference" implies almost no difference, "minor differences" is more appropriate; "cost is substantially less" is awkward, changed to "cost is substantially lower".
-
-- 🔍 Paragraph 4 (Evaluation):
-  ✘ Original: Due to these advantages, we are confident that our system will be one of the top technologies of choice for head-controlled mouse.
-  ✅ Corrected: Due to these advantages, we are confident that our system will be one of the leading choices for a head-controlled mouse.
-  💡 Issue: "top technologies of choice" is wordy, rephrased to "leading choices"; added article "a" before "head-controlled mouse".
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: In this paper, we have proposed a new head-controlled mouse based on the optical reflection off the chins from the collarbones for disabled person.
-  ✅ Corrected: In this paper, we have proposed a new head-controlled mouse based on optical reflection from the collarbones off the chins for individuals with disabilities.
-  💡 Issue: "off the chins from the collarbones" is awkward, rephrased for clarity; "disabled person" is less respectful, changed to "individuals with disabilities".
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: Compare to other existing devices, our device is much more user-friendly and consumes lower power.
-  ✅ Corrected: Compared to other existing devices, our device is much more user-friendly and consumes less power.
-  💡 Issue: "Compare to" should be "Compared to"; "consumes lower power" is awkward, changed to "consumes less power".
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: Also, since we are able to lower the cost, we find it more practical to make the assistive technology for wider availability to help the motion-impaired users.
-  ✅ Corrected: Also, since we have been able to lower the cost, we find it more practical to make this assistive technology more widely available to help motion-impaired users.
-  💡 Issue: "are able to lower" should be "have been able to lower" (past action with present relevance); "make the assistive technology for wider availability" is awkward, rephrased for clarity; "the motion-impaired users" should be "motion-impaired users" (general).
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: For future work, firstly we plan to replace FSR with an alternative that is less intrusive and more comfortable.
-  ✅ Corrected: For future work, first, we plan to replace the FSR with an alternative that is less intrusive and more comfortable.
-  💡 Issue: "firstly" is less common than "first" in lists; missing article "the" before "FSR" (specific component).
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: We will also make the mechanical design more integrated into the shirts or clothing instead of a collar.
-  ✅ Corrected: We will also make the mechanical design more integrated into shirts or clothing instead of a collar.
-  💡 Issue: "the shirts" is unnecessary, changed to "shirts" (general).
-
-- 🔍 Paragraph 5 (Conclusions):
-  ✘ Original: Thirdly, we aim to simplify or eliminate the calibration step of our device.
-  ✅ Corrected: Third, we aim to simplify or eliminate the calibration step of our device.
-  💡 Issue: "Thirdly" is less common than "Third" in lists.
+- 🔍 IX. Conclusions:
+  ✘ Original: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+  ✅ Corrected: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+  💡 Issue: Subject-verb agreement. "Issues" (plural subject) requires "need" (plural verb), not "needs" (singular verb).

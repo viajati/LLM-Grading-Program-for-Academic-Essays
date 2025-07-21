@@ -25,6 +25,7 @@ async def analyze_essay(request: EssayRequest):
     essay_path = os.path.join("..", "essay", "student_essay.txt")
     grammar_and_stylistic_path = os.path.join("sentence_feedback.json")
     section_path = "section_feedback.json"
+    score_path = "scoring_summary.json"
 
     # Load essay content
     if not os.path.exists(essay_path):
@@ -47,28 +48,16 @@ async def analyze_essay(request: EssayRequest):
     except FileNotFoundError:
         section_feedback = []
 
-    # Return everything to frontend
+    # Load score
+    try:
+        with open(score_path, "r", encoding="utf-8") as f:
+            scoring_summary = json.load(f)
+    except FileNotFoundError:
+        scoring_summary = {"final_score": None, "error": "Scoring summary not found"}
+
     return {
         "content": essay_text,
         "grammarIssues": grammar_and_stylistic_issues,
         "sectionFeedback": section_feedback,
-        "overallScore": 82  # You can change this to a calculated score later
+        "scoringSummary": scoring_summary
     }
-
-# ✅ Optional: Check if essay file is available
-@app.get("/api/check-file")
-def check_file():
-    filepath = os.path.join("essay", "student_essay.txt")
-    if os.path.exists(filepath):
-        with open(filepath, "r", encoding="utf-8") as f:
-            content = f.read()
-        return {
-            "status": "✅ File Found",
-            "length": len(content),
-            "preview": content[:200]
-        }
-    else:
-        return {
-            "status": "❌ File Not Found",
-            "path": filepath
-        }
