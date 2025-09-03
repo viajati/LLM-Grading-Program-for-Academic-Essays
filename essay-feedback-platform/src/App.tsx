@@ -4,9 +4,15 @@ import UploadPage from './pages/UploadPage';
 import LoadingPage from './pages/LoadingPage';
 import ResultsPage from './pages/ResultsPage';
 import HistoryPage from './pages/HistoryPage'; // ✅ import your new history page
+import LoginPage from './pages/LoginPage';
+import ProfilePage from './pages/ProfilePage';
+import RegisterPage from './pages/RegisterPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+
 
 export interface EssayData {
   file: File;
+  policy?: Record<string, number>; // ✅ add this line
   feedback?: {
     grammar: string[];
     style: string[];
@@ -15,41 +21,52 @@ export interface EssayData {
   };
 }
 
+
 function App() {
   const [essayData, setEssayData] = useState<EssayData | null>(null);
 
   return (
     <div className="App">
       <Routes>
-        <Route 
-          path="/" 
-          element={
-            <UploadPage 
-              onFileUpload={(file) => setEssayData({ file })}
-            />
-          } 
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/login"
+          element={<LoginPage />}
         />
-        <Route 
-          path="/loading" 
+        <Route
+          path="/profile"
+          element={<ProfilePage />}
+        />
+        <Route
+          path="/"
           element={
-            <LoadingPage 
+            <UploadPage
+              onFileUpload={(file, policy) => setEssayData({ file, policy })}
+            />
+          }
+        />
+        <Route
+          path="/loading"
+          element={
+            <LoadingPage
               essayData={essayData}
-              onAnalysisComplete={(feedback) => 
+              onAnalysisComplete={(feedback) =>
                 setEssayData(prev => prev ? { ...prev, feedback } : null)
               }
             />
-          } 
+          }
         />
-        <Route 
-          path="/results" 
+        <Route
+          path="/results"
           element={
-            <ResultsPage 
+            <ResultsPage
               essayData={essayData}
             />
-          } 
+          }
         />
-        <Route 
-          path="/history" 
+        <Route
+          path="/history"
           element={<HistoryPage />} // ✅ history route added here
         />
       </Routes>

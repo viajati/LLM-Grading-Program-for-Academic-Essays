@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EssayData } from '../App';
+import Sidebar from '../components/Sidebar';
 
 interface LoadingPageProps {
   essayData: EssayData | null;
@@ -13,6 +14,7 @@ const LoadingPage: React.FC<LoadingPageProps> = ({ essayData, onAnalysisComplete
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [startTime] = useState(Date.now());
   const navigate = useNavigate();
+  const hasAnalyzed = useRef(false); // ✅ prevents duplicate API calls
 
   const steps = [
     'Initializing analysis...',
@@ -23,6 +25,7 @@ const LoadingPage: React.FC<LoadingPageProps> = ({ essayData, onAnalysisComplete
     'Finalizing results...'
   ];
 
+  // Progress bar simulation
   useEffect(() => {
     if (!essayData) {
       navigate('/');
@@ -31,144 +34,157 @@ const LoadingPage: React.FC<LoadingPageProps> = ({ essayData, onAnalysisComplete
 
     const interval = setInterval(() => {
       setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            const mockFeedback = {
-              grammar: [
-                'Consider using more varied sentence structures.',
-                'Check for subject-verb agreement in paragraph 3.',
-                'Some comma usage could be improved.'
-              ],
-              style: [
-                'The writing style is generally clear and academic.',
-                'Consider using more transitional phrases.',
-                'Some sentences could be more concise.'
-              ],
-              structure: [
-                'The introduction effectively sets up the main argument.',
-                'Consider adding more supporting evidence in section 2.',
-                'The conclusion could be strengthened with a call to action.'
-              ],
-              overall: 'This is a well-structured essay with good potential. Focus on improving grammar consistency and adding more supporting evidence to strengthen your arguments.'
-            };
-            onAnalysisComplete(mockFeedback);
-            navigate('/results');
-          }, 1000);
-          return 100;
-        }
-        
-        const stepIndex = Math.floor((prev / 100) * steps.length);
+        const nextProgress = prev + Math.random() * 15 + 5;
+
+        const stepIndex = Math.floor((nextProgress / 100) * steps.length);
         if (stepIndex < steps.length) {
           setCurrentStep(steps[stepIndex]);
         }
-        
-        // Calculate estimated time remaining
-        const elapsedTime = (Date.now() - startTime) / 1000; // seconds
-        const estimatedTotalTime = (elapsedTime / prev) * 100; // total estimated time
+
+        const elapsedTime = (Date.now() - startTime) / 1000;
+        const estimatedTotalTime = (elapsedTime / (prev || 1)) * 100;
         const remainingTime = Math.max(0, estimatedTotalTime - elapsedTime);
         setTimeRemaining(remainingTime);
-        
-        return prev + Math.random() * 15 + 5; // Random progress increment
+
+        return nextProgress >= 100 ? 100 : nextProgress;
       });
     }, 800);
 
     return () => clearInterval(interval);
-  }, [essayData, navigate, onAnalysisComplete, steps]);
+  }, [essayData]);
 
-  if (!essayData) {
-    return null;
-  }
+  // API call after progress hits 100%
+  useEffect(() => {
+    if (progress < 100 || !essayData || hasAnalyzed.current) return;
+
+    hasAnalyzed.current = true;
+
+    const sendPolicy = async () => {
+      try {
+        const cleanedPolicy = Object.fromEntries(
+          Object.entries(essayData.policy || {}).map(([key, val]) => [
+            key,
+            isNaN(Number(val)) ? 0 : Number(val)
+          ])
+        );
+
+        console.log("📤 Sending policy to backend:", cleanedPolicy);
+
+        const response = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: 'dummy text', // optional if not used
+            policy: cleanedPolicy
+          })
+        });
+
+        const result = await response.json();
+        onAnalysisComplete(result);
+        navigate('/results');
+      } catch (error) {
+        console.error('❌ Error during analysis:', error);
+        alert('Failed to analyze essay.');
+      }
+    };
+
+    sendPolicy();
+  }, [progress, essayData, onAnalysisComplete, navigate]);
+
+  if (!essayData) return null;
 
   return (
     <div className="container">
-      <div style={{ 
-        minHeight: '100vh', 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'center' 
-      }}>
-        <div className="card" style={{ width: '100%', maxWidth: '600px' }}>
-          <h1 style={{ 
-            textAlign: 'center', 
-            marginBottom: '40px', 
-            fontSize: '2.5rem',
-            fontWeight: '600'
-          }}>
-            Analyzing Your Essay
-          </h1>
-          
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <div className="loading-spinner" style={{ marginBottom: '30px' }}></div>
-            <h3 style={{ marginBottom: '20px' }}>{currentStep}</h3>
-            <p style={{ opacity: 0.8 }}>
-              Please wait while our AI analyzes your essay for grammar, style, and structure.
-            </p>
-          </div>
-
-          <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-
-          <div style={{ 
-            textAlign: 'center', 
-            marginTop: '20px',
-            fontSize: '1.2rem',
-            fontWeight: '500'
-          }}>
-            {Math.round(progress)}%
-          </div>
-          
-          <div style={{ 
-            textAlign: 'center', 
-            marginTop: '10px',
-            fontSize: '1rem',
-            opacity: 0.8
-          }}>
-            {timeRemaining > 0 ? (
-              <span>
-                Estimated time remaining: {Math.ceil(timeRemaining)} seconds
-              </span>
-            ) : (
-              <span>Almost done...</span>
-            )}
-          </div>
-
-          <div style={{ 
-            marginTop: '40px', 
-            padding: '20px', 
-            background: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.1)'
-          }}>
-            <h4 style={{ marginBottom: '15px' }}>What we're analyzing:</h4>
-            <ul style={{ 
-              listStyle: 'none', 
-              padding: 0,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '15px'
+      <Sidebar />
+      <div style={{ marginLeft: 80, transition: 'margin 0.3s' }}>
+        <div style={{ 
+          minHeight: '100vh', 
+          display: 'flex', 
+          alignItems: 'center', 
+          justifyContent: 'center' 
+        }}>
+          <div className="card" style={{ width: '100%', maxWidth: '600px' }}>
+            <h1 style={{ 
+              textAlign: 'center', 
+              marginBottom: '40px', 
+              fontSize: '2.5rem',
+              fontWeight: '600'
             }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '1.2rem' }}>✓</span>
-                Grammar & Punctuation
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '1.2rem' }}>✓</span>
-                Writing Style
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '1.2rem' }}>✓</span>
-                Structure & Flow
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '1.2rem' }}>✓</span>
-                Overall Assessment
-              </li>
-            </ul>
+              Analyzing Your Essay
+            </h1>
+
+            <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+              <div className="loading-spinner" style={{ marginBottom: '30px' }}></div>
+              <h3 style={{ marginBottom: '20px' }}>{currentStep}</h3>
+              <p style={{ opacity: 0.8 }}>
+                Please wait while our AI analyzes your essay for grammar, style, and structure.
+              </p>
+            </div>
+
+            <div className="progress-bar">
+              <div 
+                className="progress-fill" 
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+
+            <div style={{ 
+              textAlign: 'center', 
+              marginTop: '20px',
+              fontSize: '1.2rem',
+              fontWeight: '500'
+            }}>
+              {Math.round(progress)}%
+            </div>
+
+            <div style={{ 
+              textAlign: 'center', 
+              marginTop: '10px',
+              fontSize: '1rem',
+              opacity: 0.8
+            }}>
+              {timeRemaining > 0 ? (
+                <span>
+                  Estimated time remaining: {Math.ceil(timeRemaining)} seconds
+                </span>
+              ) : (
+                <span>Almost done...</span>
+              )}
+            </div>
+
+            <div style={{ 
+              marginTop: '40px', 
+              padding: '20px', 
+              background: 'rgba(255, 255, 255, 0.05)',
+              borderRadius: '8px',
+              border: '1px solid rgba(255, 255, 255, 0.1)'
+            }}>
+              <h4 style={{ marginBottom: '15px' }}>What we're analyzing:</h4>
+              <ul style={{ 
+                listStyle: 'none', 
+                padding: 0,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: '15px'
+              }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ fontSize: '1.2rem' }}>✓</span>
+                  Grammar & Punctuation
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ fontSize: '1.2rem' }}>✓</span>
+                  Writing Style
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ fontSize: '1.2rem' }}>✓</span>
+                  Structure & Flow
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ fontSize: '1.2rem' }}>✓</span>
+                  Overall Assessment
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -176,4 +192,4 @@ const LoadingPage: React.FC<LoadingPageProps> = ({ essayData, onAnalysisComplete
   );
 };
 
-export default LoadingPage; 
+export default LoadingPage;

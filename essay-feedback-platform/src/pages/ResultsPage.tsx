@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { EssayData } from '../App';
 import ReactMarkdown from 'react-markdown';
 import { Components } from 'react-markdown';
+import { useAuth } from '../components/AuthContext';
+import Sidebar from '../components/Sidebar';
 
 interface ResultsPageProps {
   essayData: EssayData | null;
@@ -32,16 +34,15 @@ interface SectionFeedback {
 }
 
 const markdownComponents: Components = {
-  strong: (props): ReactElement => (
-    <strong style={{ color: '#ffd166' }}>{props.children}</strong>
+  strong: (props: React.HTMLAttributes<HTMLElement>) => (
+    <strong style={{ color: '#ffd166' }} {...props} />
   ),
-  p: (props): ReactElement => (
-    <p style={{ marginBottom: '8px', color: '#e0e0e0', fontSize: '15px', lineHeight: '1.6' }}>
-      {props.children}
-    </p>
-  )
+  p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
+    <p style={{ marginBottom: '8px', color: '#e0e0e0', fontSize: '15px', lineHeight: '1.6' }} {...props} />
+  ),
 };
 
+const HISTORY_KEY = 'essay-feedback-history';
 
 const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [activeView, setActiveView] = useState<'grammar' | 'section'>('grammar');
@@ -52,38 +53,90 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [sectionFeedback, setSectionFeedback] = useState<SectionFeedback[]>([]);
   const [overallScore, setOverallScore] = useState<number>(0);
   const navigate = useNavigate();
+  const { user } = useAuth();
+
+  type Policy = Record<'grammar' | 'sw' | 'ieee' | 'structureCritical' | 'structureWarning', number>;
+
+function loadPolicy(): Policy | null {
+  // If you already store it on essayData, prefer that:
+  // return (essayData as any)?.policy ?? ...
+  const raw = localStorage.getItem('essay-feedback-policy');
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw);
+    if (
+      typeof p.grammar === 'number' &&
+      typeof p.sw === 'number' &&
+      typeof p.ieee === 'number' &&
+      typeof p.structureCritical === 'number' &&
+      typeof p.structureWarning === 'number'
+    ) return p;
+  } catch {}
+  return null;
+}
+
 
   useEffect(() => {
-    if (!essayData) {
-      navigate('/');
-      return;
-    }
+  if (!essayData) {
+    navigate('/');
+    return;
+  }
 
-    fetch('/api/analyze', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        text: "This is just a test text",
-      }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        console.log("✅ Full API response:", data)
-        console.log("✅ Backend responded with:", data);
-        console.log("🎯 Extracted score:", data.scoringSummary?.final_score);
-        setEssayContent(data.content);
-        setGrammarIssues(data.grammarIssues);
-        setSectionFeedback(data.sectionFeedback);
-        setOverallScore(data.scoringSummary?.final_score || 0);
-      })
-      .catch((err) => {
-        console.error("❌ Backend connection failed:", err);
-        alert("Backend connection failed");
+  const policy = loadPolicy();
+  if (!policy) {
+    // No policy saved (user refreshed Results page or bypassed modal)
+    alert('Scoring policy missing. Please upload again and fill the policy.');
+    navigate('/');
+    return;
+  }
+
+  (async () => {
+    try {
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: "This is just a test text",
+          policy,                                  // <-- REQUIRED now
+        }),
       });
 
-  }, [essayData, navigate]);
+      const data = await res.json();
+      console.log('✅ Full API response:', data);
+
+      if (!res.ok) {
+        // backend returns {detail: {...}} on HTTPException
+        const msg =
+          (data?.detail?.message || data?.error || 'Analysis failed');
+        console.error('❌ API error:', msg, data?.detail);
+        alert(`Analyze failed: ${msg}`);
+        return;
+      }
+
+      setEssayContent(data.content);
+      setGrammarIssues(data.grammarIssues);
+      setSectionFeedback(data.sectionFeedback);
+      setOverallScore(data.scoringSummary?.final_score || 0);
+
+      // history save (unchanged)
+      if (user) {
+        const allHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+        const userHistory = allHistory[user.email] || [];
+        const newEntry = {
+          essayTitle: essayData.file.name,
+          date: new Date().toISOString().slice(0, 10),
+          markdownSummary: data.scoringSummary?.mistake_summary_markdown || 'No summary.'
+        };
+        allHistory[user.email] = [newEntry, ...userHistory];
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(allHistory));
+      }
+    } catch (err) {
+      console.error('❌ Backend connection failed:', err);
+      alert('Backend connection failed');
+    }
+  })();
+}, [essayData, navigate, user]);
+
 
 
   const handleIssueHover = (issue: GrammarIssue, event: React.MouseEvent) => {
@@ -167,311 +220,337 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
     );
   };
 
+  const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
+    setGrammarIssues(prev =>
+      prev.map(issue => {
+        if (issue.id !== issueId) return issue;
+        const updated = { ...issue };
+        if (Array.isArray(updated[type])) {
+          updated[type] = [...updated[type]!];
+          updated[type]!.splice(idx, 1);
+        }
+        // If all feedback arrays are empty, mark as removed
+        if (
+          (!updated.grammar || updated.grammar.length === 0) &&
+          (!updated["S&W"] || updated["S&W"].length === 0) &&
+          (!updated.IEEE || updated.IEEE.length === 0)
+        ) {
+          updated.removed = true;
+        }
+        return updated;
+      })
+    );
+    setHoveredIssue(null);
+  };
+
   if (!essayData) return null;
   const hoveredIssueData = grammarIssues.find(issue => issue.id === hoveredIssue);
 
 
   return (
     <div className="container">
-      <div style={{ minHeight: '100vh', padding: '20px 0' }}>
-        <div className="card" style={{ width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
-          <h1 style={{
-            textAlign: 'center',
-            marginBottom: '30px',
-            fontSize: '2.5rem',
-            fontWeight: '600'
-          }}>
-            Essay Analysis Results
-          </h1>
+      <Sidebar />
+      <div style={{ marginLeft: 80, transition: 'margin 0.3s' }}>
+        <div style={{ minHeight: '100vh', padding: '20px 0' }}>
+          <div className="card" style={{ width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
+            <h1 style={{
+              textAlign: 'center',
+              marginBottom: '30px',
+              fontSize: '2.5rem',
+              fontWeight: '600'
+            }}>
+              Essay Analysis Results
+            </h1>
 
-          <div style={{
-            display: 'flex',
-            gap: '30px',
-            alignItems: 'flex-start'
-          }}>
-            {/* Main Content Area */}
-            <div style={{ flex: '1', minWidth: '0' }}>
-              {/* Toggle Buttons */}
-              <div style={{
-                display: 'flex',
-                marginBottom: '30px',
-                background: 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '8px',
-                padding: '4px'
-              }}>
-                <button
-                  onClick={() => setActiveView('grammar')}
-                  style={{
-                    flex: 1,
-                    padding: '12px 24px',
-                    border: 'none',
-                    borderRadius: '6px',
-                    background: activeView === 'grammar' ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
-                    color: 'white',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    fontSize: '16px',
-                    fontWeight: '500'
-                  }}
-                >
-                  Grammar & Stylistic Feedback
-                </button>
-                <button
-                  onClick={() => setActiveView('section')}
-                  style={{
-                    flex: 1,
-                    padding: '12px 24px',
-                    border: 'none',
-                    borderRadius: '6px',
-                    background: activeView === 'section' ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
-                    color: 'white',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease',
-                    fontSize: '16px',
-                    fontWeight: '500'
-                  }}
-                >
-                  Section Feedback
-                </button>
-              </div>
-
-              {/* Content Area */}
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: '12px',
-                padding: '30px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                minHeight: '500px'
-              }}>
-                {activeView === 'grammar' ? (
-                  <div>
-                    <h3 style={{ marginBottom: '20px', color: '#fff' }}>
-                      Your Essay with Highlighted Issues
-                    </h3>
-                    <div style={{
-                      lineHeight: '1.8',
+            <div style={{
+              display: 'flex',
+              gap: '30px',
+              alignItems: 'flex-start'
+            }}>
+              {/* Main Content Area */}
+              <div style={{ flex: '1', minWidth: '0' }}>
+                {/* Toggle Buttons */}
+                <div style={{
+                  display: 'flex',
+                  marginBottom: '30px',
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  borderRadius: '8px',
+                  padding: '4px'
+                }}>
+                  <button
+                    onClick={() => setActiveView('grammar')}
+                    style={{
+                      flex: 1,
+                      padding: '12px 24px',
+                      border: 'none',
+                      borderRadius: '6px',
+                      background: activeView === 'grammar' ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
+                      color: 'white',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease',
                       fontSize: '16px',
-                      color: '#e0e0e0',
-                      position: 'relative'
-                    }}>
-                      {renderHighlightedText()}
-                    </div>
+                      fontWeight: '500'
+                    }}
+                  >
+                    Grammar & Stylistic Feedback
+                  </button>
+                  <button
+                    onClick={() => setActiveView('section')}
+                    style={{
+                      flex: 1,
+                      padding: '12px 24px',
+                      border: 'none',
+                      borderRadius: '6px',
+                      background: activeView === 'section' ? 'rgba(255, 255, 255, 0.2)' : 'transparent',
+                      color: 'white',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease',
+                      fontSize: '16px',
+                      fontWeight: '500'
+                    }}
+                  >
+                    Section Feedback
+                  </button>
+                </div>
 
-                    {/* Updated Legend */}
-                    <div style={{
-                      marginTop: '30px',
-                      padding: '20px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.1)'
-                    }}>
-                      <h4 style={{ marginBottom: '15px', color: '#fff' }}>Legend:</h4>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{
-                            width: '20px', height: '20px', background: 'rgba(255, 107, 107, 0.3)',
-                            borderRadius: '4px', border: '1px solid rgba(255, 107, 107, 0.5)'
-                          }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar Only</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{
-                            width: '20px', height: '20px', background: 'rgba(255, 193, 7, 0.3)',
-                            borderRadius: '4px', border: '1px solid rgba(255, 193, 7, 0.5)'
-                          }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Style Only</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{
-                            width: '20px', height: '20px', background: 'rgba(100, 181, 246, 0.3)',
-                            borderRadius: '4px', border: '1px solid rgba(100, 181, 246, 0.5)'
-                          }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Strunk & IEEE</span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{
-                            width: '20px', height: '20px', background: 'rgba(186, 104, 200, 0.3)',
-                            borderRadius: '4px', border: '1px solid rgba(186, 104, 200, 0.5)'
-                          }}></div>
-                          <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar + Style</span>
+                {/* Content Area */}
+                <div style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '12px',
+                  padding: '30px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  minHeight: '500px'
+                }}>
+                  {activeView === 'grammar' ? (
+                    <div>
+                      <h3 style={{ marginBottom: '20px', color: '#fff' }}>
+                        Your Essay with Highlighted Issues
+                      </h3>
+                      <div style={{
+                        lineHeight: '1.8',
+                        fontSize: '16px',
+                        color: '#e0e0e0',
+                        position: 'relative'
+                      }}>
+                        {renderHighlightedText()}
+                      </div>
+
+                      {/* Updated Legend */}
+                      <div style={{
+                        marginTop: '30px',
+                        padding: '20px',
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(255, 255, 255, 0.1)'
+                      }}>
+                        <h4 style={{ marginBottom: '15px', color: '#fff' }}>Legend:</h4>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{
+                              width: '20px', height: '20px', background: 'rgba(255, 107, 107, 0.3)',
+                              borderRadius: '4px', border: '1px solid rgba(255, 107, 107, 0.5)'
+                            }}></div>
+                            <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar Only</span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{
+                              width: '20px', height: '20px', background: 'rgba(255, 193, 7, 0.3)',
+                              borderRadius: '4px', border: '1px solid rgba(255, 193, 7, 0.5)'
+                            }}></div>
+                            <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Style Only</span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{
+                              width: '20px', height: '20px', background: 'rgba(100, 181, 246, 0.3)',
+                              borderRadius: '4px', border: '1px solid rgba(100, 181, 246, 0.5)'
+                            }}></div>
+                            <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Strunk & IEEE</span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{
+                              width: '20px', height: '20px', background: 'rgba(186, 104, 200, 0.3)',
+                              borderRadius: '4px', border: '1px solid rgba(186, 104, 200, 0.5)'
+                            }}></div>
+                            <span style={{ fontSize: '14px', color: '#e0e0e0' }}>Grammar + Style</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ) : (
-                  <div>
-                    <h3 style={{ marginBottom: '20px', color: '#fff' }}>
-                      Section-by-Section Feedback
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                      {sectionFeedback.map((section) => (
-                        <div
-                          key={section.id}
-                          style={{
-                            background: 'rgba(255, 255, 255, 0.05)',
-                            borderRadius: '8px',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                            overflow: 'hidden'
-                          }}
-                        >
+                  ) : (
+                    <div>
+                      <h3 style={{ marginBottom: '20px', color: '#fff' }}>
+                        Section-by-Section Feedback
+                      </h3>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                        {sectionFeedback.map((section) => (
                           <div
-                            onClick={() => toggleSectionExpansion(section.id)}
+                            key={section.id}
                             style={{
-                              padding: '20px',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              alignItems: 'center',
-                              background: section.expanded ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
-                              transition: 'background 0.3s ease'
+                              background: 'rgba(255, 255, 255, 0.05)',
+                              borderRadius: '8px',
+                              border: '1px solid rgba(255, 255, 255, 0.1)',
+                              overflow: 'hidden'
                             }}
                           >
-                            <h4 style={{ margin: 0, color: '#fff', fontSize: '18px' }}>
-                              {section.title}
-                            </h4>
-                            <span style={{
-                              fontSize: '20px',
-                              color: '#fff',
-                              transform: section.expanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                              transition: 'transform 0.3s ease'
-                            }}>
-                              ▼
-                            </span>
-                          </div>
-                          {section.expanded && (
-                            <div style={{
-                              padding: '0 20px 20px 20px',
-                              borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: '15px'
-                            }}>
-                              {section.rules.map((rule, index) => (
-                                <div key={index} style={{
-                                  padding: '15px',
-                                  borderRadius: '8px',
-                                  background: 'rgba(255, 255, 255, 0.04)',
-                                  borderLeft: `4px solid ${rule.status === 'Followed' ? '#4CAF50' :
-                                      rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
-                                    }`
-                                }}>
-                                  <div style={{ fontWeight: 'bold', color: '#ffd166', marginBottom: '6px' }}>
-                                    {rule.statusIcon} {rule.rule}
-                                  </div>
-                                  <ReactMarkdown components={markdownComponents}>
-                                    {rule.explanation}
-                                  </ReactMarkdown>
-                                </div>
-                              ))}
+                            <div
+                              onClick={() => toggleSectionExpansion(section.id)}
+                              style={{
+                                padding: '20px',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                background: section.expanded ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
+                                transition: 'background 0.3s ease'
+                              }}
+                            >
+                              <h4 style={{ margin: 0, color: '#fff', fontSize: '18px' }}>
+                                {section.title}
+                              </h4>
+                              <span style={{
+                                fontSize: '20px',
+                                color: '#fff',
+                                transform: section.expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                                transition: 'transform 0.3s ease'
+                              }}>
+                                ▼
+                              </span>
                             </div>
-                          )}
-                        </div>
-                      ))}
+                            {section.expanded && (
+                              <div style={{
+                                padding: '20px',
+                                borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '15px'
+                              }}>
+                                {section.rules.map((rule, index) => (
+                                  <div key={index} style={{
+                                    padding: '15px',
+                                    borderRadius: '8px',
+                                    background: 'rgba(255, 255, 255, 0.04)',
+                                    borderLeft: `4px solid ${rule.status === 'Followed' ? '#4CAF50' :
+                                      rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
+                                      }`
+                                  }}>
+                                    <div style={{ fontWeight: 'bold', color: '#ffd166', marginBottom: '6px' }}>
+                                      {rule.statusIcon} {rule.rule}
+                                    </div>
+                                    <ReactMarkdown components={markdownComponents}>
+                                      {rule.explanation}
+                                    </ReactMarkdown>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
-            </div>
 
-            {/* Right Sidebar - Score and Overall Feedback */}
-            <div style={{
-              width: '300px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '20px',
-              position: 'sticky',
-              top: '20px'
-            }}>
-              {/* Score Card */}
+              {/* Right Sidebar - Score and Overall Feedback */}
               <div style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: '12px',
-                padding: '25px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                textAlign: 'center'
+                width: '300px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '20px',
+                position: 'sticky',
+                top: '20px'
               }}>
+                {/* Score Card */}
                 <div style={{
-                  width: '100px',
-                  height: '100px',
-                  margin: '0 auto 20px',
-                  borderRadius: '50%',
-                  background: `conic-gradient(#4CAF50 ${overallScore * 3.6}deg, rgba(255, 255, 255, 0.2) 0deg)`,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'relative'
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '12px',
+                  padding: '25px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  textAlign: 'center'
                 }}>
                   <div style={{
-                    width: '80px',
-                    height: '80px',
+                    width: '100px',
+                    height: '100px',
+                    margin: '0 auto 20px',
                     borderRadius: '50%',
-                    background: 'rgba(30, 30, 30, 0.9)',
+                    background: `conic-gradient(#4CAF50 ${overallScore * 3.6}deg, rgba(255, 255, 255, 0.2) 0deg)`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '24px',
-                    fontWeight: 'bold',
-                    color: '#fff'
+                    position: 'relative'
                   }}>
-                    {overallScore}%
+                    <div style={{
+                      width: '80px',
+                      height: '80px',
+                      borderRadius: '50%',
+                      background: 'rgba(30, 30, 30, 0.9)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '24px',
+                      fontWeight: 'bold',
+                      color: '#fff'
+                    }}>
+                      {overallScore}%
+                    </div>
                   </div>
+                  <h3 style={{ margin: '0 0 10px 0', color: '#fff' }}>Overall Score</h3>
+                  <p style={{ margin: 0, color: '#e0e0e0', fontSize: '14px' }}>
+                    {overallScore >= 90 ? 'Excellent' :
+                      overallScore >= 80 ? 'Good' :
+                        overallScore >= 70 ? 'Satisfactory' : 'Needs Improvement'}
+                  </p>
                 </div>
-                <h3 style={{ margin: '0 0 10px 0', color: '#fff' }}>Overall Score</h3>
-                <p style={{ margin: 0, color: '#e0e0e0', fontSize: '14px' }}>
-                  {overallScore >= 90 ? 'Excellent' :
-                    overallScore >= 80 ? 'Good' :
-                      overallScore >= 70 ? 'Satisfactory' : 'Needs Improvement'}
-                </p>
-              </div>
 
-              {/* Overall Feedback Card */}
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: '12px',
-                padding: '25px',
-                border: '1px solid rgba(255, 255, 255, 0.1)'
-              }}>
-                <h3 style={{ margin: '0 0 15px 0', color: '#fff' }}>Overall Feedback</h3>
-                <p style={{
-                  margin: 0,
-                  color: '#e0e0e0',
-                  lineHeight: '1.6',
-                  fontSize: '15px'
+                {/* Overall Feedback Card */}
+                <div style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '12px',
+                  padding: '25px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
                 }}>
-                  {essayData.feedback?.overall ||
-                    "Your essay demonstrates strong analytical skills and clear organization. The arguments are well-developed and supported with relevant examples. Focus on improving sentence variety and ensuring consistent verb tense throughout. Overall, this is a solid piece of academic writing that effectively communicates your ideas."}
-                </p>
-              </div>
+                  <h3 style={{ margin: '0 0 15px 0', color: '#fff' }}>Overall Feedback</h3>
+                  <p style={{
+                    margin: 0,
+                    color: '#e0e0e0',
+                    lineHeight: '1.6',
+                    fontSize: '15px'
+                  }}>
+                    {essayData.feedback?.overall ||
+                      "Your essay demonstrates strong analytical skills and clear organization. The arguments are well-developed and supported with relevant examples. Focus on improving sentence variety and ensuring consistent verb tense throughout. Overall, this is a solid piece of academic writing that effectively communicates your ideas."}
+                  </p>
+                </div>
 
-              {/* Action Buttons */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <button
-                  onClick={() => navigate('/')}
-                  className="btn"
-                  style={{
-                    width: '100%',
-                    padding: '12px',
-                    fontSize: '16px'
-                  }}
-                >
-                  Analyze Another Essay
-                </button>
-                <button
-                  onClick={() => window.print()}
-                  style={{
-                    width: '100%',
-                    padding: '12px',
-                    fontSize: '16px',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: '8px',
-                    color: '#fff',
-                    cursor: 'pointer',
-                    transition: 'background 0.3s ease'
-                  }}
-                >
-                  Export Results
-                </button>
+                {/* Action Buttons */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <button
+                    onClick={() => navigate('/')}
+                    className="btn"
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      fontSize: '16px'
+                    }}
+                  >
+                    Analyze Another Essay
+                  </button>
+                  <button
+                    onClick={() => window.print()}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      fontSize: '16px',
+                      background: 'rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      borderRadius: '8px',
+                      color: '#fff',
+                      cursor: 'pointer',
+                      transition: 'background 0.3s ease'
+                    }}
+                  >
+                    Export Results
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -506,7 +585,13 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
               <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
               <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
                 {hoveredIssueData.grammar.map((item, index) => (
-                  <li key={`g-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                  <li key={`g-${index}`} style={{ marginBottom: '4px' }}>
+                    {item}
+                    <button
+                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ff6b6b', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index)}
+                    >Remove</button>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -518,7 +603,13 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
               <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
               <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
                 {hoveredIssueData["S&W"].map((item, index) => (
-                  <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                  <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>
+                    {item}
+                    <button
+                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ffc107', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index)}
+                    >Remove</button>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -530,7 +621,13 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
               <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
               <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
                 {hoveredIssueData.IEEE.map((item, index) => (
-                  <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>{item}</li>
+                  <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>
+                    {item}
+                    <button
+                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#64b5f6', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index)}
+                    >Remove</button>
+                  </li>
                 ))}
               </ul>
             </div>
