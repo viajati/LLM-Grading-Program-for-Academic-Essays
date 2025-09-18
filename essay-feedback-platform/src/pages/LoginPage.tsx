@@ -3,22 +3,37 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext';
 import { useNotification } from '../components/NotificationContext';
 
+
 const LoginPage: React.FC = () => {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const { showNotification } = useNotification();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login(email, password)) {
+    setError('');
+    const user = await login(email, password);
+    if (user) {
       showNotification('Login successful!', 'success');
       navigate('/');
     } else {
       setError('Invalid email or password');
       showNotification('Login failed. Please check your credentials.', 'error');
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    const user = await loginWithGoogle();
+    if (user) {
+      showNotification('Google login successful!', 'success');
+      navigate('/');
+    } else {
+      setError('Google login failed');
+      showNotification('Google login failed.', 'error');
     }
   };
 
@@ -51,8 +66,15 @@ const LoginPage: React.FC = () => {
           Login
         </button>
       </form>
+      <button
+        type="button"
+        style={{ width: '100%', padding: 10, borderRadius: 6, background: '#4285F4', color: '#fff', border: 'none', marginTop: 12 }}
+        onClick={handleGoogleLogin}
+      >
+        Sign in with Google
+      </button>
     </div>
   );
 };
 
-export default LoginPage; 
+export default LoginPage;

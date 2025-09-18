@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import FeedbackPage from "./pages/FeedbackPage";
 
 
 export interface EssayData {
@@ -69,6 +70,8 @@ function App() {
           path="/history"
           element={<HistoryPage />} // ✅ history route added here
         />
+        <Route path="/feedback/:filename" element={<FeedbackPage />} />
+        <Route path="/history" element={<HistoryPage />} />
       </Routes>
     </div>
   );

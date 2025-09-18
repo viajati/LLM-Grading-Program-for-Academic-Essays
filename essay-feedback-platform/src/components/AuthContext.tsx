@@ -1,60 +1,52 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-
-interface User {
-  name: string;
-  email: string;
-  password: string;
-}
+import { auth } from '../firebaseAuth';
+import { User as FirebaseUser, onAuthStateChanged, signOut } from 'firebase/auth';
+import { signInWithEmail, signInWithGoogle } from '../firebaseAuth';
 
 interface AuthContextType {
-  user: User | null;
-  login: (email: string, password: string) => boolean;
-  logout: () => void;
-  updateProfile: (user: User) => void;
+  user: FirebaseUser | null;
+  login: (email: string, password: string) => Promise<FirebaseUser | null>;
+  loginWithGoogle: () => Promise<FirebaseUser | null>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'essay-feedback-user';
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (stored) setUser(JSON.parse(stored));
+    const unsubscribe = onAuthStateChanged(auth, setUser);
+    return () => unsubscribe();
   }, []);
 
-  const login = (email: string, password: string) => {
-    // For demo: allow any email/password, or check against stored user
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      if (parsed.email === email && parsed.password === password) {
-        setUser(parsed);
-        return true;
-      }
-      return false;
-    } else {
-      // First login: create user with default name
-      const newUser = { name: email.split('@')[0], email, password };
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newUser));
-      setUser(newUser);
-      return true;
+  const login = async (email: string, password: string) => {
+    try {
+      const result = await signInWithEmail(email, password);
+      setUser(result.user);
+      return result.user;
+    } catch {
+      return null;
     }
   };
 
-  const logout = () => {
+  const loginWithGoogle = async () => {
+    try {
+      const result = await signInWithGoogle();
+      setUser(result.user);
+      return result.user;
+    } catch {
+      return null;
+    }
+  };
+
+  const logout = async () => {
+    await signOut(auth);
     setUser(null);
   };
 
-  const updateProfile = (updated: User) => {
-    setUser(updated);
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-  };
-
   return (
-    <AuthContext.Provider value={{ user, login, logout, updateProfile }}>
+    <AuthContext.Provider value={{ user, login, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );
@@ -64,4 +56,4 @@ export const useAuth = () => {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
-}; 
+};

@@ -341,7 +341,7 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
                     try {
                       setIsLoading(true);
                       const numericPolicy = buildPolicyPayload(); // strings → numbers
-                      localStorage.setItem('essay-feedback-policy', JSON.stringify(numericPolicy)); // <-- add this
+                      localStorage.setItem('essay-feedback-policy', JSON.stringify(numericPolicy));
                       onFileUpload(selectedFile, numericPolicy);
                       showNotification('Essay uploaded! Analysis started.', 'success');
                       navigate('/loading');
