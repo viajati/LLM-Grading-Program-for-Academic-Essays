@@ -1,0 +1,10 @@
+{
+  "essay_1": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/w89sm30bzdrd",
+    "mime": "text/plain"
+  },
+  "corrected_essay1": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/irzwnyo0f63r",
+    "mime": "text/plain"
+  }
+}

@@ -1,49 +1,71 @@
-- 🔍 Abstract:
-  ✘ Original: Smart wearable devices has become increasingly prevalent in modern society.
-  ✅ Corrected: Smart wearable devices have become increasingly prevalent in modern society.
-  💡 Issue: Subject-verb agreement. "Devices" (plural subject) requires "have" (plural verb), not "has" (singular verb).
+Paragraph: 1
+Sentence: 1
+Original: Smart wearable devices has become increasingly prevalent in modern society.
+Corrected: Smart wearable devices have become increasingly prevalent in modern society.
+Issue: Subject-verb agreement error ("devices" is plural, requires "have")
 
-- 🔍 Abstract:
-  ✘ Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
-  ✅ Corrected: The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
-  💡 Issue: Subject-verb agreement and word order. "Result" should be plural "results" to match "show". "Challenges" (plural subject) requires "remain" (plural verb), not "remains" (singular verb). "Also" is repositioned for better flow.
+Paragraph: 1
+Sentence: 3
+Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+Corrected: The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.
+Issue: Subject-verb agreement errors ("results" is plural, requires "show"; "challenges" is plural, requires "remain")
 
-- 🔍 I. Introduction:
-  ✘ Original: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.
-  ✅ Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
-  💡 Issue: Subject-verb agreement. "Devices" (plural subject) requires "offer" (plural verb), not "offers" (singular verb).
+Paragraph: 2
+Sentence: 2
+Original: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.
+Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
+Issue: Subject-verb agreement error ("devices" is plural, requires "offer")
 
-- 🔍 I. Introduction:
-  ✘ Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
-  ✅ Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
-  💡 Issue: Parallelism. The verbs in the series ("cover," "propose," "discuss") should be in the same form. "Discusses" should be "discuss" to match "cover" and "propose."
+Paragraph: 2
+Sentence: 5
+Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
+Issue: Parallelism error (maintain consistent verb tense - "discuss")
 
-- 🔍 II. Background:
-  ✘ Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
-  ✅ Corrected: Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
-  💡 Issue: Subject-verb agreement. "Studies" (plural subject) requires "have" (plural verb), not "has" (singular verb).
+Paragraph: 3
+Sentence: 2
+Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+Corrected: Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
+Issue: Subject-verb agreement error ("studies" is plural, requires "have")
 
-- 🔍 IV. System Overview:
-  ✘ Original: The system aim to provide real-time alerts while minimizing energy usage.
-  ✅ Corrected: The system aims to provide real-time alerts while minimizing energy usage.
-  💡 Issue: Subject-verb agreement. "System" (singular subject) requires "aims" (singular verb), not "aim" (plural verb).
+Paragraph: 5
+Sentence: 1
+Original: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+Corrected: The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
+Issue: Subject-verb agreement error ("device" is singular, requires "uses")
 
-- 🔍 V. Technical Approach:
-  ✘ Original: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
-  ✅ Corrected: The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
-  💡 Issue: Subject-verb agreement. "Device" (singular subject) requires "uses" (singular verb), not "use" (plural verb).
+Paragraph: 6
+Sentence: 3
+Original: Data was collected for a 24-hour period and uploaded to our cloud platform.
+Corrected: Data were collected for a 24-hour period and uploaded to our cloud platform.
+Issue: Subject-verb agreement error ("data" is plural, requires "were")
 
-- 🔍 VI. Implementation:
-  ✘ Original: Data was collected for a 24-hour period and uploaded to our cloud platform.
-  ✅ Corrected: Data were collected for a 24-hour period and uploaded to our cloud platform.
-  💡 Issue: Subject-verb agreement and consistency. While "data" can sometimes be treated as singular in common usage, in academic contexts, it is often treated as a plural noun (the singular being "datum"). The student used "Data are" in Section IV, indicating a plural treatment. For consistency, "Data were" is used here.
+Paragraph: 7
+Sentence: 2
+Original: Many reported high satisfaction but some complained about strap discomfort.
+Corrected: Many reported high satisfaction, but some complained about strap discomfort.
+Issue: Missing comma before coordinating conjunction "but".
 
-- 🔍 IX. Conclusions:
-  ✘ Original: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.
-  ✅ Corrected: Wearable technologies are transforming healthcare by enabling real-time monitoring and proactive intervention.
-  💡 Issue: Subject-verb agreement. "Technologies" (plural subject) requires "are" (plural verb), not "is" (singular verb).
+Paragraph: 9
+Sentence: 1
+Original: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.
+Corrected: Wearable technologies are transforming healthcare by enabling real-time monitoring and proactive intervention.
+Issue: Subject-verb agreement error ("technologies" is plural, requires "are")
 
-- 🔍 IX. Conclusions:
-  ✘ Original: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
-  ✅ Corrected: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
-  💡 Issue: Subject-verb agreement. "Issues" (plural subject) requires "need" (plural verb), not "needs" (singular verb).
+Paragraph: 9
+Sentence: 2
+Original: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
+Corrected: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+Issue: Subject-verb agreement error ("issues" is plural, requires "need")
+
+Paragraph: 10
+Sentence: 1
+Original: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
+Corrected: We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.
+Issue: Unnecessary comma before "and" joining two parts of a compound object.
+
+Paragraph: 4
+Sentence: 1
+Original: The system aim to provide real-time alerts while minimizing energy usage.
+Corrected: The system aims to provide real-time alerts while minimizing energy usage.
+Issue: Subject-verb agreement error.

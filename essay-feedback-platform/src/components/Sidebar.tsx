@@ -255,7 +255,7 @@ const Sidebar: React.FC = () => {
               transition: 'all 0.3s',
             }}
           >
-            {user ? getInitials(user.name) : '?'}
+            {user ? getInitials(user.displayName || user.email || "?") : '?'}
           </div>
           <div
             style={{
@@ -269,7 +269,7 @@ const Sidebar: React.FC = () => {
               maxWidth: 100,
             }}
           >
-            <div style={{ fontSize: '0.9rem' }}>{user ? user.name : 'Guest'}</div>
+            <div style={{ fontSize: '0.9rem' }}>{user ? (user.displayName || user.email) : 'Guest'}</div>
             <div style={{ fontSize: '0.75rem', opacity: 0.6 }}>{user ? user.email : '@guest'}</div>
           </div>
         </div>
