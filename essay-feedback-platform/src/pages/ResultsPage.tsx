@@ -13,11 +13,13 @@ interface ResultsPageProps {
 interface GrammarIssue {
   id: string;
   text: string;
-  grammar?: string[];  // Optional array of grammar feedback
-  "S&W"?: string[];    // Optional array of Strunk & White suggestions
-  IEEE?: string[];     // Optional array of IEEE suggestions
+  grammar?: string[];
+  "S&W"?: string[];
+  IEEE?: string[];
   type: 'combined';
   removed: boolean;
+  severity: 'critical' | 'major' | 'minor'; // <-- new field
+  category: 'grammar' | 'sw' | 'ieee' | 'structure'; // <-- new field
 }
 
 
@@ -52,6 +54,8 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [grammarIssues, setGrammarIssues] = useState<GrammarIssue[]>([]);
   const [sectionFeedback, setSectionFeedback] = useState<SectionFeedback[]>([]);
   const [overallScore, setOverallScore] = useState<number>(0);
+  const [feedbackCardVisible, setFeedbackCardVisible] = useState(false);
+  const [policy, setPolicy] = useState<any | null>(null);
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -82,13 +86,14 @@ function loadPolicy(): Policy | null {
     return;
   }
 
-  const policy = loadPolicy();
-  if (!policy) {
+  const loadedPolicy = loadPolicy();
+  if (!loadedPolicy) {
     // No policy saved (user refreshed Results page or bypassed modal)
     alert('Scoring policy missing. Please upload again and fill the policy.');
     navigate('/');
     return;
   }
+  setPolicy(loadedPolicy);
 
   (async () => {
     try {
@@ -97,7 +102,7 @@ function loadPolicy(): Policy | null {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: "This is just a test text",
-          policy,                                  // <-- REQUIRED now
+          policy: loadedPolicy,
         }),
       });
 
@@ -143,20 +148,75 @@ function loadPolicy(): Policy | null {
     if (!issue.removed) {
       setHoveredIssue(issue.id);
       setHoverPosition({ x: event.clientX, y: event.clientY });
+      setFeedbackCardVisible(true);
     }
   };
 
   const handleIssueLeave = () => {
+    // Do not hide feedback card on mouse leave
+  };
+
+  const dismissFeedbackCard = () => {
+    setFeedbackCardVisible(false);
     setHoveredIssue(null);
   };
 
+  // Example policy structure
+  // {
+  //   weights: { grammar: 0.3, sw: 0.2, ieee: 0.2, structure: 0.3 },
+  //   penalties: { critical: 10, major: 5, minor: 2 }
+  // }
+  function recalculateScore(issues: GrammarIssue[], policy: any) {
+    if (!policy || !policy.weights || !policy.penalties) {
+      setOverallScore(100);
+      return;
+    }
+    let deduction = 0;
+    issues.forEach(issue => {
+      if (issue.removed) {
+        const weight = policy.weights[issue.category] || 1;
+        const penalty = policy.penalties[issue.severity] || 0;
+        deduction += weight * penalty;
+      }
+    });
+    setOverallScore(Math.max(0, 100 - deduction));
+  }
+
   const removeIssue = (issueId: string) => {
-    setGrammarIssues(prev =>
-      prev.map(issue =>
+    setGrammarIssues(prev => {
+      const updated = prev.map(issue =>
         issue.id === issueId ? { ...issue, removed: true } : issue
-      )
-    );
+      );
+      if (policy) recalculateScore(updated, policy);
+      return updated;
+    });
     setHoveredIssue(null);
+    setFeedbackCardVisible(false);
+  };
+
+  const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
+    setGrammarIssues(prev => {
+      const updated = prev.map(issue => {
+        if (issue.id !== issueId) return issue;
+        const updatedIssue = { ...issue };
+        if (Array.isArray(updatedIssue[type])) {
+          updatedIssue[type] = [...updatedIssue[type]!];
+          updatedIssue[type]!.splice(idx, 1);
+        }
+        if (
+          (!updatedIssue.grammar || updatedIssue.grammar.length === 0) &&
+          (!updatedIssue["S&W"] || updatedIssue["S&W"].length === 0) &&
+          (!updatedIssue.IEEE || updatedIssue.IEEE.length === 0)
+        ) {
+          updatedIssue.removed = true;
+        }
+        return updatedIssue;
+      });
+      if (policy) recalculateScore(updated, policy);
+      return updated;
+    });
+    setHoveredIssue(null);
+    setFeedbackCardVisible(false);
   };
 
   const toggleSectionExpansion = (sectionId: string) => {
@@ -220,28 +280,138 @@ function loadPolicy(): Policy | null {
     );
   };
 
-  const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
-    setGrammarIssues(prev =>
-      prev.map(issue => {
-        if (issue.id !== issueId) return issue;
-        const updated = { ...issue };
-        if (Array.isArray(updated[type])) {
-          updated[type] = [...updated[type]!];
-          updated[type]!.splice(idx, 1);
-        }
-        // If all feedback arrays are empty, mark as removed
-        if (
-          (!updated.grammar || updated.grammar.length === 0) &&
-          (!updated["S&W"] || updated["S&W"].length === 0) &&
-          (!updated.IEEE || updated.IEEE.length === 0)
-        ) {
-          updated.removed = true;
-        }
-        return updated;
-      })
+  function renderFeedbackCard() {
+    if (!(feedbackCardVisible && hoveredIssue && hoveredIssueData)) return null;
+    const CARD_WIDTH = 320;
+    const CARD_HEIGHT = 370;
+    const PADDING = 16;
+    let left = hoverPosition.x + 10;
+    let top = hoverPosition.y - 10;
+    const winW = window.innerWidth;
+    const winH = window.innerHeight;
+
+    // Shift left if card would overflow right
+    if (left + CARD_WIDTH + PADDING > winW) {
+      left = winW - CARD_WIDTH - PADDING;
+    }
+    // Flip up if card would overflow bottom
+    if (top + CARD_HEIGHT + PADDING > winH) {
+      top = hoverPosition.y - CARD_HEIGHT - 10;
+      if (top < PADDING) top = winH - CARD_HEIGHT - PADDING;
+    }
+    // Prevent negative positions
+    if (left < PADDING) left = PADDING;
+    if (top < PADDING) top = PADDING;
+
+    return (
+      <div
+        style={{
+          position: 'fixed',
+          left: `${left}px`,
+          top: `${top}px`,
+          background: 'rgba(0, 0, 0, 0.95)',
+          color: 'white',
+          padding: '15px',
+          borderRadius: '8px',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          maxWidth: `${CARD_WIDTH}px`,
+          fontSize: '14px',
+          zIndex: 1000,
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
+          overflowY: 'auto',
+          maxHeight: `${CARD_HEIGHT}px`,
+        }}
+      >
+        <div style={{ marginBottom: '10px' }}>
+          <strong style={{ color: '#ffc107' }}>Feedback</strong>
+        </div>
+        {/* Grammar */}
+        {hoveredIssueData.grammar && hoveredIssueData.grammar.length > 0 && (
+          <div style={{ marginBottom: '10px' }}>
+            <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
+            <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+              {hoveredIssueData.grammar.map((item, index) => (
+                <li key={`g-${index}`} style={{ marginBottom: '4px' }}>
+                  {item}
+                  <button
+                    style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ff6b6b', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index)}
+                  >Remove</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {/* Strunk & White */}
+        {hoveredIssueData["S&W"] && hoveredIssueData["S&W"].length > 0 && (
+          <div style={{ marginBottom: '10px' }}>
+            <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
+            <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+              {hoveredIssueData["S&W"].map((item, index) => (
+                <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>
+                  {item}
+                  <button
+                    style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ffc107', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index)}
+                  >Remove</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {/* IEEE */}
+        {hoveredIssueData.IEEE && hoveredIssueData.IEEE.length > 0 && (
+          <div>
+            <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
+            <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
+              {hoveredIssueData.IEEE.map((item, index) => (
+                <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>
+                  {item}
+                  <button
+                    style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#64b5f6', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index)}
+                  >Remove</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {/* Remove button */}
+        <button
+          onClick={() => removeIssue(hoveredIssueData.id)}
+          style={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            color: 'white',
+            padding: '8px 12px',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontSize: '12px',
+            marginTop: '12px',
+            transition: 'background 0.3s ease'
+          }}
+        >
+          Remove Feedback
+        </button>
+        <button
+          onClick={dismissFeedbackCard}
+          style={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            color: 'white',
+            padding: '8px 12px',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontSize: '12px',
+            marginTop: '8px',
+            transition: 'background 0.3s ease'
+          }}
+        >
+          Dismiss
+        </button>
+      </div>
     );
-    setHoveredIssue(null);
-  };
+  }
 
   if (!essayData) return null;
   const hoveredIssueData = grammarIssues.find(issue => issue.id === hoveredIssue);
@@ -558,100 +728,7 @@ function loadPolicy(): Policy | null {
       </div>
 
       {/* Hover Tooltip */}
-      {hoveredIssue && hoveredIssueData && (
-        <div
-          style={{
-            position: 'fixed',
-            left: `${hoverPosition.x + 10}px`,
-            top: `${hoverPosition.y - 10}px`,
-            background: 'rgba(0, 0, 0, 0.95)',
-            color: 'white',
-            padding: '15px',
-            borderRadius: '8px',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            maxWidth: '300px',
-            fontSize: '14px',
-            zIndex: 1000,
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
-          }}
-        >
-          <div style={{ marginBottom: '10px' }}>
-            <strong style={{ color: '#ffc107' }}>Feedback</strong>
-          </div>
-
-          {/* Grammar */}
-          {hoveredIssueData.grammar && hoveredIssueData.grammar.length > 0 && (
-            <div style={{ marginBottom: '10px' }}>
-              <strong style={{ color: '#ff6b6b' }}>Grammar:</strong>
-              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-                {hoveredIssueData.grammar.map((item, index) => (
-                  <li key={`g-${index}`} style={{ marginBottom: '4px' }}>
-                    {item}
-                    <button
-                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ff6b6b', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index)}
-                    >Remove</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Strunk & White */}
-          {hoveredIssueData["S&W"] && hoveredIssueData["S&W"].length > 0 && (
-            <div style={{ marginBottom: '10px' }}>
-              <strong style={{ color: '#ffc107' }}>Strunk & White:</strong>
-              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-                {hoveredIssueData["S&W"].map((item, index) => (
-                  <li key={`sw-${index}`} style={{ marginBottom: '4px' }}>
-                    {item}
-                    <button
-                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ffc107', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index)}
-                    >Remove</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* IEEE */}
-          {hoveredIssueData.IEEE && hoveredIssueData.IEEE.length > 0 && (
-            <div>
-              <strong style={{ color: '#ffd54f' }}>IEEE:</strong>
-              <ul style={{ paddingLeft: '16px', margin: '4px 0' }}>
-                {hoveredIssueData.IEEE.map((item, index) => (
-                  <li key={`ie-${index}`} style={{ marginBottom: '4px' }}>
-                    {item}
-                    <button
-                      style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#64b5f6', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                      onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index)}
-                    >Remove</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Remove button */}
-          <button
-            onClick={() => removeIssue(hoveredIssueData.id)}
-            style={{
-              background: 'rgba(255, 255, 255, 0.1)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: 'white',
-              padding: '8px 12px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              marginTop: '12px',
-              transition: 'background 0.3s ease'
-            }}
-          >
-            Remove Feedback
-          </button>
-        </div>
-      )}
+      {renderFeedbackCard()}
 
 
       <style>{`

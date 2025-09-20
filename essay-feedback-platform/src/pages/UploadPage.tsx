@@ -73,8 +73,13 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
     }
   }, [user]);
 
+  // Accept PDFs by MIME or extension (some browsers leave type blank)
   const handleFileSelect = (file: File) => {
-    if (file.type === 'application/pdf') {
+    const isPdf =
+      file.type === 'application/pdf' ||
+      file.name.toLowerCase().endsWith('.pdf');
+
+    if (isPdf) {
       setSelectedFile(file);
     } else {
       showNotification('Please select a PDF file.', 'error');
@@ -119,8 +124,6 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
     setTouched(prev => ({ ...prev, [key]: true }));
 
   const onPolicyChange = (key: PolicyKeys, value: string) => {
-    // allow empty; filter validation happens separately
-    // keep only digits, dot, and minus; we'll validate below
     setCustomPolicy(prev => ({ ...prev, [key]: value }));
   };
 
@@ -149,6 +152,23 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
       payload[k] = Number(customPolicy[k]);
     });
     return payload;
+  };
+
+  // === NEW: Upload the selected PDF to backend storage (LLM/pdf) ===
+  const uploadPdfToBackend = async (f: File) => {
+    const form = new FormData();
+    form.append('file', f);
+
+    const res = await fetch('/api/upload/pdf', {
+      method: 'POST',
+      body: form,
+    });
+
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(`PDF upload failed (${res.status}): ${detail}`);
+    }
+    return res.json() as Promise<{ id: string; relative_path: string; size_bytes: number }>;
   };
 
   return (
@@ -286,7 +306,6 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
                 <button
                   type="button"
                   onClick={() => {
-                    // One-click fill with suggestions (optional helper)
                     const filled: Record<PolicyKeys, string> = {
                       grammar: String(SUGGESTIONS.grammar),
                       sw: String(SUGGESTIONS.sw),
@@ -340,6 +359,20 @@ const UploadPage: React.FC<UploadPageProps> = ({ onFileUpload }) => {
 
                     try {
                       setIsLoading(true);
+
+                      // 1) Store the PDF in LLM/pdf via backend (decoupled from grading)
+                      try {
+                        const stored = await uploadPdfToBackend(selectedFile);
+                        showNotification(`PDF stored: ${stored.id}`, 'success');
+                        // Optional: persist for later usage
+                        // localStorage.setItem('lastUploadedPdfId', stored.id);
+                      } catch (e: any) {
+                        // Continue to analysis to keep current flow unchanged
+                        showNotification(`PDF storage failed; continuing analysis. ${e?.message || ''}`, 'info');
+
+                      }
+
+                      // 2) Proceed with the existing analysis flow unchanged
                       const numericPolicy = buildPolicyPayload(); // strings → numbers
                       localStorage.setItem('essay-feedback-policy', JSON.stringify(numericPolicy));
                       onFileUpload(selectedFile, numericPolicy);

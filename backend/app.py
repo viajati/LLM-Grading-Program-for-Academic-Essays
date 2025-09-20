@@ -5,6 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 import os
 import json
+from fastapi import UploadFile, File
+from pathlib import Path
+import uuid, shutil
+
 
 from scoring_engine import calculate_score  # ✅ Your scoring engine module
 
@@ -17,6 +21,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# === PDF storage (does not affect grading flow) ===
+BASE_DIR = Path(__file__).resolve().parent          # /backend
+ROOT_DIR = BASE_DIR.parent                          # /LLM
+PDF_UPLOAD_DIR = ROOT_DIR / "pdf"                   # /LLM/pdf
+PDF_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
 
 class EssayRequest(BaseModel):
     text: str
@@ -147,3 +158,30 @@ def get_markdown_file(filename: str):
     if os.path.exists(file_path):
         return FileResponse(path=file_path, media_type='text/markdown')
     return {"error": f"Markdown file '{filename}.md' not found."}
+
+@app.post("/api/upload/pdf", status_code=201)
+async def upload_pdf(file: UploadFile = File(...)):
+    # 1) Validate extension and (lightly) content type
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Only .pdf files are allowed.")
+    # Some clients send octet-stream; allow if extension is .pdf
+    if file.content_type not in ("application/pdf", "application/x-pdf", "application/octet-stream"):
+        raise HTTPException(status_code=415, detail="Unsupported media type; expected a PDF upload.")
+
+    # 2) Unique file name (don’t collide, don’t trust client name)
+    stored_name = f"{uuid.uuid4().hex}.pdf"
+    dest_path = PDF_UPLOAD_DIR / stored_name
+
+    # 3) Stream to disk
+    try:
+        with dest_path.open("wb") as out:
+            shutil.copyfileobj(file.file, out)
+    finally:
+        await file.close()
+
+    return {
+        "message": "PDF stored successfully.",
+        "id": stored_name,                          # handle for later retrieval
+        "relative_path": f"uploads/pdfs/{stored_name}",
+        "size_bytes": dest_path.stat().st_size
+    }
