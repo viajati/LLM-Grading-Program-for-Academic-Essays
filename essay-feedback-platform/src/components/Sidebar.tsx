@@ -88,49 +88,8 @@ const Sidebar: React.FC = () => {
         }}
       >
         {/* Top: Logo */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            width: '100%',
-            minHeight: 56,
-            justifyContent: expanded || isMobile ? 'flex-start' : 'center',
-            paddingLeft: expanded || isMobile ? 20 : 0,
-            transition: 'all 0.3s',
-            position: 'relative',
-          }}
-        >
-          <div style={{
-            width: 36,
-            height: 36,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            transition: 'all 0.3s',
-          }}>
-            <img
-              src="/logo-placeholder.png"
-              alt="Logo"
-              style={{ width: 36, height: 36, borderRadius: '50%', backgroundColor: 'white' }}
-            />
-          </div>
-          <span
-            style={{
-              marginLeft: expanded || isMobile ? 16 : 0,
-              opacity: expanded || isMobile ? 1 : 0,
-              pointerEvents: expanded || isMobile ? 'auto' : 'none',
-              fontWeight: 'bold',
-              fontSize: '1.2rem',
-              whiteSpace: 'nowrap',
-              transition: 'opacity 0.3s, margin 0.3s',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              maxWidth: 100,
-            }}
-          >
-            EssayApp
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: 100 }}>
+          <img src="/logo192.png" alt="Logo" style={{ width: 60, height: 60, marginBottom: 16 }} />
         </div>
 
         {/* Middle: Navigation */}
@@ -142,6 +101,7 @@ const Sidebar: React.FC = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: expanded || isMobile ? 'flex-start' : 'center',
                 width: '100%',
                 background: location.pathname === item.path ? '#ffffff22' : 'transparent',
                 border: 'none',
@@ -156,18 +116,20 @@ const Sidebar: React.FC = () => {
                 transition: 'all 0.2s',
                 position: 'relative',
               }}
-              title={expanded || isMobile ? undefined : item.label}
+              title={item.label}
             >
-              <span style={{ fontSize: 22 }}>{item.icon}</span>
-              <span
-                style={{
-                  opacity: expanded || isMobile ? 1 : 0,
-                  transition: 'opacity 0.2s',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {item.label}
-              </span>
+              <span style={{ fontSize: 22, margin: expanded || isMobile ? undefined : '0 auto' }}>{item.icon}</span>
+              {(expanded || isMobile) && (
+                <span
+                  style={{
+                    opacity: 1,
+                    transition: 'opacity 0.2s',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {item.label}
+                </span>
+              )}
             </button>
           ))}
           {/* Login/Logout button */}
@@ -177,6 +139,7 @@ const Sidebar: React.FC = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: expanded || isMobile ? 'flex-start' : 'center',
                 width: '100%',
                 background: 'transparent',
                 border: 'none',
@@ -191,10 +154,12 @@ const Sidebar: React.FC = () => {
                 transition: 'all 0.2s',
                 position: 'relative',
               }}
-              title={expanded || isMobile ? undefined : 'Logout'}
+              title={'Logout'}
             >
-              <span style={{ fontSize: 22 }}>🚪</span>
-              <span style={{ opacity: expanded || isMobile ? 1 : 0, transition: 'opacity 0.2s' }}>Logout</span>
+              <span style={{ fontSize: 22, margin: expanded || isMobile ? undefined : '0 auto' }}>🚪</span>
+              {(expanded || isMobile) && (
+                <span style={{ opacity: 1, transition: 'opacity 0.2s' }}>Logout</span>
+              )}
             </button>
           ) : (
             <button
@@ -202,6 +167,7 @@ const Sidebar: React.FC = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: expanded || isMobile ? 'flex-start' : 'center',
                 width: '100%',
                 background: location.pathname === '/login' ? '#ffffff22' : 'transparent',
                 border: 'none',
@@ -216,10 +182,12 @@ const Sidebar: React.FC = () => {
                 transition: 'all 0.2s',
                 position: 'relative',
               }}
-              title={expanded || isMobile ? undefined : 'Login'}
+              title={'Login'}
             >
-              <span style={{ fontSize: 22 }}>🔑</span>
-              <span style={{ opacity: expanded || isMobile ? 1 : 0, transition: 'opacity 0.2s' }}>Login</span>
+              <span style={{ fontSize: 22, margin: expanded || isMobile ? undefined : '0 auto' }}>🔑</span>
+              {(expanded || isMobile) && (
+                <span style={{ opacity: 1, transition: 'opacity 0.2s' }}>Login</span>
+              )}
             </button>
           )}
         </div>
@@ -255,27 +223,29 @@ const Sidebar: React.FC = () => {
               transition: 'all 0.3s',
             }}
           >
-            {user ? getInitials(user.displayName || user.email || "?") : '?'}
+            {user ? getInitials(user.displayName || user.email || 'Guest') : '?'}
           </div>
-          <div
-            style={{
-              marginLeft: expanded || isMobile ? 16 : 0,
-              opacity: expanded || isMobile ? 1 : 0,
-              pointerEvents: expanded || isMobile ? 'auto' : 'none',
-              transition: 'opacity 0.3s, margin 0.3s',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              maxWidth: 100,
-            }}
-          >
-            <div style={{ fontSize: '0.9rem' }}>{user ? (user.displayName || user.email) : 'Guest'}</div>
-            <div style={{ fontSize: '0.75rem', opacity: 0.6 }}>{user ? user.email : '@guest'}</div>
-          </div>
+          {(expanded || isMobile) && (
+            <div
+              style={{
+                marginLeft: 16,
+                opacity: 1,
+                pointerEvents: 'auto',
+                transition: 'opacity 0.3s, margin 0.3s',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                maxWidth: 100,
+              }}
+            >
+              <div style={{ fontSize: '0.9rem' }}>{user ? user.displayName : 'Guest'}</div>
+              <div style={{ fontSize: '0.75rem', opacity: 0.6 }}>{user ? user.email : '@guest'}</div>
+            </div>
+          )}
         </div>
       </div>
     </>
   );
 };
 
-export default Sidebar; 
+export default Sidebar;
