@@ -1,3 +1,0 @@
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. Details about the implementation (e.g., "MCU integrated on a 3D-printed collar piece", "Bluetooth Low Energy protocol", "FSRs are adhered onto the cheeks") are integrated within the Technical Approach and Evaluation sections.

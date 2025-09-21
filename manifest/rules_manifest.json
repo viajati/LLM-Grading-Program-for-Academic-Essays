@@ -1,125 +1,132 @@
 {
   "strunk_and_white": {
     "abstract_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/nf669a83l9g3",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/5i1qgjhms2qn",
       "mime": "text/plain"
     },
     "acknowledgement_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/2pjqw5657oaw",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/8i9o7j0ls0ko",
       "mime": "text/plain"
     },
     "background_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/rb1f77nbjxz8",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/rjmpbyegtc2k",
       "mime": "text/plain"
     },
     "conclusions_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/xi2dvhi4d5ty",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/z18vuzojt26f",
       "mime": "text/plain"
     },
     "discussion_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/z6qwejg9l16y",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/9dnk1p5em1rw",
       "mime": "text/plain"
     },
     "evaluation_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/4ania1cl07w6",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/irqukrjhh5ra",
       "mime": "text/plain"
     },
     "implementation_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/xl60th87r2h4",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/uhcx8hazsd9o",
       "mime": "text/plain"
     },
     "introduction_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/y9z6r1wndt6z",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/oh4blg5l9ill",
       "mime": "text/plain"
     },
     "problem_formulation_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/ftx50giblbqg",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/swtzyz7qx1fq",
       "mime": "text/plain"
     },
     "problem_statement_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/wjb31rq818wj",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/yj3hxpt5vuv0",
       "mime": "text/plain"
     },
     "references_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/4ncfew8jdhaa",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/gidpjajo6w71",
       "mime": "text/plain"
     },
     "related_work_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/yi5069im1l3t",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/6pgcxzki058x",
       "mime": "text/plain"
     },
     "system_overview_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/9oouqpjfz0px",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/ngd24x6psuin",
       "mime": "text/plain"
     },
     "technical_approach_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/w1zkszd5ggr7",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/gnx15vdt1zs5",
       "mime": "text/plain"
     },
     "title_saw_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/2m3h19db59m5",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/rt5htz4fxebv",
       "mime": "text/plain"
     }
   },
   "ieee": {
     "abstract_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/yph42rdb4yip",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/rrl83tzvxlgo",
       "mime": "text/plain"
     },
     "acknowledgement_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/o4hpga7062c6",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/dsgh0hxbmts6",
       "mime": "text/plain"
     },
     "background_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/vdhr11xtg2pw",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/dwmsi7vui9qb",
       "mime": "text/plain"
     },
     "conclusions_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/s67l7vyga0v2",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/v972mcbmsxx4",
       "mime": "text/plain"
     },
     "discussion_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/zz4zmkpdsmao",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/038netrwi8jg",
       "mime": "text/plain"
     },
     "evaluation_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/jmfej918ltwq",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/cq52n1iqlrja",
       "mime": "text/plain"
     },
     "global_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/3palk8f78j64",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/swr0xw92x4xd",
       "mime": "text/plain"
     },
     "implementation_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/1ixngro9xg8a",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/lgtmqm8ozix3",
       "mime": "text/plain"
     },
     "problem_formulation_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/zjujdrpw3xvy",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/jdgy0v67uybh",
       "mime": "text/plain"
     },
     "problem_statement_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/azr231twjdoh",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/drfh5gzuj08q",
       "mime": "text/plain"
     },
     "references_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/2t755qdpjzdz",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/feg0bw1naikc",
       "mime": "text/plain"
     },
     "related_work_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/96p1vxge7swz",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/0pl91lf24ja4",
       "mime": "text/plain"
     },
     "system_overview_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/hu2ojsyhobbr",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/n3hcqif3n7os",
       "mime": "text/plain"
     },
     "technical_approach_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/uj4whia4fopq",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/9fav8h8oxiun",
       "mime": "text/plain"
     },
     "title_ieee_rules.json": {
-      "uri": "https://generativelanguage.googleapis.com/v1beta/files/cgyr6bmlxex3",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/m99trzfb5z4g",
+      "mime": "text/plain"
+    }
+  },
+  "whitesides": {
+    "whitesides_rules.txt": {
+      "file": "rules/whitesides_rules.txt",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/files/n0p63txmdir0",
       "mime": "text/plain"
     }
   }

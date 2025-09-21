@@ -1,3 +1,0 @@
-- Status: Present
-- Heading: Abstract
-- Content: When we think of using a computer, the mouse is definitely one of the important parts that we don't want to miss. However, it is not easy for everyone to control the movement of a mouse with their hands because of a disability. To solve this problem, we have invented a device that combines an LED with a photosensor to measure distance from the collarbone area to the side chins, whereby the mouse can be controlled by head tilt only. The device is cheaper than others, and through evaluation with real people, it demonstrates outstanding performance.

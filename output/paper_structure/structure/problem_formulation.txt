@@ -1,3 +1,0 @@
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. The problem formulation, specifically the equations for mouse position computing, is integrated into the "C. Mouse position computing" subsection of the Technical Approach.

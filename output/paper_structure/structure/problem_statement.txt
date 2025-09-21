@@ -1,3 +1,0 @@
-- Status: Missing
-- Heading: N/A
-- Content: This section is missing as a standalone part. The problem is implicitly stated in the Introduction (difficulty for people with disabilities to use hands for computer input) and explicitly in the "A. Problem" subsection of Technical Approach (designing a miniature embedded system for head tilt sensing, mouse control, and clicking). A dedicated problem statement would clearly define the input and desired output of the system.

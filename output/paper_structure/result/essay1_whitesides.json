@@ -1,0 +1,309 @@
+{
+  "Title": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Be clear and specific; avoid humor or vagueness.",
+        "status": "passed",
+        "explanation": "The title clearly indicates the topic of smart wearables in healthcare."
+      },
+      {
+        "rule": "Use informative phrasing and include key concepts.",
+        "status": "passed",
+        "explanation": "The title mentions \"smart wearables\" and \"healthcare,\" which are the key concepts."
+      },
+      {
+        "rule": "Titles are crucial for discoverability and first impressions.",
+        "status": "passed",
+        "explanation": "The title is appropriate for attracting readers interested in this topic."
+      }
+    ]
+  },
+  "Abstract": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Write the abstract last.",
+        "status": "not applicable",
+        "explanation": "Cannot determine from provided information."
+      },
+      {
+        "rule": "Concisely summarize the objective, method, key results, and implications.",
+        "status": "passed",
+        "explanation": "The abstract briefly covers these aspects."
+      },
+      {
+        "rule": "Avoid undefined terms and citations.",
+        "status": "passed",
+        "explanation": "The abstract doesn't contain undefined terms or citations."
+      },
+      {
+        "rule": "Think of it as a mini-version of the paper: problem → result → impact.",
+        "status": "passed",
+        "explanation": "The abstract follows this structure."
+      }
+    ]
+  },
+  "Introduction": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Begin with the central motivation and hypothesis.",
+        "status": "passed",
+        "explanation": "The introduction starts with the growing importance of wearables in healthcare."
+      },
+      {
+        "rule": "Include: Objectives, Justification (why it matters), Background (what’s been done), Roadmap (what to expect)",
+        "status": "passed",
+        "explanation": "The introduction covers these elements."
+      },
+      {
+        "rule": "The first sentence should state the purpose clearly.",
+        "status": "passed",
+        "explanation": "The first sentence establishes the context of increasing wearable usage."
+      }
+    ]
+  },
+  "Background": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Only include essential context to understand your work.",
+        "status": "passed",
+        "explanation": "Provides relevant background on the evolution of wearables."
+      },
+      {
+        "rule": "Avoid full literature reviews or digressions.",
+        "status": "passed",
+        "explanation": "The background is concise and focused."
+      },
+      {
+        "rule": "Support the significance of the problem, not re-tell history.",
+        "status": "passed",
+        "explanation": "The background highlights the lack of standardized frameworks for assessing wearables' impact."
+      }
+    ]
+  },
+  "Related Work": {
+    "status": "missing",
+    "rules": []
+  },
+  "Problem Statement": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Clearly articulate the scientific or technical gap.",
+        "status": "passed",
+        "explanation": "Identifies the lack of integration and data inconsistency as problems."
+      },
+      {
+        "rule": "Ensure alignment between stated objectives and actual contributions.",
+        "status": "not applicable",
+        "explanation": "Cannot fully evaluate based on this section alone."
+      },
+      {
+        "rule": "Avoid clichés or obvious claims.",
+        "status": "passed",
+        "explanation": "The problems stated are specific and relevant."
+      }
+    ]
+  },
+  "Problem Formulation": {
+    "status": "missing",
+    "rules": []
+  },
+  "System Overview": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Use diagrams and high-level descriptions.",
+        "status": "passed",
+        "explanation": "Provides a high-level description of the framework."
+      },
+      {
+        "rule": "Focus on novel components of the system.",
+        "status": "not applicable",
+        "explanation": "Novelty isn't explicitly stated but can be inferred."
+      },
+      {
+        "rule": "Provide top-down clarity, not low-level technicalities first.",
+        "status": "passed",
+        "explanation": "The overview focuses on the major components and their interactions."
+      }
+    ]
+  },
+  "Technical Approach": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Present methods and reasoning clearly.",
+        "status": "passed",
+        "explanation": "Clearly explains the use of PPG and accelerometers."
+      },
+      {
+        "rule": "Justify design choices.",
+        "status": "passed",
+        "explanation": "Explains the rationale for duty-cycled sampling."
+      },
+      {
+        "rule": "Organize by topic, not by the sequence of experimentation.",
+        "status": "passed",
+        "explanation": "The approach is organized by technical aspect (sensing, filtering, power management)."
+      },
+      {
+        "rule": "Use clear and precise language for complex processes.",
+        "status": "passed",
+        "explanation": "The language is clear and accessible."
+      }
+    ]
+  },
+  "Implementation": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Focus on what’s critical for reproducibility.",
+        "status": "passed",
+        "explanation": "Mentions the use of Arduino, MAX30102, and cloud platform."
+      },
+      {
+        "rule": "Omit unimportant details.",
+        "status": "passed",
+        "explanation": "Avoids excessive detail about the implementation process."
+      },
+      {
+        "rule": "Be systematic and ordered; avoid narrative of lab work.",
+        "status": "passed",
+        "explanation": "Presents implementation details in a structured manner."
+      },
+      {
+        "rule": "Mention tools, frameworks, and libraries used.",
+        "status": "passed",
+        "explanation": "Specifies the hardware and software components."
+      }
+    ]
+  },
+  "Evaluation": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Focus on figures, tables, and data—use text to explain them.",
+        "status": "partially passed",
+        "explanation": "Provides data and some explanation, but could benefit from more visual aids."
+      },
+      {
+        "rule": "Start with the most important results, not chronological order.",
+        "status": "passed",
+        "explanation": "Starts with key metrics like accuracy, latency, and battery life."
+      },
+      {
+        "rule": "Include measurements, comparisons, and interpretation.",
+        "status": "passed",
+        "explanation": "Includes quantitative results, user feedback, and discussion of feasibility."
+      },
+      {
+        "rule": "Discuss negative or null results transparently.",
+        "status": "passed",
+        "explanation": "Mentions user complaints about strap discomfort."
+      }
+    ]
+  },
+  "Discussion": {
+    "status": "present",
+    "rules": [
+        {
+          "rule": "Add interpretation beyond what’s in Results.",
+          "status": "passed",
+          "explanation": "Discusses the limitations of the device and potential future improvements."
+        },
+        {
+          "rule": "Emphasize the meaning and implications.",
+          "status": "passed",
+          "explanation": "Highlights the significance of the findings for short-term health monitoring."
+        },
+        {
+          "rule": "Don’t just restate results—discuss their relevance.",
+          "status": "passed",
+          "explanation": "Connects the results to the broader context of wearable technology in healthcare."
+        },
+        {
+          "rule": "Consider alternative interpretations or limitations.",
+          "status": "passed",
+          "explanation": "Acknowledges the limitations regarding ECG-level diagnostics and data transmission stability."
+        }
+      ]
+  },
+  "Conclusion": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Give high-level takeaways, not summaries.",
+        "status": "passed",
+        "explanation": "Focuses on the transformative potential and remaining challenges."
+      },
+      {
+        "rule": "Emphasize the significance of findings.",
+        "status": "passed",
+        "explanation": "Reinforces the importance of addressing interoperability and other issues."
+      },
+      {
+        "rule": "Answer: What did I learn? Why does it matter?",
+        "status": "passed",
+        "explanation": "Implies that wearables are promising but require further development."
+      },
+      {
+        "rule": "Avoid introducing new results or concepts.",
+        "status": "passed",
+        "explanation": "The conclusion doesn't introduce new information."
+      }
+    ]
+  },
+  "Reference": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Follow journal guidelines (e.g., ACS, IEEE, APA style).",
+        "status": "not applicable",
+        "explanation": "Cannot determine from provided information."
+      },
+      {
+        "rule": "Study past papers in your group or journal.",
+        "status": "not applicable",
+        "explanation": "Cannot determine from provided information."
+      },
+      {
+        "rule": "Ensure accuracy and relevance; don’t over-cite.",
+        "status": "passed",
+        "explanation": "The references appear relevant and not excessive."
+      },
+      {
+        "rule": "Only include references cited in the text.",
+        "status": "passed",
+        "explanation": "The provided text doesn't contain citations, but assuming they correspond to the references."
+      }
+    ]
+  },
+  "Acknowledgement": {
+    "status": "present",
+    "rules": [
+      {
+        "rule": "Credit contributions appropriately (non-authors, funding).",
+        "status": "passed",
+        "explanation": "Thanks Dr. Lin and the National Science Council."
+      },
+      {
+        "rule": "Be brief and professional.",
+        "status": "passed",
+        "explanation": "The acknowledgement is concise and professional."
+      },
+      {
+        "rule": "Avoid unnecessary praise or excessive detail.",
+        "status": "passed",
+        "explanation": "The acknowledgement avoids excessive praise or detail."
+      }
+    ]
+  },
+  "Appendix": {
+    "status": "missing",
+    "rules": []
+  }
+}

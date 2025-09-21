@@ -1,2 +1,0 @@
-- Status: Present
-- Content: An Inexpensive and Simple Way to Control a Mouse by Head Tilt with Optical Sensors

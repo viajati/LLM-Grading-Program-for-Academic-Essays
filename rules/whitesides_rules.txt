@@ -1,0 +1,94 @@
+Whitesides' Academic Writing Rules
+
+Title Rules:
+- Be clear and specific; avoid humor or vagueness.
+- Use informative phrasing and include key concepts.
+- Titles are crucial for discoverability and first impressions.
+
+Abstract Rules:
+- Write the abstract last.
+- Concisely summarize the objective, method, key results, and implications.
+- Avoid undefined terms and citations.
+- Think of it as a mini-version of the paper: problem → result → impact.
+
+Introduction Rules:
+- Begin with the central motivation and hypothesis.
+- Include:
+  - Objectives
+  - Justification (why it matters)
+  - Background (what’s been done)
+  - Roadmap (what to expect)
+- The first sentence should state the purpose clearly.
+
+Background Rules:
+- Only include essential context to understand your work.
+- Avoid full literature reviews or digressions.
+- Support the significance of the problem, not re-tell history.
+
+Related Work Rules:
+- Discuss prior research that relates to your work.
+- Highlight the gap your study addresses.
+- Be critical but fair.
+- Place it where it helps most (beginning or end).
+
+Problem Statement Rules:
+- Clearly articulate the scientific or technical gap.
+- Ensure alignment between stated objectives and actual contributions.
+- Avoid clichés or obvious claims.
+
+Problem Formulation Rules:
+- Define variables, assumptions, and methods for analysis.
+- Show how the formulation aligns with objectives.
+- Be explicit in structure; aim for reader clarity.
+
+System Overview Rules:
+- Use diagrams and high-level descriptions.
+- Focus on novel components of the system.
+- Provide top-down clarity, not low-level technicalities first.
+
+Technical Approach Rules:
+- Present methods and reasoning clearly.
+- Justify design choices.
+- Organize by topic, not by the sequence of experimentation.
+- Use clear and precise language for complex processes.
+
+Implementation Rules:
+- Focus on what’s critical for reproducibility.
+- Omit unimportant details.
+- Be systematic and ordered; avoid narrative of lab work.
+- Mention tools, frameworks, and libraries used.
+
+Evaluation Rules:
+- Focus on figures, tables, and data—use text to explain them.
+- Start with the most important results, not chronological order.
+- Include measurements, comparisons, and interpretation.
+- Discuss negative or null results transparently.
+
+Discussion Rules:
+- Add interpretation beyond what’s in Results.
+- Emphasize the meaning and implications.
+- Don’t just restate results—discuss their relevance.
+- Consider alternative interpretations or limitations.
+
+Conclusion Rules:
+- Give high-level takeaways, not summaries.
+- Emphasize the significance of findings.
+- Answer: What did I learn? Why does it matter?
+- Avoid introducing new results or concepts.
+
+Reference Rules:
+- Follow journal guidelines (e.g., ACS, IEEE, APA style).
+- Study past papers in your group or journal.
+- Ensure accuracy and relevance; don’t over-cite.
+- Only include references cited in the text.
+
+Acknowledgement Rules:
+- Credit contributions appropriately (non-authors, funding).
+- Be brief and professional.
+- Avoid unnecessary praise or excessive detail.
+
+Appendix Rules:
+- Only include supplementary information that supports the main text.
+- Use clear titles for each appendix section.
+- Maintain consistent formatting with the main text.
+- Avoid excessive details that should be in the main text.
