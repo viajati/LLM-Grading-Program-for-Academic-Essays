@@ -1,0 +1,1 @@
+The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking. We applied a hybrid filtering algorithm to remove noise from motion artifacts. Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.

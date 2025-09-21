@@ -1,0 +1,1 @@
+We propose a modular framework that includes a wearable device, a secure cloud server, and a clinician interface. Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms. The system aims to provide real-time alerts while minimizing energy usage.

@@ -16,12 +16,6 @@ Original: These devices, which include smartwatches and fitness trackers, offers
 Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
 Issue: Subject-verb agreement error ("devices" is plural, requires "offer")
 
-Paragraph: 2
-Sentence: 5
-Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
-Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
-Issue: Parallelism error (maintain consistent verb tense - "discuss")
-
 Paragraph: 3
 Sentence: 2
 Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
@@ -62,10 +56,4 @@ Paragraph: 10
 Sentence: 1
 Original: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
 Corrected: We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.
-Issue: Unnecessary comma before "and" joining two parts of a compound object.
-
-Paragraph: 4
-Sentence: 1
-Original: The system aim to provide real-time alerts while minimizing energy usage.
-Corrected: The system aims to provide real-time alerts while minimizing energy usage.
-Issue: Subject-verb agreement error.
+Issue: Unnecessary comma before coordinating conjunction "and" in a compound predicate.

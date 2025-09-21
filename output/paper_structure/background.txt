@@ -1,0 +1,1 @@
+Wearables began as consumer electronics focused on fitness but have since evolved to include medical-grade sensors. Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders. However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.

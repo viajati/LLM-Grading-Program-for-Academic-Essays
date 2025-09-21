@@ -391,7 +391,7 @@ function loadPolicy(): Policy | null {
             transition: 'background 0.3s ease'
           }}
         >
-          Remove Feedback
+          Remove All
         </button>
         <button
           onClick={dismissFeedbackCard}
