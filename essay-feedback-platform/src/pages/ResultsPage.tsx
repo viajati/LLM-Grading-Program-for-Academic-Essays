@@ -53,9 +53,10 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [essayContent, setEssayContent] = useState<string>('');
   const [grammarIssues, setGrammarIssues] = useState<GrammarIssue[]>([]);
   const [sectionFeedback, setSectionFeedback] = useState<SectionFeedback[]>([]);
-  const [overallScore, setOverallScore] = useState<number>(0);
+  const [overallScore, setOverallScore] = useState<number>(100);
   const [feedbackCardVisible, setFeedbackCardVisible] = useState(false);
   const [policy, setPolicy] = useState<any | null>(null);
+  const [baseScore, setBaseScore] = useState<number>(100);
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -121,7 +122,8 @@ function loadPolicy(): Policy | null {
       setEssayContent(data.content);
       setGrammarIssues(data.grammarIssues);
       setSectionFeedback(data.sectionFeedback);
-      setOverallScore(data.scoringSummary?.final_score || 0);
+      setBaseScore(data.scoringSummary?.final_score || 100);
+      setOverallScore(data.scoringSummary?.final_score || 100);
 
       // history save (unchanged)
       if (user) {
@@ -166,20 +168,22 @@ function loadPolicy(): Policy | null {
   //   weights: { grammar: 0.3, sw: 0.2, ieee: 0.2, structure: 0.3 },
   //   penalties: { critical: 10, major: 5, minor: 2 }
   // }
-  function recalculateScore(issues: GrammarIssue[], policy: any) {
+  function recalculateScoreFromBase(issues: GrammarIssue[], policy: any, baseScore: number) {
     if (!policy || !policy.weights || !policy.penalties) {
-      setOverallScore(100);
+      setOverallScore(baseScore);
       return;
     }
     let deduction = 0;
     issues.forEach(issue => {
       if (issue.removed) {
-        const weight = policy.weights[issue.category] || 1;
+        const weight = policy.weights[issue.category] || 0;
         const penalty = policy.penalties[issue.severity] || 0;
         deduction += weight * penalty;
       }
     });
-    setOverallScore(Math.max(0, 100 - deduction));
+    const newScore = Math.max(0, baseScore - deduction);
+    console.log('Base Score:', baseScore, 'Deduction:', deduction, 'New Score:', newScore);
+    setOverallScore(newScore);
   }
 
   const removeIssue = (issueId: string) => {
@@ -187,7 +191,7 @@ function loadPolicy(): Policy | null {
       const updated = prev.map(issue =>
         issue.id === issueId ? { ...issue, removed: true } : issue
       );
-      if (policy) recalculateScore(updated, policy);
+      recalculateScoreFromBase(updated, policy, baseScore);
       return updated;
     });
     setHoveredIssue(null);
@@ -212,7 +216,7 @@ function loadPolicy(): Policy | null {
         }
         return updatedIssue;
       });
-      if (policy) recalculateScore(updated, policy);
+      recalculateScoreFromBase(updated, policy, baseScore);
       return updated;
     });
     setHoveredIssue(null);
@@ -336,7 +340,7 @@ function loadPolicy(): Policy | null {
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ff6b6b', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
                     onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index)}
-                  >Remove</button>
+                  >Remove suggestion</button>
                 </li>
               ))}
             </ul>
@@ -353,7 +357,7 @@ function loadPolicy(): Policy | null {
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ffc107', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
                     onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index)}
-                  >Remove</button>
+                  >Remove suggestion</button>
                 </li>
               ))}
             </ul>
@@ -370,7 +374,7 @@ function loadPolicy(): Policy | null {
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#64b5f6', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
                     onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index)}
-                  >Remove</button>
+                  >Remove suggestion</button>
                 </li>
               ))}
             </ul>
@@ -391,7 +395,7 @@ function loadPolicy(): Policy | null {
             transition: 'background 0.3s ease'
           }}
         >
-          Remove All
+          Remove issue
         </button>
         <button
           onClick={dismissFeedbackCard}

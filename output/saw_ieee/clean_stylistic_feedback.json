@@ -1,0 +1,888 @@
+{
+  "abstract": {
+    "S&W": {
+      "violations": [],
+      "overall_summary": "The essay is stylistically strong, clear, and concise. It uses active voice, correct punctuation, and proper sentence structure with no rule violations."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.",
+          "violations": [
+            {
+              "rule_id": "79",
+              "rule_title": "Index Terms Requirements",
+              "explanation": "This abstract section is missing the required 'Index Terms'. The rule description states, 'All articles must contain Index Terms,' and the notes specify that they 'must appear in alphabetical order as the final paragraph of the Abstract section.'"
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The abstract is well-written and concise. However, it violates a key structural requirement by failing to include the mandatory 'Index Terms' section."
+    }
+  },
+  "acknowledgement": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+          "violations": [
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "This sentence violates the rule of parallelism. The two co-ordinate ideas (the two contributions being acknowledged) are expressed in different grammatical forms. The first is a noun phrase ('her support on...'), while the second is a gerund phrase ('providing partial funding...'). The rule requires that ideas of equal importance use parallel constructions for clarity and readability."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The sentence is clear and functional but contains a structural flaw in parallelism, which is a common area for refinement in formal and academic writing."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+          "violations": [
+            {
+              "rule_id": "86",
+              "rule_title": "Acknowledgment Formatting",
+              "explanation": "This sentence violates the rule in multiple ways. First, it is written in the first person ('We thank...'), whereas the rule requires the third person (e.g., 'The authors would like to thank...'). Second, it includes a financial support acknowledgment ('...the National Science Council for providing partial funding...'), which the rule's notes state should go into the first footnote or author affiliation. Lastly, it uses a full first name ('Dr. Mei Lin'), while the rule notes specify using a first initial and last name (e.g., 'Dr. M. Lin')."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The acknowledgment section does not follow the required formatting. It uses the incorrect person, includes financial information that belongs elsewhere, and formats a name improperly."
+    }
+  },
+  "background": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "This sentence uses the negative phrasing 'there is a lack of'. The rule advises stating what something is rather than what it is not to make writing more direct and vivid."
+            },
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The construction 'there is a lack of' is a wordy phrase. The rule advises making every word count, and this sentence could be made more concise by rephrasing (e.g., 'Standardized frameworks... are lacking' or 'Few standardized frameworks exist...')."
+            },
+            {
+              "rule_id": "49",
+              "rule_title": "Misuse of \"However\"",
+              "explanation": "This sentence begins with 'However' used to mean 'nevertheless'. The rule states that in this case, 'however' should not be placed first in the sentence."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear and follows a logical academic structure. However, it violates rules concerning conciseness, positive phrasing, and the placement of transitional words, indicating areas for stylistic improvement."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The essay is well-written and stylistically sound. It is clear, concise, and adheres to standard grammatical conventions. No violations of the provided rules were found."
+    }
+  },
+  "conclusions": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses a passive construction with the phrase 'need to be addressed.' The rule states that active-voice constructions are typically more direct and forceful."
+            },
+            {
+              "rule_id": "49",
+              "rule_title": "Misuse of \"However\"",
+              "explanation": "The sentence begins with 'However' used to mean 'nevertheless.' According to the rule, 'however' should not be placed at the start of the sentence when it carries this meaning."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear and professional, but it could be made more direct by avoiding passive voice and repositioning transitional words like 'however'."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The text is well-written and adheres to all the provided stylistic rules."
+    }
+  },
+  "discussion": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "The device lacks capability for ECG-level diagnostics.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "This sentence uses the negative phrasing 'lacks capability'. According to the rule, it is better to state what something is rather than what it is not, as positive phrasing is often more direct and vivid."
+            }
+          ]
+        },
+        {
+          "sentence": "Moreover, data transmission might be unstable in areas with interference.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The phrase 'might be unstable' is tentative. The rule advises writers to 'avoid hesitant, tentative, or evasive phrasing' in favor of definite assertions."
+            }
+          ]
+        },
+        {
+          "sentence": "Future work should include cellular fallback or mesh networking options.",
+          "violations": [
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "The sentence presents two ideas, 'cellular fallback' and 'mesh networking options', that are not in a parallel structure. The first is a specific technology, while the second is a technology plus the general word 'options'. To conform to the rule, the items should have a similar grammatical form, such as 'cellular fallback or mesh networking'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear but could be improved by using more direct, positive phrasing and ensuring parallelism in lists. The current text contains some tentative and negative constructions that weaken its assertions."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The writing is clear, professional, and concise. No violations of the provided style rules were found in the essay section."
+    }
+  },
+  "evaluation": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+          "violations": [
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "This sentence lists three co-ordinate ideas, but the parenthetical explanations do not follow a parallel grammatical structure. The first explanation is a noun phrase ('97% heart rate detection'), the second is an adjectival phrase ('real-time within 1.2s'), and the third is a verb phrase ('lasted 32 hours'). The rule states that matching grammar and structure for ideas of equal importance clarifies relationships and aids readability."
+            }
+          ]
+        },
+        {
+          "sentence": "User feedback was collected through questionnaires.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses the passive voice ('was collected'). Rule 11 advises that active-voice constructions are typically more direct and forceful. The active form, 'We collected user feedback through questionnaires,' would be a more direct statement."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is concise and clear but could be strengthened by using the active voice consistently and ensuring parallel structures in lists for better stylistic flow."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+          "violations": [
+            {
+              "rule_id": "114",
+              "rule_title": "Mathematical Writing Guidelines",
+              "explanation": "This sentence violates the rule requiring a space between a number and its unit. The note 'Use regular space (not thin) between numbers and units' is not followed for '1.2s', which should be written as '1.2 s'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The text is concise and clearly presents results, but it has a minor violation regarding the standard formatting of numerical units, specifically the spacing between a number and its unit symbol."
+    }
+  },
+  "implementation": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "The device was tested on 10 users in real-world scenarios.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses the passive voice ('was tested'). The rule states that active-voice constructions are typically more direct and forceful. An active version, such as 'We tested the device...', would be more direct."
+            }
+          ]
+        },
+        {
+          "sentence": "Data were collected for a 24-hour period and uploaded to our cloud platform.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses the passive voice ('were collected' and '[were] uploaded'). According to the rule, the active voice is generally more concise and direct. An active version would be 'We collected data... and uploaded it...'"
+            }
+          ]
+        },
+        {
+          "sentence": "Clinicians were able to view dashboards via a web portal.",
+          "violations": [
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The phrase 'were able to view' is a needless construction. The rule advises making every word count. This could be stated more concisely as 'Clinicians viewed' or 'Clinicians could view'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear and factual but could be improved by using the active voice consistently and choosing more concise phrasing to make the statements more direct and forceful."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "The device was tested on 10 users in real-world scenarios.",
+          "violations": [
+            {
+              "rule_id": "114",
+              "rule_title": "Mathematical Writing Guidelines",
+              "explanation": "This sentence violates note 12 of the rule, which states to 'spell out numbers below 11 when no units'. The number '10' is below 11 and is not associated with a unit of measure, so it should be spelled out as 'ten'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear and concise. It correctly uses the plural form for 'data' ('data were') and properly hyphenates compound adjectives. The only violation found was the use of a numeral for a number under 11 that was not followed by a unit."
+    }
+  },
+  "introduction": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses a weak 'to be' verb construction ('is to examine') instead of a more direct active verb. The rule states that active-voice constructions are typically more direct and forceful, such as rephrasing to 'This paper examines...'"
+            },
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The phrase 'The motivation for this paper is to' is a wordy construction. The rule advises that a sentence should contain no unnecessary words, and this could be stated more concisely as 'This paper examines...'"
+            }
+          ]
+        },
+        {
+          "sentence": "Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses a weak construction ('is providing') instead of the more direct and forceful active voice. As the rule notes, choosing an active verb like 'We provide...' makes the statement stronger."
+            },
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The phrase 'Our main contribution is providing' contains needless words. The rule advises making every word count, and this idea could be expressed more concisely, for example: 'We provide a framework...'"
+            }
+          ]
+        },
+        {
+          "sentence": "The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.",
+          "violations": [
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "This sentence lists three actions the paper will take, but the parallel structure is slightly mismatched. The list is 'cover background information,' 'propose evaluation metrics,' and 'discuss future opportunities.' While the verbs are parallel ('cover', 'propose', 'discuss'), the phrasing could be more consistently structured to improve clarity and rhythm as advised by the rule."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear and follows a conventional academic structure. However, it could be improved by using more direct, active-voice constructions and omitting common but needless introductory phrases to enhance conciseness and forcefulness."
+    }
+  },
+  "problem_formulation": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "My trip to the city was certainly a memorable one.",
+          "violations": [
+            {
+              "rule_id": "34",
+              "rule_title": "Misuse of \"Certainly\"",
+              "explanation": "This sentence uses 'certainly' as a simple intensifier for 'memorable'. The rule notes that this word is often overused to intensify statements and its overuse in writing can be distracting."
+            }
+          ]
+        },
+        {
+          "sentence": "There were a great number of people at the station, and the energy was so very high.",
+          "violations": [
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The phrase 'There were a great number of people' is a wordy construction. The rule's bad example, 'There were a great number of dead leaves lying on the ground,' is structurally identical. A more concise phrasing would be 'The station was crowded with people...'"
+            },
+            {
+              "rule_id": "65",
+              "rule_title": "Misuse of \"So\"",
+              "explanation": "The word 'so' is used here as an intensifier ('so very high'). The rule advises against this usage, recommending stronger words instead."
+            },
+            {
+              "rule_id": "72",
+              "rule_title": "Misuse of \"Very\"",
+              "explanation": "The sentence uses 'very' as a weak intensifier. The rule states to use 'very' sparingly and to employ stronger words for emphasis."
+            }
+          ]
+        },
+        {
+          "sentence": "He was not on time to meet me, due to traffic.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The phrase 'He was not on time' states what something is not. The rule recommends making statements in a positive form, which would be more direct and vivid, such as 'He was late.'"
+            },
+            {
+              "rule_id": "41",
+              "rule_title": "Misuse of \"Due to\"",
+              "explanation": "The rule states that 'due to' is incorrectly used for 'because of' in adverbial phrases. Here, 'due to traffic' functions adverbially; the correct phrasing would be 'because of traffic.'"
+            }
+          ]
+        },
+        {
+          "sentence": "This was a man who I had not seen in years.",
+          "violations": [
+            {
+              "rule_id": "48",
+              "rule_title": "Misuse of \"He is a man who...\"",
+              "explanation": "This sentence follows the pattern of a common redundancy. As the rule suggests, it can be made more direct by writing the essential statement: 'I had not seen this man in years.'"
+            }
+          ]
+        },
+        {
+          "sentence": "In many cases, trips like these are stressful, but this one was different.",
+          "violations": [
+            {
+              "rule_id": "33",
+              "rule_title": "Misuse of \"Case\"",
+              "explanation": "The phrase 'In many cases' is identified by the rule as often unnecessary. The sentence can be made more direct by omitting it and rewriting, for instance, as 'Trips like these are often stressful...'"
+            }
+          ]
+        },
+        {
+          "sentence": "I would not have enjoyed it so much without his guidance.",
+          "violations": [
+            {
+              "rule_id": "77",
+              "rule_title": "Misuse of \"Would\"",
+              "explanation": "According to the rule, a conditional statement in the first person requires 'should,' not 'would.' The bad example 'I would not have succeeded without his help' directly corresponds to this sentence's structure. It should be 'I should not have enjoyed it...'"
+            }
+          ]
+        },
+        {
+          "sentence": "Everybody brought their own ideas for the day, and we had to decide as to whether we should see a play or visit a museum.",
+          "violations": [
+            {
+              "rule_id": "71",
+              "rule_title": "Misuse of \"They\"",
+              "explanation": "This sentence uses a plural pronoun, 'their,' with a singular antecedent, 'Everybody.' The rule states this is a common inaccuracy and requires a singular pronoun ('his or her')."
+            },
+            {
+              "rule_id": "31",
+              "rule_title": "Misuse of \"As to whether\"",
+              "explanation": "The phrase 'as to whether' is wordy. The rule advises using 'whether' alone for conciseness."
+            }
+          ]
+        },
+        {
+          "sentence": "The final decision, which was made by me, was to visit the museum.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "The clause 'which was made by me' is a passive-voice construction. The rule states that the active voice is typically more direct and forceful. An active version would be 'I decided to visit the museum.'"
+            }
+          ]
+        },
+        {
+          "sentence": "After a long day of walking, I was literally dead with fatigue.",
+          "violations": [
+            {
+              "rule_id": "53",
+              "rule_title": "Misuse of \"Literal, literally\"",
+              "explanation": "The word 'literally' is used here to support exaggeration, as the person was not actually dead. The rule explicitly warns against this and uses 'Literally dead with fatigue' as a bad example."
+            }
+          ]
+        },
+        {
+          "sentence": "It was a very worth while experience, however.",
+          "violations": [
+            {
+              "rule_id": "76",
+              "rule_title": "Misuse of \"Worth while\"",
+              "explanation": "The rule states not to use 'worth while' before a noun. This sentence violates the rule with the construction 'a... worth while experience.'"
+            },
+            {
+              "rule_id": "72",
+              "rule_title": "Misuse of \"Very\"",
+              "explanation": "The word 'very' is used here as a weak intensifier. The rule advises using it sparingly and preferring stronger words for emphasis."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The essay is understandable but violates numerous stylistic rules. Common issues include wordiness (e.g., 'There were', 'as to whether'), misuse of common words ('literally', 'due to', 'would'), reliance on weak intensifiers ('very', 'so', 'certainly'), and use of the passive voice. The writing could be made significantly more direct, concise, and forceful by applying the rules."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The provided text is too short to assess overall quality, but it contains no violations of the specified rules."
+    }
+  },
+  "problem_statement": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "This sentence uses the negative construction \"don’t fully integrate.\" The rule advises stating what something is rather than what it is not, as a direct positive statement is often more vivid and direct. A positive alternative would be that systems 'struggle to integrate' or 'only partially integrate' the data."
+            }
+          ]
+        },
+        {
+          "sentence": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
+          "violations": [
+            {
+              "rule_id": "60",
+              "rule_title": "Misuse of \"One of the most\"",
+              "explanation": "This sentence begins with \"One of the main problems is...\", a formulaic opening similar to the one discouraged by this rule. Such constructions are often overused and lack force."
+            },
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "The opening \"One of the main problems is...\" is a wordy construction. The rule advises making every word count, and this sentence could be made more concise by stating the problems directly (e.g., \"Key problems include...\")."
+            },
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "The sentence presents two co-ordinate ideas that lack parallel structure: \"the inconsistency of data formats\" and \"lack of regulatory oversight.\" The first phrase uses an article (\"the\") while the second does not, creating a slight imbalance."
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, patients may not wear the devices consistently, reducing data quality.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The phrase \"may not wear the devices consistently\" uses a negative form to describe patient behavior. The rule recommends positive phrasing for directness; a positive alternative would be \"patients may wear devices inconsistently.\""
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The essay is understandable but could be strengthened stylistically. It relies on negative constructions where positive statements would be more direct and forceful, and it employs a weak, wordy opening for its second sentence."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The essay section is well-written, clear, and concise. It adheres to standard grammatical conventions and maintains a professional tone."
+    }
+  },
+  "references": {
+    "S&W": {
+      "violations": [],
+      "overall_summary": "The provided text consists of two bibliographic citations, not an essay. As these are formatted references and not prose, the composition and style rules do not apply. No violations were found."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.[",
+          "violations": [
+            {
+              "rule_id": "87",
+              "rule_title": "References Formatting and Citation Rules",
+              "explanation": "This reference entry contains a stray opening bracket '[' at the end. According to the rule's notes, references must be written in a 'complete and consistent format.' The extra character makes the format inconsistent and incorrect."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The reference section is mostly correct but contains a minor formatting error in one entry that violates the consistency requirement."
+    }
+  },
+  "related_work": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "The Journey of the Magi is certainly one of T.S. Eliot's most complex poems.",
+          "violations": [
+            {
+              "rule_id": "34",
+              "rule_title": "Misuse of \"Certainly\"",
+              "explanation": "This sentence uses 'certainly' to intensify the statement, a practice the rule advises against as it can be distracting and weaken the writing. Stronger wording should be used instead of relying on this adverb."
+            }
+          ]
+        },
+        {
+          "sentence": "One of the most important factors in its analysis is its historical context, which was written in 1927.",
+          "violations": [
+            {
+              "rule_id": "60",
+              "rule_title": "Misuse of \"One of the most\"",
+              "explanation": "This sentence begins with the formula 'One of the most,' which the rule identifies as an overused and weak construction."
+            },
+            {
+              "rule_id": "45",
+              "rule_title": "Misuse of \"Factor\"",
+              "explanation": "The word 'factors' is used here in a vague, hackneyed way. The rule suggests replacing it with more direct and specific language."
+            },
+            {
+              "rule_id": "16",
+              "rule_title": "Keep related words together",
+              "explanation": "The modifier 'which was written in 1927' is misplaced. It incorrectly modifies 'historical context' when it should modify the poem. This separates the relative pronoun from its intended antecedent, causing confusion."
+            }
+          ]
+        },
+        {
+          "sentence": "The fact that Eliot had just converted to Anglo-Catholicism is a key detail.",
+          "violations": [
+            {
+              "rule_id": "13",
+              "rule_title": "Omit needless words",
+              "explanation": "This sentence uses the wordy phrase 'The fact that,' which the rule identifies as an unnecessary expression that should be removed for conciseness. A more direct construction would be 'Eliot's recent conversion...'"
+            }
+          ]
+        },
+        {
+          "sentence": "The Magus, who we hear from in the poem, states that it was a hard journey.",
+          "violations": [
+            {
+              "rule_id": "67",
+              "rule_title": "Misuse of \"State\"",
+              "explanation": "The word 'states' is used as a substitute for 'says.' The rule advises restricting 'state' to formal expressions of clarity, not for simple remarks."
+            }
+          ]
+        },
+        {
+          "sentence": "He was not sure if it was worth it.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The negative construction 'not sure' is less direct than a positive equivalent. The rule advises stating what something is, such as 'He was unsure' or 'He doubted.'"
+            }
+          ]
+        },
+        {
+          "sentence": "In many cases, spiritual transitions are portrayed as purely joyful, but Eliot presents a different viewpoint.",
+          "violations": [
+            {
+              "rule_id": "33",
+              "rule_title": "Misuse of \"Case\"",
+              "explanation": "The phrase 'In many cases' is often unnecessary. The rule suggests omitting or replacing it with more concise language, such as 'Often, spiritual transitions...'"
+            },
+            {
+              "rule_id": "73",
+              "rule_title": "Misuse of \"Viewpoint\"",
+              "explanation": "The sentence uses 'viewpoint' instead of the preferred 'point of view,' as recommended by the rule."
+            }
+          ]
+        },
+        {
+          "sentence": "Everybody had their doubts about the trip.",
+          "violations": [
+            {
+              "rule_id": "71",
+              "rule_title": "Misuse of \"They\"",
+              "explanation": "This sentence uses the plural pronoun 'their' with the singular antecedent 'Everybody.' Traditional usage requires a singular pronoun like 'his or her.'"
+            }
+          ]
+        },
+        {
+          "sentence": "Due to this, the new birth felt very much like a death.",
+          "violations": [
+            {
+              "rule_id": "41",
+              "rule_title": "Misuse of \"Due to\"",
+              "explanation": "The phrase 'Due to' is used incorrectly in an adverbial sense. The rule states it should be replaced with 'because of' or 'owing to' in such constructions."
+            },
+            {
+              "rule_id": "72",
+              "rule_title": "Misuse of \"Very\"",
+              "explanation": "The word 'very' is used as an intensifier. The rule advises using it sparingly and preferring stronger words for emphasis."
+            }
+          ]
+        },
+        {
+          "sentence": "It was a worthwhile experience, however it left the Magi feeling out of place in their old world.",
+          "violations": [
+            {
+              "rule_id": "5",
+              "rule_title": "Do not join independent clauses solely by a comma",
+              "explanation": "This sentence joins two independent clauses ('It was a worthwhile experience' and 'however it left the Magi...') with only a comma, creating a comma splice. A semicolon or a new sentence should be used."
+            },
+            {
+              "rule_id": "49",
+              "rule_title": "Misuse of \"However\"",
+              "explanation": "When meaning 'nevertheless,' 'however' should not be placed at the beginning of the clause. The correct structure would be, for example, '...experience; it, however, left the Magi...'"
+            },
+            {
+              "rule_id": "76",
+              "rule_title": "Misuse of \"Worth while\"",
+              "explanation": "The word 'worthwhile' is used as a vague term of approval. The rule cautions against this usage, suggesting more specific descriptions."
+            }
+          ]
+        },
+        {
+          "sentence": "I consider this as the central theme.",
+          "violations": [
+            {
+              "rule_id": "39",
+              "rule_title": "Misuse of \"Consider\"",
+              "explanation": "The word 'consider' is followed by 'as' when it means 'believe to be.' The rule states that 'as' should be omitted in this context, making the correct phrasing 'I consider this the central theme.'"
+            }
+          ]
+        },
+        {
+          "sentence": "I would not have understood it without knowing about his life.",
+          "violations": [
+            {
+              "rule_id": "77",
+              "rule_title": "Misuse of \"Would\"",
+              "explanation": "This sentence uses 'would' in a first-person conditional statement. The rule specifies that 'should' is the correct verb in this case: 'I should not have understood...'"
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The essay exhibits several common stylistic problems, including wordiness, reliance on weak intensifiers, and formulaic phrasing. Numerous sentences contain violations of conciseness and word choice, such as using 'the fact that,' 'due to,' and 'factor' unnecessarily. Grammatical errors, including a comma splice and pronoun-antecedent disagreement, also detract from clarity. The writing could be improved by adopting a more direct and active voice and paying closer attention to specific word usage."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "Our research, conducted from June 4, 2022 to August 15, 2022, focused on the performance of Intel® Core™ i9 processors.",
+          "violations": [
+            {
+              "rule_id": "111",
+              "rule_title": "Dates",
+              "explanation": "The rule requires the international date format (day month year). The sentence uses the format 'Month Day, Year' for 'June 4, 2022' and 'August 15, 2022'."
+            },
+            {
+              "rule_id": "93",
+              "rule_title": "Trademarks",
+              "explanation": "The rule states that trademark symbols (™ and ®) should not be used in running text. The sentence incorrectly includes these symbols in 'Intel® Core™ i9'."
+            }
+          ]
+        },
+        {
+          "sentence": "A series of tests were run to gather performance metrics.",
+          "violations": [
+            {
+              "rule_id": "97",
+              "rule_title": "Grammar: Agreement and Parallel Structure",
+              "explanation": "The rule's exception notes that 'a series' is a singular subject requiring a singular verb ('a series of tests was run'). The sentence incorrectly uses the plural verb 'were' instead of 'was'."
+            }
+          ]
+        },
+        {
+          "sentence": "The resulting data was then analyzed to identify key trends from the 2020's.",
+          "violations": [
+            {
+              "rule_id": "97",
+              "rule_title": "Grammar: Agreement and Parallel Structure",
+              "explanation": "The rule's exception states that the collective noun 'data' is always treated as plural ('data were'). The sentence incorrectly uses the singular verb 'was' instead of the plural 'were'."
+            },
+            {
+              "rule_id": "94",
+              "rule_title": "Plurals",
+              "explanation": "According to the rule's notes, plurals of calendar years should not use an apostrophe before the 's'. The sentence incorrectly uses '2020's' instead of '2020s'."
+            }
+          ]
+        },
+        {
+          "sentence": "We found that performance improved by over twenty percent, which is a significant gain of 0.80 compared to previous models.",
+          "violations": [
+            {
+              "rule_id": "112",
+              "rule_title": "Percentages and Decimals",
+              "explanation": "The rule requires using the number followed by the percent sign (%), but the sentence writes out 'twenty percent'. It also states not to include trailing zeros after the decimal, but the sentence uses '0.80' instead of '0.8'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The essay has multiple stylistic and grammatical errors according to the provided rules. Key issues include incorrect formatting for dates, trademarks, percentages, and decimals, as well as significant subject-verb agreement errors and incorrect pluralization of years."
+    }
+  },
+  "system_overview": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses passive-voice constructions ('are encrypted,' 'are transmitted,' 'analyzed'). The rule states that active-voice constructions are typically more direct, concise, and forceful than their passive-voice counterparts."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is clear, concise, and professional. The only stylistic weakness is an instance of passive voice, which, while common in technical writing, could be revised for a more direct and forceful statement."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The essay snippet is stylistically sound and adheres to the provided IEEE rules. It correctly uses the plural form for 'data', properly formats trademarks, and uses correct hyphenation for compound modifiers. The writing is clear and concise."
+    }
+  },
+  "technical_approach": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
+          "violations": [
+            {
+              "rule_id": "15",
+              "rule_title": "Express co-ordinate ideas in similar form",
+              "explanation": "This sentence describes two co-ordinate functions of the device using dissimilar grammatical forms: an infinitive phrase ('to measure pulse') and a prepositional phrase ('for activity tracking'). The rule requires parallel constructions for ideas of equal importance to clarify their relationship, such as '...to measure pulse and to track activity.'"
+            }
+          ]
+        },
+        {
+          "sentence": "Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "The main clause, 'Battery life is extended,' uses the passive voice. As the rule states, active-voice constructions are typically more direct and forceful. An active phrasing, such as 'Duty-cycled sampling extends battery life...', would be more direct."
+            },
+            {
+              "rule_id": "16",
+              "rule_title": "Keep related words together",
+              "explanation": "The modifier 'only' is placed before the verb 'activates,' but the likely intended meaning is that the activation itself is intermittent. To avoid ambiguity, the rule advises placing modifiers so they clearly attach to the correct term. The phrasing '...which activates sensors only intermittently' would better clarify that 'only' modifies 'intermittently'."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The writing is technically clear and direct. However, it contains minor stylistic issues, including a lack of parallel structure and a use of the passive voice, which could be revised for greater force and precision."
+    },
+    "IEEE": {
+      "violations": [],
+      "overall_summary": "The essay snippet is well-written and adheres to all the provided style rules. The language is clear, professional, and suitable for a technical context."
+    }
+  },
+  "title": {
+    "S&W": {
+      "violations": [
+        {
+          "sentence": "One of the most significant transformations in modern healthcare is driven by the advent of smart wearable technology.",
+          "violations": [
+            {
+              "rule_id": "60",
+              "rule_title": "Misuse of \"One of the most\"",
+              "explanation": "This sentence begins with the formula 'One of the most,' which the rule advises against as it is 'overused and lacks force'."
+            },
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses the passive voice ('is driven by'). The rule states that active-voice constructions are 'typically more direct, concise, and forceful'."
+            }
+          ]
+        },
+        {
+          "sentence": "This allows a person to monitor their own health metrics in real time, which encourages proactive behaviors like increasing physical activity or improving sleep hygiene.",
+          "violations": [
+            {
+              "rule_id": "71",
+              "rule_title": "Misuse of \"They\"",
+              "explanation": "The sentence uses the plural pronoun 'their' with the singular antecedent 'a person.' According to the rule, this is a 'common inaccuracy' as traditional usage requires a singular pronoun like 'his or her'."
+            }
+          ]
+        },
+        {
+          "sentence": "This continuous monitoring can lead to earlier interventions and better management of their conditions, which ultimately reduces hospitalizations and improves a patients quality of life.",
+          "violations": [
+            {
+              "rule_id": "1",
+              "rule_title": "Form the possessive singular of nouns with 's",
+              "explanation": "The possessive form 'a patients' is incorrect. The rule states to 'Always form the possessive singular by adding 's', making the correct form 'a patient's'."
+            }
+          ]
+        },
+        {
+          "sentence": "However, the widespread adoption of wearables is not without its obstacles.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The phrase 'is not without its obstacles' is a negative construction. The rule advises to 'State what something is rather than what it is not' and to 'prefer definite assertions over negatives,' such as 'faces several obstacles'."
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, the accuracy of consumer-grade sensors can be a point of contention, and physicians are sometimes hesitant to make clinical decisions based on data that may not be reliable.",
+          "violations": [
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The phrase 'may not be reliable' is a negative construction. The rule advises stating things in positive form where possible, such as 'data that may be unreliable'."
+            }
+          ]
+        },
+        {
+          "sentence": "Regulations will need to evolve to address these issues, ensuring that patient data is protected and that the technology is dependable for medical use.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence contains a passive construction ('is protected'). The rule recommends using the active voice as it is typically more direct and forceful."
+            },
+            {
+              "rule_id": "40",
+              "rule_title": "Misuse of \"Dependable\"",
+              "explanation": "The word 'dependable' is used here. The rule describes this word as 'a needless substitute for reliable or trustworthy'."
+            }
+          ]
+        },
+        {
+          "sentence": "AI algorithms can analyze the vast amounts of data collected by wearables to identify subtle patterns that may indicate a developing health issue long before symptoms appear.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "The phrase 'data collected by wearables' is a passive construction. The rule encourages using the active voice, which is generally more direct (e.g., 'data that wearables collect')."
+            }
+          ]
+        },
+        {
+          "sentence": "While challenges in privacy, accuracy, and regulation must be addressed, their potential to enhance preventative care, improve chronic disease management, and empower patients is undeniable.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "This sentence uses the passive voice ('must be addressed'). The rule advises using the active voice for more direct and forceful statements."
+            },
+            {
+              "rule_id": "12",
+              "rule_title": "Put statements in positive form",
+              "explanation": "The word 'undeniable' is a negative construction ('not deniable'). The rule recommends putting statements in positive form, such as 'is certain' or 'is clear'."
+            }
+          ]
+        },
+        {
+          "sentence": "The future of healthcare will likely be one where technology and personal responsibility are closely intertwined, with wearables playing a central role.",
+          "violations": [
+            {
+              "rule_id": "11",
+              "rule_title": "Use the active voice",
+              "explanation": "The sentence uses a passive construction ('are closely intertwined'). The rule recommends using the active voice as it is typically more direct and forceful."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The essay is well-organized and clearly conveys its main points. However, its stylistic quality could be improved by adhering more closely to principles of strong writing. It frequently uses the passive voice, which makes sentences less direct. There are also several instances of negative constructions where positive statements would be more forceful, along with minor grammatical errors and the use of a clichéd opening phrase."
+    },
+    "IEEE": {
+      "violations": [
+        {
+          "sentence": "The Role of Smart Wearables in Future Healthcare",
+          "violations": [
+            {
+              "rule_id": "99",
+              "rule_title": "Capitalization",
+              "explanation": "This sentence violates the rule to avoid unnecessary capitalization. 'Smart Wearables' and 'Healthcare' are generic terms, not proper names, and should not be capitalized."
+            }
+          ]
+        }
+      ],
+      "overall_summary": "The text contains a capitalization error where generic terms are capitalized unnecessarily. No other rule violations were found."
+    }
+  }
+}
