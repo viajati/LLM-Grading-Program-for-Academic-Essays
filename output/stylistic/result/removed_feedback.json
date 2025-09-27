@@ -1,0 +1,209 @@
+[
+  {
+    "Section": "background",
+    "Ruleset": "S&W",
+    "Sentence": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence states what is not present ('a lack of') rather than what is. Using a direct, positive form is more assertive and clear.",
+    "Suggestion": "However, standardized frameworks for assessing their long-term impact in clinical settings remain undeveloped."
+  },
+  {
+    "Section": "conclusions",
+    "Ruleset": "S&W",
+    "Sentence": "However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice ('need to be addressed'), which makes the statement less direct and forceful by not specifying who should perform the action.",
+    "Suggestion": "To make the sentence more direct, use the active voice. For example: \"However, developers must address issues such as interoperability, power consumption, and user comfort before large-scale deployment is feasible.\""
+  },
+  {
+    "Section": "discussion",
+    "Ruleset": "S&W",
+    "Sentence": "The device lacks capability for ECG-level diagnostics.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative construction ('lacks capability') to describe a limitation. Stating what something is, rather than what it is not, is more direct.",
+    "Suggestion": "The device is incapable of ECG-level diagnostics."
+  },
+  {
+    "Section": "discussion",
+    "Ruleset": "S&W",
+    "Sentence": "Moreover, data transmission might be unstable in areas with interference.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "The phrasing 'might be unstable' is tentative and uses a negative form ('unstable' for 'not stable'). A more definite, positive statement would be stronger.",
+    "Suggestion": "In areas with interference, data transmission can become unstable."
+  },
+  {
+    "Section": "evaluation",
+    "Ruleset": "S&W",
+    "Sentence": "User feedback was collected through questionnaires.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice (\"was collected\"). Active-voice constructions are typically more direct and forceful.",
+    "Suggestion": "We collected user feedback through questionnaires."
+  },
+  {
+    "Section": "implementation",
+    "Ruleset": "S&W",
+    "Sentence": "The device was tested on 10 users in real-world scenarios.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice ('was tested'), which is less direct than the active voice. The active voice clarifies who performed the action.",
+    "Suggestion": "We tested the device on 10 users in real-world scenarios."
+  },
+  {
+    "Section": "implementation",
+    "Ruleset": "S&W",
+    "Sentence": "Data were collected for a 24-hour period and uploaded to our cloud platform.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice ('were collected,' 'were...uploaded'), which makes the statement less forceful. Using the active voice is more direct and concise.",
+    "Suggestion": "We collected data for a 24-hour period and uploaded it to our cloud platform."
+  },
+  {
+    "Section": "introduction",
+    "Ruleset": "S&W",
+    "Sentence": "The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses an indirect construction ('The motivation... is to examine...'). The active voice is more direct and concise.",
+    "Suggestion": "This paper examines how wearables improve healthcare delivery and outcomes."
+  },
+  {
+    "Section": "introduction",
+    "Ruleset": "S&W",
+    "Sentence": "Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses a wordy, less forceful construction ('Our main contribution is providing...'). Using a clear subject and an active verb makes the statement stronger.",
+    "Suggestion": "This paper provides a framework for evaluating wearable health systems based on reliability, scalability, and user compliance."
+  },
+  {
+    "Section": "problem_formulation",
+    "Ruleset": "S&W",
+    "Sentence": "this essay has no this structure",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative form (\"has no\") to state what is missing. It is more direct to state what something is or what it lacks.",
+    "Suggestion": "This essay is unstructured."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative form ('don’t fully integrate'). Stating what something is, rather than what it is not, is more direct.",
+    "Suggestion": "Despite rapid adoption, many healthcare systems fail to fully integrate wearable data."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Furthermore, patients may not wear the devices consistently, reducing data quality.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative form ('may not wear'). A positive construction is often more direct and concise.",
+    "Suggestion": "Furthermore, patients often wear the devices inconsistently, reducing data quality."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative construction ('don’t fully integrate'). Stating what something is, rather than what it is not, is typically more direct.",
+    "Suggestion": "Despite rapid adoption, many healthcare systems fail to fully integrate wearable data."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Furthermore, patients may not wear the devices consistently, reducing data quality.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative construction ('may not wear'). Phrasing this in the positive makes the statement more direct.",
+    "Suggestion": "Furthermore, patients often wear the devices inconsistently, reducing data quality."
+  },
+  {
+    "Section": "related_work",
+    "Ruleset": "S&W",
+    "Sentence": "this essay has no this structure",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This statement uses the negative form 'has no' to describe a lack. Stating what something is, rather than what it is not, is more direct and forceful.",
+    "Suggestion": "This essay lacks structure."
+  },
+  {
+    "Section": "system_overview",
+    "Ruleset": "S&W",
+    "Sentence": "Data are encrypted and transmitted via Bluetooth Low Energy (BLE), then analyzed using lightweight algorithms.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice (\"are encrypted and transmitted,\" \"analyzed\"), which makes the statement less direct by obscuring who or what is performing the action.",
+    "Suggestion": "To make it more direct, use the active voice. For example: \"The device encrypts and transmits data via Bluetooth Low Energy (BLE), and the server then analyzes it using lightweight algorithms.\""
+  },
+  {
+    "Section": "technical_approach",
+    "Ruleset": "S&W",
+    "Sentence": "Battery life is extended using duty-cycled sampling, which only activates sensors intermittently.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice ('is extended'), which is less direct and forceful than the active voice. The active voice clarifies who or what is performing the action.",
+    "Suggestion": "Duty-cycled sampling, which only activates sensors intermittently, extends battery life."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "The future of healthcare is being reshaped by the proliferation of smart wearable devices.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses the passive voice ('is being reshaped by'). Using the active voice would be more direct and forceful.",
+    "Suggestion": "The proliferation of smart wearable devices is reshaping the future of healthcare."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "Data collected by these devices can be used by healthcare providers to detect early signs of disease.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence is in the passive voice ('can be used by'). The active voice makes it clearer who is performing the action.",
+    "Suggestion": "Healthcare providers can use data collected by these devices to detect early signs of disease."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "My first visit to the cardiologist will always be remembered by me as the day I was told about the potential of these devices.",
+    "Rule ID": "11",
+    "Rule Title": "Use the active voice",
+    "Explanation": "This sentence uses two passive constructions ('will always be remembered by me' and 'I was told'). Rewriting it in the active voice is more direct and engaging.",
+    "Suggestion": "I will always remember my first visit to the cardiologist as the day the doctor told me about the potential of these devices."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "The integration of this technology into mainstream medical practice is not without its challenges, however.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "The phrase 'not without its challenges' is a negative construction. A positive statement would be more direct.",
+    "Suggestion": "The integration of this technology into mainstream medical practice faces significant challenges, however."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "Furthermore, the accuracy of consumer-grade sensors is often not on par with medical-grade equipment.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence states what something is not ('not on par with'). Stating what it is makes the sentence stronger.",
+    "Suggestion": "Furthermore, the accuracy of consumer-grade sensors is often inferior to medical-grade equipment."
+  },
+  {
+    "Section": "title",
+    "Ruleset": "S&W",
+    "Sentence": "He was not very often on time with his reporting of symptoms, which is a problem wearables could solve.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "The phrase 'not very often on time' is an indirect, negative statement. A positive form is more concise.",
+    "Suggestion": "He was usually late with his reporting of symptoms, which is a problem wearables could solve."
+  }
+]
