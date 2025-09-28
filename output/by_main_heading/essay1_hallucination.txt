@@ -1,0 +1,1 @@
+Hallucination The model introduced unsupported or fabricated content not grounded in any input evidence. Misinterpretation The model distorted, generalized, or simplified the semantic intent of the QA answer. Schema Violation The output format violated JSON schema constraints (e.g., illegal data types or malformed objects).

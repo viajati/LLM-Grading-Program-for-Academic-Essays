@@ -1,0 +1,1 @@
+Future Work This research establishes a complete processing pipeline for transforming datasheet specifications into constraint-based structured formats. However, several limitations remain, pointing to potential future development directions.

@@ -1,0 +1,1 @@
+Computation and Cost Trained in under 1 hour on a single RTX 4090 GPU; inference incurs no cost. No training required, but incurs per-query cost and potential rate limits.

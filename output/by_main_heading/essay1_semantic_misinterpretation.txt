@@ -1,0 +1,1 @@
+Semantic Misinterpretation The model misinterprets the functional role of information, e.g., mistaking supply voltage (VDD) for reference voltage, or confusing GPIO channels with ADC inputs.

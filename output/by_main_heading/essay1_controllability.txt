@@ -1,0 +1,1 @@
+Controllability Fully controllable via prompt design and training data. Finetuned to conform to strict output schemas. Controllable through prompt engineering, but behavior may vary with model updates.

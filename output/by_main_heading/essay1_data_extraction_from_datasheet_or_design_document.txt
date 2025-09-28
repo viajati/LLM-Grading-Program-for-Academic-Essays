@@ -1,0 +1,1 @@
+Data Extraction from Datasheet or Design Document This section outlines recent efforts in parameter extraction and highlights our direction toward structured tagging of behavioral and transmission-related parameters in raw datasheet tables.

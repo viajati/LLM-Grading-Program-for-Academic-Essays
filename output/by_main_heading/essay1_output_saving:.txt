@@ -1,0 +1,1 @@
+Output Saving: The resulting JSON object is written to an output file using the same stem name as the input image. All results are saved in UTF-8 encoding with indentation for readability.

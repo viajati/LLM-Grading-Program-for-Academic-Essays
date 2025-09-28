@@ -1,0 +1,1 @@
+Output Format Internal metadata for the COTS DB, optimized for FASCINET's search engine and neural network models. Structured JSON with explicit semantic tags (assumption, guarantee, etc.). Semantic Roles (A/G) No. Semantics are learned implicitly by the downstream HDNN model.

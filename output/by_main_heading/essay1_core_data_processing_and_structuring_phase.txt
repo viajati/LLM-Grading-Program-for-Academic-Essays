@@ -1,0 +1,1 @@
+Core Data Processing and Structuring Phase To enable systematic reasoning over heterogeneous datasheet content, this phase transforms raw data into semantically structured representations.

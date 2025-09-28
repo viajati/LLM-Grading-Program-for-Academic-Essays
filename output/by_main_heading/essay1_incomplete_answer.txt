@@ -1,0 +1,1 @@
+Incomplete Answer The model replies conservatively with Unknown despite contextual cues (e.g., ADC type implied by block diagram or architectural hints).

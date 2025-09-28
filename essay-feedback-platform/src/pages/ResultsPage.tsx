@@ -59,6 +59,7 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [baseScore, setBaseScore] = useState<number>(100);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [overallSummary, setOverallSummary] = useState<string>("")
 
   type Policy = Record<'grammar' | 'sw' | 'ieee' | 'structureCritical' | 'structureWarning', number>;
 
@@ -124,6 +125,8 @@ function loadPolicy(): Policy | null {
       setSectionFeedback(data.sectionFeedback);
       setBaseScore(data.scoringSummary?.final_score || 100);
       setOverallScore(data.scoringSummary?.final_score || 100);
+      setOverallSummary(data.overallSummary || "")
+
 
       // history save (unchanged)
       if (user) {
@@ -690,10 +693,11 @@ function loadPolicy(): Policy | null {
                     lineHeight: '1.6',
                     fontSize: '15px'
                   }}>
-                    {essayData.feedback?.overall ||
-                      "Your essay demonstrates strong analytical skills and clear organization. The arguments are well-developed and supported with relevant examples. Focus on improving sentence variety and ensuring consistent verb tense throughout. Overall, this is a solid piece of academic writing that effectively communicates your ideas."}
+                    {overallSummary || 
+                      "Your essay demonstrates strong analytical skills and clear organization. The arguments are well-developed and supported with relevant examples. Focus on improving sentence variety and ensuring consistent verb tense throughout."}
                   </p>
                 </div>
+
 
                 {/* Action Buttons */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

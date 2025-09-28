@@ -1,14 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from typing import Optional, Dict
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-import os
-import json
-from fastapi import UploadFile, File
 from pathlib import Path
-import uuid, shutil
-
+import os, json, uuid, shutil
 
 from scoring_engine import calculate_score  # ✅ Your scoring engine module
 
@@ -33,26 +29,26 @@ class EssayRequest(BaseModel):
     text: str
     policy: Optional[Dict[str, float]] = None  # frontend must send all keys
 
+
 REQUIRED_KEYS = ["grammar", "sw", "ieee", "structureCritical", "structureWarning"]
 
+
 def coerce_nonneg_float(val) -> float:
-    """
-    Accept int/float/str representations; raise ValueError for invalid or negative.
-    """
+    """Accept int/float/str representations; raise ValueError for invalid or negative."""
     if isinstance(val, (int, float)):
         f = float(val)
     elif isinstance(val, str):
-        # trim spaces; allow standard float representations like "1.2", "0", "3"
         s = val.strip()
         try:
-          f = float(s)
+            f = float(s)
         except Exception:
-          raise ValueError("not a number")
+            raise ValueError("not a number")
     else:
         raise ValueError("unsupported type")
     if f < 0:
         raise ValueError("negative number")
     return f
+
 
 @app.post("/api/analyze")
 async def analyze_essay(request: EssayRequest):
@@ -85,7 +81,7 @@ async def analyze_essay(request: EssayRequest):
             "errors": errors
         })
 
-    # 3) Build full scoring policy (no silent defaults)
+    # 3) Build full scoring policy
     policy = {
         "base_score": 100,
         "grammar_deduction": cleaned_policy["grammar"],
@@ -97,7 +93,6 @@ async def analyze_essay(request: EssayRequest):
             "❌": cleaned_policy["structureCritical"],
             "⚠️": cleaned_policy["structureWarning"]
         },
-        # you can leave these adjustable if needed later
         "adjustments": {
             "readability": 0,
             "organization": 0,
@@ -118,10 +113,11 @@ async def analyze_essay(request: EssayRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Scoring calculation failed: {str(e)}")
 
-    # Load local files (same as before)
+    # === Load local files ===
     essay_path = os.path.join("..", "essay", "student_essay.txt")
-    grammar_and_stylistic_path = os.path.join("..","output","combined","combined_feedback.json")
+    grammar_and_stylistic_path = os.path.join("..", "output", "combined", "combined_feedback.json")
     section_path = "section_feedback.json"
+    overall_summary_path = os.path.join("..", "summary", "overall_summary.txt")
 
     try:
         with open(essay_path, "r", encoding="utf-8") as f:
@@ -141,38 +137,43 @@ async def analyze_essay(request: EssayRequest):
     except FileNotFoundError:
         section_feedback = []
 
+    try:
+        with open(overall_summary_path, "r", encoding="utf-8") as f:
+            overall_summary = f.read().strip()
+    except FileNotFoundError:
+        overall_summary = "No overall summary available."
+
     return {
         "content": essay_text,
         "grammarIssues": grammar_and_stylistic_issues,
         "sectionFeedback": section_feedback,
         "scoringSummary": scoring_summary,
+        "overallSummary": overall_summary,   # ✅ Added
         "policyUsed": policy
     }
 
+
 @app.get("/api/markdown/{filename}")
 def get_markdown_file(filename: str):
-    base_path = os.path.dirname(__file__)  # /backend
-    parent_dir = os.path.abspath(os.path.join(base_path, ".."))  # go to root
+    base_path = os.path.dirname(__file__)
+    parent_dir = os.path.abspath(os.path.join(base_path, ".."))
     file_path = os.path.join(parent_dir, f"{filename}.md")
 
     if os.path.exists(file_path):
         return FileResponse(path=file_path, media_type='text/markdown')
     return {"error": f"Markdown file '{filename}.md' not found."}
 
+
 @app.post("/api/upload/pdf", status_code=201)
 async def upload_pdf(file: UploadFile = File(...)):
-    # 1) Validate extension and (lightly) content type
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only .pdf files are allowed.")
-    # Some clients send octet-stream; allow if extension is .pdf
     if file.content_type not in ("application/pdf", "application/x-pdf", "application/octet-stream"):
         raise HTTPException(status_code=415, detail="Unsupported media type; expected a PDF upload.")
 
-    # 2) Unique file name (don’t collide, don’t trust client name)
     stored_name = f"{uuid.uuid4().hex}.pdf"
     dest_path = PDF_UPLOAD_DIR / stored_name
 
-    # 3) Stream to disk
     try:
         with dest_path.open("wb") as out:
             shutil.copyfileobj(file.file, out)
@@ -181,7 +182,7 @@ async def upload_pdf(file: UploadFile = File(...)):
 
     return {
         "message": "PDF stored successfully.",
-        "id": stored_name,                          # handle for later retrieval
+        "id": stored_name,
         "relative_path": f"uploads/pdfs/{stored_name}",
         "size_bytes": dest_path.stat().st_size
     }
