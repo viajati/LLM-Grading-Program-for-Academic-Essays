@@ -1,0 +1,267 @@
+[
+  {
+    "corrected": "Smart wearable devices have become increasingly prevalent in modern society. This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment. The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.",
+    "original": "Smart wearable devices has become increasingly prevalent in modern society.",
+    "status": "swapped_substring"
+  },
+  {
+    "corrected": "The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.",
+    "original": "The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.",
+    "original": "The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
+    "original": "However, there is a lack of standardized frameworks for assessing their long term impact in clinical settings.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
+    "original": "However, there is a lack of standardized frameworks for assessing their long term impact in clinical settings.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.",
+    "original": "However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "Although the framework performs well, some limitations exist.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "The device lacks capability for ECG-level diagnostics.",
+    "original": "The device lacks capability for ECG-level diagnostics.",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "Future work should include cellular fallback or mesh networking options.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "User feedback was collected through questionnaires.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "Our results demonstrate feasibility for short-term health monitoring.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "User feedback was collected through questionnaires.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "Clinicians were able to view dashboards via a web portal.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Data were collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.",
+    "original": "Data was collected for a 24-hour period and uploaded to our cloud platform.",
+    "status": "swapped_substring"
+  },
+  {
+    "corrected": "The device was tested on 10 users in real-world scenarios.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "In recent years, wearable technology has changed how people interact with health data. These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians. The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes. Our main contribution is providing a framework for evaluating wearable health systems based on reliability, scalability, and user compliance. The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.",
+    "original": "These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.",
+    "status": "swapped_substring"
+  },
+  {
+    "corrected": "The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.",
+    "original": "The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "In recent years, wearable technology has changed how people interact with health data.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "this essay has no this structure",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "A recent study showed that companies with comprehensive wellness initiatives saw a 25% reduction in absenteeism, as fewer people took sick days.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Another important phase of this discussion is mental health support.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "When employees possess a sense of psychological safety, they are more likely to innovate and collaborate effectively.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Investing in wellness is not an expense but an investment in the company’s future, and the results are so rewarding.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "The entire essay (as described by the user: 'this essay has no this structure').",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "The entire essay (as described by the user: 'this essay has no this structure').",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "this essay has no this structure",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Our world is becoming increasingly interconnected, a global village where information travels at the speed of light (or at least, at the speed of our internet connections.).",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "It seems alright on the surface, but this constant connectivity has a downside.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "There is significant debate as to whether this trade-off is worth it.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "To begin, one official stated that traffic congestion is the primary concern.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "They believe that without significant investment in public transport, the city will grind to a halt.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Every citizen wants their voice to be heard.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Furthermore, the problem is very complex, involving economic and social factors.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Navigating these competing interests is a very difficult task for any city planner.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "This viewpoint is shared by many experts.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "From a historical viewpoint, cities have always faced these tensions.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "Some residents want more green spaces, while others demand more parking.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "The system aims to provide real-time alerts while minimizing energy usage.",
+    "original": "The system aim to provide real-time alerts while minimizing energy usage.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "The system aims to provide real-time alerts while minimizing energy usage.",
+    "original": "The system aim to provide real-time alerts while minimizing energy usage.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "The system aims to provide real-time alerts while minimizing energy usage.",
+    "original": "The system aim to provide real-time alerts while minimizing energy usage.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
+    "original": "The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
+    "status": "swapped_exact"
+  },
+  {
+    "corrected": "We applied a hybrid filtering algorithm to remove noise from motion artifacts.",
+    "original": null,
+    "status": "kept"
+  }
+]

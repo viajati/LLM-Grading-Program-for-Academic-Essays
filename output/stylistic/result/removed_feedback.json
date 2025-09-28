@@ -108,24 +108,6 @@
     "Suggestion": "Furthermore, patients often wear the devices inconsistently, reducing data quality."
   },
   {
-    "Section": "problem_statement",
-    "Ruleset": "S&W",
-    "Sentence": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
-    "Rule ID": "12",
-    "Rule Title": "Put statements in positive form",
-    "Explanation": "This sentence uses a negative construction ('don’t fully integrate'). Stating what something is, rather than what it is not, is typically more direct.",
-    "Suggestion": "Despite rapid adoption, many healthcare systems fail to fully integrate wearable data."
-  },
-  {
-    "Section": "problem_statement",
-    "Ruleset": "S&W",
-    "Sentence": "Furthermore, patients may not wear the devices consistently, reducing data quality.",
-    "Rule ID": "12",
-    "Rule Title": "Put statements in positive form",
-    "Explanation": "This sentence uses a negative construction ('may not wear'). Phrasing this in the positive makes the statement more direct.",
-    "Suggestion": "Furthermore, patients often wear the devices inconsistently, reducing data quality."
-  },
-  {
     "Section": "related_work",
     "Ruleset": "S&W",
     "Sentence": "this essay has no this structure",
@@ -151,59 +133,5 @@
     "Rule Title": "Use the active voice",
     "Explanation": "This sentence uses the passive voice ('is extended'), which is less direct and forceful than the active voice. The active voice clarifies who or what is performing the action.",
     "Suggestion": "Duty-cycled sampling, which only activates sensors intermittently, extends battery life."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The future of healthcare is being reshaped by the proliferation of smart wearable devices.",
-    "Rule ID": "11",
-    "Rule Title": "Use the active voice",
-    "Explanation": "This sentence uses the passive voice ('is being reshaped by'). Using the active voice would be more direct and forceful.",
-    "Suggestion": "The proliferation of smart wearable devices is reshaping the future of healthcare."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Data collected by these devices can be used by healthcare providers to detect early signs of disease.",
-    "Rule ID": "11",
-    "Rule Title": "Use the active voice",
-    "Explanation": "This sentence is in the passive voice ('can be used by'). The active voice makes it clearer who is performing the action.",
-    "Suggestion": "Healthcare providers can use data collected by these devices to detect early signs of disease."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "My first visit to the cardiologist will always be remembered by me as the day I was told about the potential of these devices.",
-    "Rule ID": "11",
-    "Rule Title": "Use the active voice",
-    "Explanation": "This sentence uses two passive constructions ('will always be remembered by me' and 'I was told'). Rewriting it in the active voice is more direct and engaging.",
-    "Suggestion": "I will always remember my first visit to the cardiologist as the day the doctor told me about the potential of these devices."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The integration of this technology into mainstream medical practice is not without its challenges, however.",
-    "Rule ID": "12",
-    "Rule Title": "Put statements in positive form",
-    "Explanation": "The phrase 'not without its challenges' is a negative construction. A positive statement would be more direct.",
-    "Suggestion": "The integration of this technology into mainstream medical practice faces significant challenges, however."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Furthermore, the accuracy of consumer-grade sensors is often not on par with medical-grade equipment.",
-    "Rule ID": "12",
-    "Rule Title": "Put statements in positive form",
-    "Explanation": "This sentence states what something is not ('not on par with'). Stating what it is makes the sentence stronger.",
-    "Suggestion": "Furthermore, the accuracy of consumer-grade sensors is often inferior to medical-grade equipment."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "He was not very often on time with his reporting of symptoms, which is a problem wearables could solve.",
-    "Rule ID": "12",
-    "Rule Title": "Put statements in positive form",
-    "Explanation": "The phrase 'not very often on time' is an indirect, negative statement. A positive form is more concise.",
-    "Suggestion": "He was usually late with his reporting of symptoms, which is a problem wearables could solve."
   }
 ]

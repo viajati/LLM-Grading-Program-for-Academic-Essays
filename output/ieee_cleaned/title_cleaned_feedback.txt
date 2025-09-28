@@ -1,5 +1,0 @@
-Sentence: “The Role of Smart Wearables in Future Healthcare”
-– Rule: **Capitalization**
-– Why it’s wrong: According to Rule 14/16, capitalization should be limited to proper names and titles associated with specific laws, theorems, principles, and entities. Generic terms such as 'Role', 'Smart', 'Wearables', 'Future', and 'Healthcare' do not fall into these categories and thus should not be capitalized.
-– Suggestion: The role of smart wearables in future healthcare
-– Severity: 🟥 Critical

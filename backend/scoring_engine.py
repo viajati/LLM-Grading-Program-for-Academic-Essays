@@ -5,15 +5,15 @@ from collections import defaultdict, Counter
 
 def calculate_score(policy, 
                     grammar_log_path="../output/grammar/grammar_mistakes_log.txt",
-                    cleaned_feedback_path="../output/redundancy_check/cleaned_feedback.txt",
-                    structure_path="../output/paper_structure/whitesides_academic_paper_structure.txt"):
+                    stylistic_path="../output/stylistic/aligned/stylistic_feedback_original.json",
+                    structure_path="../output/paper_structure/result/essay1_whitesides.json"):
 
     # === Load files ===
     with open(grammar_log_path, "r", encoding="utf-8") as f:
         grammar_log = f.read()
 
-    with open(cleaned_feedback_path, "r", encoding="utf-8") as f:
-        cleaned_feedback = f.read()
+    with open(stylistic_path, "r", encoding="utf-8") as f:
+        stylistic_data = json.load(f)
 
     with open(structure_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
@@ -21,42 +21,56 @@ def calculate_score(policy,
         if lines[-1].strip().startswith("```"): lines = lines[:-1]
         structure_data = json.loads("".join(lines))
 
-    # === Parse grammar ===
+    # === Parse grammar log into dict ===
     grammar_dict = defaultdict(list)
-    grammar_entries = re.findall(
-        r"- 🔍 .*?:\s*\n\s*✘ Original:\s*(.+?)\n\s*✅ Corrected:.*?\n\s*💡 Issue:\s*(.+?)\n",
-        grammar_log,
-        re.DOTALL
-    )
-    for original, issue in grammar_entries:
-        grammar_dict[original.strip()].append(issue.strip())
-    grammar_count = len(grammar_dict)
+    grammar_blocks = grammar_log.split("Paragraph:")
+    for block in grammar_blocks:
+        original_match = re.search(r"Original:\s*(.+)", block)
+        issue_match = re.search(r"Issue:\s*(.+)", block)
+        if original_match and issue_match:
+            original = original_match.group(1).strip()
+            issue = issue_match.group(1).strip()
+            formatted = f"[Grammar]: {issue}"
+            grammar_dict[original].append(formatted)
+    grammar_count = sum(len(v) for v in grammar_dict.values())
 
-    # === Parse stylistic feedback ===
+    # === Parse stylistic feedback JSON ===
     sw_dict = defaultdict(list)
     ieee_dict = defaultdict(list)
-    style_blocks = re.findall(
-        r'Sentence:\s*“(.+?)”\n((?:\s*•.*\n?)+)',
-        cleaned_feedback
-    )
-    for sentence, block in style_blocks:
-        sentence = sentence.strip()
-        for line in block.strip().splitlines():
-            if "[S&W]" in line:
-                rule = re.sub(r"\[S&W\]\s*✅*\s*", "", line).strip()
-                sw_dict[sentence].append(rule)
-            elif "[IEEE]" in line:
-                rule = re.sub(r"\[IEEE\]\s*✅*\s*", "", line).strip()
-                ieee_dict[sentence].append(rule)
-    sw_count = len(sw_dict)
-    ieee_count = len(ieee_dict)
+    for entry in stylistic_data:
+        sentence = entry.get("Sentence", "").strip()
+        ruleset = entry.get("Ruleset", "")
+        rule_title = entry.get("Rule Title", "")
+        explanation = entry.get("Explanation", "")
+        suggestion = entry.get("Suggestion", "")
 
-    # === Count structure rule violations ===
+        formatted = f"[{rule_title}]: {explanation}"
+        if suggestion:
+            formatted += f" Suggestion: {suggestion}"
+
+        if ruleset == "S&W":
+            sw_dict[sentence].append(formatted)
+        elif ruleset == "IEEE":
+            ieee_dict[sentence].append(formatted)
+
+    sw_count = sum(len(v) for v in sw_dict.values())
+    ieee_count = sum(len(v) for v in ieee_dict.values())
+
+    # === Parse Whitesides structure JSON ===
+    structure_dict = defaultdict(list)
     status_counter = Counter()
-    for section in structure_data:
-        for rule in section.get("rules", []):
+
+    for section_name, section_data in structure_data.items():
+        for rule in section_data.get("rules", []):
             status = rule.get("status", "Unknown")
+            explanation = rule.get("explanation", "")
+            rule_text = rule.get("rule", "")
             status_counter[status] += 1
+
+            if status in {"❌", "⚠️"}:  # only violations
+                formatted = f"[{rule_text}]: {explanation}"
+                structure_dict[section_name].append(formatted)
+
     structure_count_critical = status_counter["❌"]
     structure_count_warning = status_counter["⚠️"]
 
@@ -90,13 +104,17 @@ def calculate_score(policy,
             "structure_❌": structure_count_critical,
             "structure_⚠️": structure_count_warning
         },
-        "policy_used": policy
+        "policy_used": policy,
+        "violations": {
+            "grammar": grammar_dict,
+            "S&W": sw_dict,
+            "IEEE": ieee_dict,
+            "structure": structure_dict
+        }
     }
 
     print("🧠 Scoring Engine Called with Policy:")
     for k, v in policy.items():
         print(f"  {k}: {v}")
-
-
 
     return scoring_summary

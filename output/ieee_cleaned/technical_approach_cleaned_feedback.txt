@@ -1,5 +1,0 @@
-Sentence: “We applied a hybrid filtering algorithm to remove noise from motion artifacts.”
-– Rule: **Hyphenation Consistency and Standards**
-– Why it’s wrong: The compound modifier "hybrid filtering" precedes the noun "algorithm" and should be hyphenated to form a single conceptual unit describing the type of algorithm.
-– Suggestion: Change "hybrid filtering algorithm" to "hybrid-filtering algorithm".
-– Severity: 🟨 Style

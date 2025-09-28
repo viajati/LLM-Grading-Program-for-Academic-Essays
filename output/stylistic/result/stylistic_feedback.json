@@ -46,30 +46,12 @@
   },
   {
     "Section": "acknowledgement",
-    "Ruleset": "S&W",
-    "Sentence": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "The sentence expresses two co-ordinate ideas (reasons for thanks) using dissimilar grammatical forms: a noun phrase (\"her support\") and a gerund phrase (\"providing partial funding\"). Parallelism requires matching structures for clarity and balance.",
-    "Suggestion": "We thank Dr. Mei Lin for supporting the prototype validation and the National Science Council for providing partial funding of the hardware components."
-  },
-  {
-    "Section": "acknowledgement",
     "Ruleset": "IEEE",
     "Sentence": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
     "Rule ID": "86",
     "Rule Title": "Acknowledgment Formatting",
     "Explanation": "Acknowledgments must be written in the third person (e.g., 'The authors thank...'). Additionally, names should be cited with a first initial and last name, not the full first name.",
     "Suggestion": "Rewrite in the third person, such as: 'The authors thank Dr. M. Lin for her support...'. Per IEEE style, financial acknowledgements should be placed in the first footnote or author affiliation."
-  },
-  {
-    "Section": "background",
-    "Ruleset": "S&W",
-    "Sentence": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
-    "Rule ID": "13",
-    "Rule Title": "Omit needless words",
-    "Explanation": "The phrase 'there is a lack of' is a wordy construction that can be made more concise.",
-    "Suggestion": "However, the field lacks standardized frameworks for assessing their long-term impact in clinical settings."
   },
   {
     "Section": "background",
@@ -172,30 +154,12 @@
   },
   {
     "Section": "evaluation",
-    "Ruleset": "S&W",
-    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "This sentence lists three co-ordinate ideas, but the parenthetical descriptions do not follow a parallel grammatical structure. The descriptions contain a noun phrase ('97% heart rate detection'), a prepositional phrase ('within 1.2s'), and a verb phrase ('lasted 32 hours').",
-    "Suggestion": "To maintain parallel structure, rephrase the descriptions to follow a consistent pattern. For example: \"We evaluated accuracy (achieving 97% heart rate detection), latency (responding within 1.2s), and battery life (lasting for 32 hours).\""
-  },
-  {
-    "Section": "evaluation",
     "Ruleset": "IEEE",
     "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
     "Rule ID": "114",
     "Rule Title": "Mathematical Writing Guidelines",
     "Explanation": "The guidelines require a space between a number and its unit. The unit 's' for seconds is directly attached to the number.",
     "Suggestion": "Change '1.2s' to '1.2 s'."
-  },
-  {
-    "Section": "evaluation",
-    "Ruleset": "IEEE",
-    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
-    "Rule ID": "114",
-    "Rule Title": "Mathematical Writing Guidelines",
-    "Explanation": "The guidelines state that units accompanied by quantities should be abbreviated. The unit 'hours' should be abbreviated to 'h'.",
-    "Suggestion": "Change '32 hours' to '32 h'."
   },
   {
     "Section": "implementation",
@@ -313,15 +277,6 @@
     "Rule Title": "Omit needless words",
     "Explanation": "The phrase 'One of the main problems is' is a wordy construction. A more direct phrasing can make the sentence more concise.",
     "Suggestion": "Key problems include the inconsistency of data formats and a lack of regulatory oversight."
-  },
-  {
-    "Section": "problem_statement",
-    "Ruleset": "S&W",
-    "Sentence": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
-    "Rule ID": "13",
-    "Rule Title": "Omit needless words",
-    "Explanation": "The introductory phrase 'One of the main problems is' is a wordy construction that can be made more concise.",
-    "Suggestion": "Key problems include inconsistent data formats and a lack of regulatory oversight."
   },
   {
     "Section": "problem_statement",
@@ -504,15 +459,6 @@
     "Suggestion": "The system aims to provide real-time alerts and minimize energy usage."
   },
   {
-    "Section": "system_overview",
-    "Ruleset": "S&W",
-    "Sentence": "The system aims to provide real-time alerts while minimizing energy usage.",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "This sentence presents two co-ordinate ideas (the system's aims) in a non-parallel form: an infinitive ('to provide') and a gerund ('minimizing').",
-    "Suggestion": "To maintain parallel structure, change to: \"The system aims to provide real-time alerts and minimize energy usage.\""
-  },
-  {
     "Section": "technical_approach",
     "Ruleset": "S&W",
     "Sentence": "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
@@ -529,230 +475,5 @@
     "Rule Title": "In summaries, keep to one tense",
     "Explanation": "This paragraph, which functions as a summary, shifts from present tense ('uses') to past tense ('applied') and back to present tense ('is extended'). Summaries should maintain a single, consistent tense for clarity.",
     "Suggestion": "To maintain a consistent tense, change 'applied' to 'apply' to match the present tense used in the other sentences."
-  },
-  {
-    "Section": "technical_approach",
-    "Ruleset": "S&W",
-    "Sentence": "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "The sentence presents two functions using non-parallel structures: an infinitive phrase ('to measure pulse') and a prepositional phrase ('for activity tracking'). Co-ordinate ideas should be expressed in similar grammatical form.",
-    "Suggestion": "Revise to use parallel structures, such as: \"The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity.\""
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "He was not very often on time with his reporting of symptoms, which is a problem wearables could solve.",
-    "Rule ID": "9",
-    "Rule Title": "Make the paragraph the unit of composition: one paragraph to each topic",
-    "Explanation": "This sentence switches topics mid-paragraph. The paragraph's topic is the challenges of wearable technology (privacy, accuracy, digital divide), but this sentence abruptly introduces a benefit, breaking the paragraph's unity.",
-    "Suggestion": "Move this sentence to a paragraph discussing the benefits of wearables, or remove it if it's a tangential example."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "My first visit to the cardiologist will always be remembered by me as the day I was told about the potential of these devices.",
-    "Rule ID": "9",
-    "Rule Title": "Make the paragraph the unit of composition: one paragraph to each topic",
-    "Explanation": "This sentence introduces a personal anecdote that is not directly related to the paragraph's central topic, which is the broad, immense potential and proactive model of wearable technology in healthcare.",
-    "Suggestion": "Remove this personal anecdote to maintain the paragraph's focus on the overall benefits of the technology."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The integration of this technology into mainstream medical practice is not without its challenges, however.",
-    "Rule ID": "10",
-    "Rule Title": "As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning",
-    "Explanation": "The paragraph begins with a clear topic sentence about challenges but ends with a sentence about a benefit ('...which is a problem wearables could solve'). The ending does not conform with or reinforce the paragraph's stated topic.",
-    "Suggestion": "Ensure the final sentence of the paragraph summarizes or reinforces the idea of challenges, for example: 'These hurdles must be overcome for widespread, equitable adoption.'"
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The question as to whether this sensitive health information can be protected from unauthorized access is a major hurdle.",
-    "Rule ID": "13",
-    "Rule Title": "Omit needless words",
-    "Explanation": "The phrase 'The question as to whether' is a wordy, needless expression that can be omitted to make the sentence more concise.",
-    "Suggestion": "Whether this sensitive health information can be protected from unauthorized access is a major hurdle."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Smart wearables are poised to revolutionize the healthcare industry, and they offer unprecedented opportunities for continuous health monitoring, and they also empower patients to take a more active role in their own well-being.",
-    "Rule ID": "14",
-    "Rule Title": "Avoid a succession of loose sentences",
-    "Explanation": "This sentence strings together three distinct ideas using \"and,\" creating a loose, monotonous structure that lessens the impact of the statement.",
-    "Suggestion": "Smart wearables are poised to revolutionize the healthcare industry by offering unprecedented opportunities for continuous health monitoring and empowering patients to take a more active role in their own well-being."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "These devices, which include fitness trackers and smartwatches and even smart clothing, collect a vast amount of physiological data, and this data can be analyzed to provide valuable insights into a person's health status.",
-    "Rule ID": "14",
-    "Rule Title": "Avoid a succession of loose sentences",
-    "Explanation": "This sentence is another example of a loose construction, connecting two main clauses with \"and\" where a stronger relationship could be expressed.",
-    "Suggestion": "These devices—including fitness trackers, smartwatches, and even smart clothing—collect a vast amount of physiological data that can be analyzed for valuable insights into a person's health status."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "This proactive approach empowers individuals to make informed decisions about their diet, exercise, and how they should be sleeping.",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "The sentence violates the rule of parallelism. The list contains two nouns (\"diet,\" \"exercise\") followed by a clause (\"how they should be sleeping\"), creating an unbalanced structure.",
-    "Suggestion": "This proactive approach empowers individuals to make informed decisions about their diet, exercise, and sleep."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "A patient with hypertension, for example, can monitor their blood pressure throughout the day, which gives their doctor a much clearer picture than a single reading in the clinic, and this helps in adjusting medication.",
-    "Rule ID": "16",
-    "Rule Title": "Keep related words together",
-    "Explanation": "The relative pronoun \"which\" is meant to refer to the entire action of monitoring blood pressure, but its placement after \"day\" makes its antecedent unclear. This separation weakens the sentence.",
-    "Suggestion": "For example, by monitoring their blood pressure throughout the day, a patient with hypertension can give their doctor a much clearer picture than a single clinic reading, a practice that helps in adjusting medication."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The device tracks his heart rate and alerts him to an unusually high reading one night.",
-    "Rule ID": "17",
-    "Rule Title": "In summaries, keep to one tense",
-    "Explanation": "The summary of John's story begins in the past tense (\"started wearing\"), but this sentence improperly shifts to the present tense (\"tracks,\" \"alerts\").",
-    "Suggestion": "The device tracked his heart rate and alerted him to an unusually high reading one night."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "The doctor runs some tests and discovered an early-stage cardiac arrhythmia, which was then successfully treated.",
-    "Rule ID": "17",
-    "Rule Title": "In summaries, keep to one tense",
-    "Explanation": "This sentence mixes present tense (\"runs\") and past tense (\"discovered\") within the same clause, disrupting the narrative consistency.",
-    "Suggestion": "The doctor ran some tests and discovered an early-stage cardiac arrhythmia, which was then successfully treated."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Ensuring the accuracy and reliability of the data collected by consumer-grade devices is also a significant hurdle that needs to be overcome.",
-    "Rule ID": "18",
-    "Rule Title": "Place the emphatic words of a sentence at the end",
-    "Explanation": "The most important concept—the specific challenge of data accuracy and reliability—is placed at the beginning in a long subject phrase, weakening its impact. The end of the sentence is less forceful.",
-    "Suggestion": "Another significant hurdle to overcome is ensuring the accuracy and reliability of the data collected by consumer-grade devices."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "This ongoing monitoring is of a preventative character, helping to identify health trends before they become critical issues.",
-    "Rule ID": "35",
-    "Rule Title": "Misuse of \"Character\"",
-    "Explanation": "The phrase 'of a preventative character' is redundant; the adjective 'preventative' is sufficient on its own.",
-    "Suggestion": "This ongoing monitoring is preventative, helping to identify health trends before they become critical issues."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Many experts claim that this constant stream of data will empower both patients and doctors, leading to more personalized and proactive care.",
-    "Rule ID": "36",
-    "Rule Title": "Misuse of \"Claim\" (verb)",
-    "Explanation": "The word 'claim' is used here as a substitute for 'maintain' or 'declare.' The experts are not asserting ownership or a right, but rather stating an argument or belief.",
-    "Suggestion": "Many experts maintain that this constant stream of data will empower both patients and doctors, leading to more personalized and proactive care."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "These devices, once considered as mere gadgets for tech enthusiasts, now offer sophisticated health monitoring capabilities.",
-    "Rule ID": "39",
-    "Rule Title": "Misuse of \"Consider\"",
-    "Explanation": "The word 'consider' should not be followed by 'as' when it means 'believe to be'.",
-    "Suggestion": "These devices, once considered mere gadgets for tech enthusiasts, now offer sophisticated health monitoring capabilities."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Finally, many people consider these wearables as essential tools for managing their well-being.",
-    "Rule ID": "39",
-    "Rule Title": "Misuse of \"Consider\"",
-    "Explanation": "The word 'consider' should not be followed by 'as' when it means 'believe to be'.",
-    "Suggestion": "Finally, many people consider these wearables essential tools for managing their well-being."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "They provide a dependable stream of data on vital signs like heart rate, sleep patterns, and physical activity.",
-    "Rule ID": "40",
-    "Rule Title": "Misuse of \"Dependable\"",
-    "Explanation": "The rule advises against using 'dependable' as a needless substitute when a more direct word like 'reliable' or 'trustworthy' is available.",
-    "Suggestion": "They provide a reliable stream of data on vital signs like heart rate, sleep patterns, and physical activity."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "One of the most significant shifts in modern medicine is the transition from reactive to proactive healthcare, a change largely driven by technological innovation.",
-    "Rule ID": "60",
-    "Rule Title": "Misuse of \"One of the most\"",
-    "Explanation": "The rule recommends avoiding this overused and weak opening for essays or paragraphs.",
-    "Suggestion": "A significant shift in modern medicine is the transition from reactive to proactive healthcare, driven largely by technological innovation."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "He stated that regulations are struggling to keep pace with technological advancements.",
-    "Rule ID": "67",
-    "Rule Title": "Misuse of \"State\"",
-    "Explanation": "The rule advises restricting 'state' to formal or full expressions, not as a mere substitute for 'say' or 'remark.'",
-    "Suggestion": "He said that regulations are struggling to keep pace with technological advancements."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Everybody must be concerned about the privacy and security of their health data.",
-    "Rule ID": "71",
-    "Rule Title": "Misuse of \"They\"",
-    "Explanation": "The singular antecedent 'Everybody' is incorrectly paired with the plural pronoun 'their.'",
-    "Suggestion": "Everybody must be concerned about the privacy and security of his or her health data."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "From a clinical viewpoint, this constant stream of data offers an unprecedented opportunity to move from reactive to proactive healthcare.",
-    "Rule ID": "73",
-    "Rule Title": "Misuse of \"Viewpoint\"",
-    "Explanation": "The rule states a preference for 'point of view' over 'viewpoint' when referring to a perspective.",
-    "Suggestion": "From a clinical point of view, this constant stream of data offers an unprecedented opportunity to move from reactive to proactive healthcare."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "From my viewpoint, the ethical implications of data privacy and security must be carefully addressed to ensure patient trust.",
-    "Rule ID": "73",
-    "Rule Title": "Misuse of \"Viewpoint\"",
-    "Explanation": "The term 'viewpoint' is used here to mean 'opinion.' The rule advises using a more direct term like 'opinion' in such cases.",
-    "Suggestion": "In my opinion, the ethical implications of data privacy and security must be carefully addressed to ensure patient trust."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "This engagement is a worth while step towards preventative care.",
-    "Rule ID": "76",
-    "Rule Title": "Misuse of \"Worth while\"",
-    "Explanation": "The rule advises against using 'worth while' as an adjective before a noun, as it is often a vague term of approval.",
-    "Suggestion": "This engagement is a valuable step towards preventative care."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "Once a week, the patient would upload their data for review, creating a seamless feedback loop.",
-    "Rule ID": "77",
-    "Rule Title": "Misuse of \"Would\"",
-    "Explanation": "For repeated or habitual actions, the rule suggests that the simple past tense is often more emphatic and direct than using 'would.'",
-    "Suggestion": "Once a week, the patient uploaded their data for review, creating a seamless feedback loop."
-  },
-  {
-    "Section": "title",
-    "Ruleset": "S&W",
-    "Sentence": "He said we would see more of this integration in the coming years.",
-    "Rule ID": "77",
-    "Rule Title": "Misuse of \"Would\"",
-    "Explanation": "After a past-tense verb like 'said,' the rule states that the auxiliary verb for a future event should be 'should,' not 'would.'",
-    "Suggestion": "He said we should see more of this integration in the coming years."
   }
 ]

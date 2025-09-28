@@ -120,7 +120,7 @@ async def analyze_essay(request: EssayRequest):
 
     # Load local files (same as before)
     essay_path = os.path.join("..", "essay", "student_essay.txt")
-    grammar_and_stylistic_path = os.path.join("sentence_feedback.json")
+    grammar_and_stylistic_path = os.path.join("..","output","combined","combined_feedback.json")
     section_path = "section_feedback.json"
 
     try:

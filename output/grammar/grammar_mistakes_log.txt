@@ -2,70 +2,100 @@ Paragraph: 1
 Sentence: 1
 Original: Smart wearable devices has become increasingly prevalent in modern society.
 Corrected: Smart wearable devices have become increasingly prevalent in modern society.
-Issue: Subject-verb agreement error ("devices" is plural, requires "have")
+Issue: Subject-verb agreement: The plural subject 'devices' requires the plural verb 'have'.
+
+Paragraph: 1
+Sentence: 2
+Original: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.
+Corrected: This paper explores their impact on healthcare, focusing on monitoring, early diagnosis, and data-driven treatment.
+Issue: Punctuation: A serial comma is needed before 'and' in a list of three or more items.
 
 Paragraph: 1
 Sentence: 3
 Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
-Corrected: The results show promising outcomes, but challenges remain, such as data privacy and energy efficiency.
-Issue: Subject-verb agreement errors ("results" is plural, requires "show"; "challenges" is plural, requires "remain")
+Corrected: The results show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+Issue: Subject-verb agreement: The context implies multiple outcomes, so the plural subject 'results' should be used with the plural verb 'show'.
+
+Paragraph: 1
+Sentence: 3
+Original: The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.
+Corrected: The results show promising outcomes, but challenges also remain, such as data privacy and energy efficiency.
+Issue: Subject-verb agreement: The plural subject 'challenges' requires the plural verb 'remain'.
 
 Paragraph: 2
 Sentence: 2
 Original: These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.
 Corrected: These devices, which include smartwatches and fitness trackers, offer continuous monitoring capabilities that are useful for both patients and clinicians.
-Issue: Subject-verb agreement error ("devices" is plural, requires "offer")
+Issue: Subject-verb agreement: The plural subject 'devices' requires the plural verb 'offer'.
+
+Paragraph: 2
+Sentence: 5
+Original: The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.
+Corrected: The paper will first cover background information, then propose evaluation metrics, and finally discuss future opportunities.
+Issue: Parallel structure: The verbs in the list should be in the same form ('cover', 'propose', 'discuss').
 
 Paragraph: 3
 Sentence: 2
 Original: Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.
 Corrected: Prior studies have shown that such devices can reliably detect heart rate irregularities and sleep disorders.
-Issue: Subject-verb agreement error ("studies" is plural, requires "have")
+Issue: Subject-verb agreement: The plural subject 'studies' requires the plural verb 'have'.
+
+Paragraph: 3
+Sentence: 3
+Original: However, there is a lack of standardized frameworks for assessing their long term impact in clinical settings.
+Corrected: However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.
+Issue: Punctuation: A hyphen is needed for the compound adjective 'long-term' when it precedes a noun.
+
+Paragraph: 4
+Sentence: 1
+Original: Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.
+Corrected: Despite rapid adoption, many healthcare systems do not fully integrate wearable data.
+Issue: Style: Contractions like 'don't' should be avoided in formal academic writing.
 
 Paragraph: 5
-Sentence: 1
+Sentence: 3
 Original: The system aim to provide real-time alerts while minimizing energy usage.
 Corrected: The system aims to provide real-time alerts while minimizing energy usage.
-Issue: Subject-verb agreement error ("system" is singular, requires "aims")
+Issue: Subject-verb agreement: The singular subject 'system' requires the singular verb 'aims'.
 
 Paragraph: 6
 Sentence: 1
 Original: The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
 Corrected: The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.
-Issue: Subject-verb agreement error ("device" is singular, requires "uses")
+Issue: Subject-verb agreement: The singular subject 'device' requires the singular verb 'uses'.
 
 Paragraph: 7
 Sentence: 3
 Original: Data was collected for a 24-hour period and uploaded to our cloud platform.
 Corrected: Data were collected for a 24-hour period and uploaded to our cloud platform.
-Issue: Subject-verb agreement error ("data" is plural, requires "were")
+Issue: Subject-verb agreement: For consistency with its use elsewhere in the text and in formal writing, the plural noun 'data' requires the plural verb 'were'.
 
 Paragraph: 8
-Sentence: 3
-Original: Many reported high satisfaction but some complained about strap discomfort.
-Corrected: Many reported high satisfaction, but some complained about strap discomfort.
-Issue: Missing comma before coordinating conjunction "but".
+Sentence: 1
+Original: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).
+Corrected: We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2 s), and battery life (lasted 32 hours).
+Issue: Punctuation: A space is required between a number and its unit of measurement.
 
 Paragraph: 9
 Sentence: 2
-Original: Moreover, data transmission might be unstable in areas with interference.
-Corrected: Moreover, data transmission might be unstable in areas with interference.
-Issue: None (included for consistency with other paragraphs)
+Original: The device lacks capability for ECG-level diagnostics.
+Corrected: The device lacks the capability for ECG-level diagnostics.
+Issue: Grammar: The definite article 'the' is needed before 'capability' for grammatical correctness.
 
 Paragraph: 10
 Sentence: 1
 Original: Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.
 Corrected: Wearable technologies are transforming healthcare by enabling real-time monitoring and proactive intervention.
-Issue: Subject-verb agreement error ("technologies" is plural, requires "are")
+Issue: Subject-verb agreement: The plural subject 'technologies' requires the plural verb 'are'.
 
 Paragraph: 10
 Sentence: 2
 Original: However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.
 Corrected: However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
-Issue: Subject-verb agreement error ("issues" is plural, requires "need")
+Issue: Subject-verb agreement: The plural subject 'issues' requires the plural verb 'need'.
 
 Paragraph: 11
-Sentence: 1
-Original: We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.
-Corrected: We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.
-Issue: Unnecessary comma before coordinating conjunction "and" in a compound predicate.
+Sentence: N/A (Heading)
+Original: X. Acknowledgement
+Corrected: X. Acknowledgments
+Issue: Spelling/Convention: The standard heading for this section is the plural form 'Acknowledgments'.

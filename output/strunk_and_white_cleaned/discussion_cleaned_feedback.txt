@@ -1,9 +1,0 @@
-## Strunk & White Feedback — Discussion
-
-Sentence: “Future work should include cellular fallback or mesh networking options. Moreover, data transmission might be unstable in areas with interference. Although the framework performs well, some limitations exist. The device lacks the capability for ECG-level diagnostics.”
-– Rule: **As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning**
-– Why it’s wrong: The paragraph begins by discussing "future work," but the subsequent sentences immediately shift to discussing "current limitations" and "challenges" of the existing framework. The initial sentence does not effectively serve as a topic sentence for the entire paragraph's content, and the paragraph does not conclude in a manner that conforms to its opening statement about future directions. This creates a disjointed flow and violates the principle of paragraph unity.
-– Suggestion: Separate the distinct ideas into their own paragraphs, each with a clear topic sentence. For example:
-"Future work should include cellular fallback or mesh networking options."
-"Although the framework performs well, some limitations exist. Data transmission might be unstable in areas with interference. The device lacks the capability for ECG-level diagnostics."
-– Severity: 🟨 Style

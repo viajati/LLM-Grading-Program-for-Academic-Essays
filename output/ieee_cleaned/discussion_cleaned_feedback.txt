@@ -1,5 +1,0 @@
-Sentence: “VIII. Discussion”
-– Rule: **Text Section Headings**
-– Why it’s wrong: Primary headings (like 'VIII. Discussion') should be in all capital letters, as per IEEE style guidelines (e.g., 'I. INTRODUCTION'). The current heading 'Discussion' is not in all caps.
-– Suggestion: Change 'Discussion' to 'DISCUSSION'.
-– Severity: 🟨 Style
