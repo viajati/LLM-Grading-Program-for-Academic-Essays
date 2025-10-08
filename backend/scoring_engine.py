@@ -5,8 +5,8 @@ from collections import defaultdict, Counter
 
 def calculate_score(policy, 
                     grammar_log_path="../output/grammar/grammar_mistakes_log.txt",
-                    stylistic_path="../output/stylistic/aligned/stylistic_feedback_original.json",
-                    structure_path="../output/paper_structure/result/essay1_whitesides.json"):
+                    stylistic_path="../output/stylistic/result/stylistic_feedback.json",
+                    structure_path="../output/paper_structure/result/structure_whitesides.json"):
 
     # === Load files ===
     with open(grammar_log_path, "r", encoding="utf-8") as f:
@@ -21,7 +21,7 @@ def calculate_score(policy,
         if lines[-1].strip().startswith("```"): lines = lines[:-1]
         structure_data = json.loads("".join(lines))
 
-    # === Parse grammar log into dict ===
+    # === Parse grammar log ===
     grammar_dict = defaultdict(list)
     grammar_blocks = grammar_log.split("Paragraph:")
     for block in grammar_blocks:
@@ -34,7 +34,7 @@ def calculate_score(policy,
             grammar_dict[original].append(formatted)
     grammar_count = sum(len(v) for v in grammar_dict.values())
 
-    # === Parse stylistic feedback JSON ===
+    # === Parse stylistic feedback ===
     sw_dict = defaultdict(list)
     ieee_dict = defaultdict(list)
     for entry in stylistic_data:
@@ -56,10 +56,9 @@ def calculate_score(policy,
     sw_count = sum(len(v) for v in sw_dict.values())
     ieee_count = sum(len(v) for v in ieee_dict.values())
 
-    # === Parse Whitesides structure JSON ===
+    # === Parse Whitesides structure feedback ===
     structure_dict = defaultdict(list)
     status_counter = Counter()
-
     for section_name, section_data in structure_data.items():
         for rule in section_data.get("rules", []):
             status = rule.get("status", "Unknown")
@@ -86,6 +85,29 @@ def calculate_score(policy,
 
     total_deduction = grammar_penalty + sw_penalty + ieee_penalty + structure_penalty
     final_score = max(0, policy["base_score"] - total_deduction)
+
+    # === 🧠 Debug printing section ===
+    print("\n========== DEBUG COUNTS ==========")
+    print(f"Grammar issues: {grammar_count}")
+    for i, (sent, issues) in enumerate(grammar_dict.items()):
+        print(f"  {i+1}. {sent[:80]}... ({len(issues)} issues)")
+    print()
+
+    print(f"Strunk & White issues: {sw_count}")
+    for i, (sent, issues) in enumerate(sw_dict.items()):
+        print(f"  {i+1}. {sent[:80]}... ({len(issues)} issues)")
+    print()
+
+    print(f"IEEE issues: {ieee_count}")
+    for i, (sent, issues) in enumerate(ieee_dict.items()):
+        print(f"  {i+1}. {sent[:80]}... ({len(issues)} issues)")
+    print()
+
+    print(f"Structure ❌ count: {structure_count_critical}")
+    print(f"Structure ⚠️ count: {structure_count_warning}")
+    for sec, issues in structure_dict.items():
+        print(f"  Section: {sec} ({len(issues)} issues)")
+    print("==================================\n")
 
     # === Format result ===
     scoring_summary = {
@@ -116,5 +138,9 @@ def calculate_score(policy,
     print("🧠 Scoring Engine Called with Policy:")
     for k, v in policy.items():
         print(f"  {k}: {v}")
+
+    print(f"\n✅ Final Score: {scoring_summary['final_score']}")
+    print(f"   Total Deductions: {scoring_summary['total_deductions']}")
+    print("==================================\n")
 
     return scoring_summary

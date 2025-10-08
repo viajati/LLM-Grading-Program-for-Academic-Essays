@@ -1,102 +1,90 @@
 {
-  "essay_1": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/yddx8oefgr8b",
+  "essay1": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/n3p96rzbb2le",
     "mime": "text/plain"
   },
   "corrected_essay1": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/irzwnyo0f63r",
-    "mime": "text/plain"
-  },
-  "corrected_essay12": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/dqydqt4j7d5u",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/cv7o0yl55w03",
     "mime": "text/plain"
   },
   "essay1_abstract": {
     "file": "output/paper_structure/abstract.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/di6ow1iiowcb",
-    "mime": "text/plain"
-  },
-  "essay1_acknowledgement": {
-    "file": "output/paper_structure/acknowledgement.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/d60nocl6dsth",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/2k5nz6q9deli",
     "mime": "text/plain"
   },
   "essay1_background": {
     "file": "output/paper_structure/background.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/2kdszk53ftw6",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/up4e6dby5knn",
     "mime": "text/plain"
   },
   "essay1_conclusions": {
     "file": "output/paper_structure/conclusions.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/nvyhbb6s54d1",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/56h95kg6sox9",
     "mime": "text/plain"
   },
   "essay1_discussion": {
     "file": "output/paper_structure/discussion.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/bl8vvn7r9qzf",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/zbk6qsw41anz",
     "mime": "text/plain"
   },
   "essay1_evaluation": {
     "file": "output/paper_structure/evaluation.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/5onwrwtze357",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/4f4atoh390rv",
     "mime": "text/plain"
   },
   "essay1_implementation": {
     "file": "output/paper_structure/implementation.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/eq70cc1ewq8r",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/0cjtjw6fg96w",
     "mime": "text/plain"
   },
   "essay1_introduction": {
     "file": "output/paper_structure/introduction.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/7ww4x83xmrap",
-    "mime": "text/plain"
-  },
-  "essay1_paper_structure_analysis": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/5n2k1kg9j17o",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/warii3oxcjpd",
     "mime": "text/plain"
   },
   "essay1_problem_formulation": {
     "file": "output/paper_structure/problem_formulation.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/k0h00oext73m",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/kh2jiti77rfn",
     "mime": "text/plain"
   },
   "essay1_problem_statement": {
     "file": "output/paper_structure/problem_statement.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ua21su80ko47",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/a3un7snbw8se",
     "mime": "text/plain"
   },
   "essay1_references": {
     "file": "output/paper_structure/references.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/e2ygod3vvzsk",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/duypeeuyeco6",
     "mime": "text/plain"
   },
   "essay1_related_work": {
     "file": "output/paper_structure/related_work.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/wggckzpugm26",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/52y310l4s86p",
     "mime": "text/plain"
   },
   "essay1_system_overview": {
     "file": "output/paper_structure/system_overview.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/k945x7sas0x3",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/bwfwqi2yqwu8",
     "mime": "text/plain"
   },
   "essay1_technical_approach": {
     "file": "output/paper_structure/technical_approach.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/bq6mr3dy8av6",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/kej2wlcige7l",
     "mime": "text/plain"
   },
   "essay1_title": {
     "file": "output/paper_structure/title.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/l4vn5csbfifb",
-    "mime": "text/plain"
-  },
-  "corrected_essay13": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/op8jmgz169n5",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/1j32a01b9m8h",
     "mime": "text/plain"
   },
   "essay1_whitesides_academic_paper_structure": {
     "file": "output/paper_structure/whitesides_academic_paper_structure.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ph9rq263alxc",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/gi04fjqvtm8f",
+    "mime": "text/plain"
+  },
+  "essay1_acknowledgment": {
+    "file": "output/paper_structure/acknowledgment.txt",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/lymit0944cem",
     "mime": "text/plain"
   }
 }

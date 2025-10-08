@@ -29,11 +29,11 @@ interface SectionFeedback {
   expanded: boolean;
   rules: {
     rule: string;
-    status: string;
-    statusIcon: string;
+    status: '✅' | '⚠️' | '❌';   // emoji status only
     explanation: string;
   }[];
 }
+
 
 const markdownComponents: Components = {
   strong: (props: React.HTMLAttributes<HTMLElement>) => (
@@ -60,6 +60,10 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [overallSummary, setOverallSummary] = useState<string>("")
+  const [lastUpdated, setLastUpdated] = useState<string>("")
+  const [showScoreDetails, setShowScoreDetails] = useState<boolean>(false)
+  const [liveCounts, setLiveCounts] = useState<{ grammar: number; sw: number; ieee: number; structureCritical: number; structureWarning: number }>({ grammar: 0, sw: 0, ieee: 0, structureCritical: 0, structureWarning: 0 })
+  const [liveDeductions, setLiveDeductions] = useState<{ grammar: number; sw: number; ieee: number; structure: number; total: number }>({ grammar: 0, sw: 0, ieee: 0, structure: 0, total: 0 })
 
   type Policy = Record<'grammar' | 'sw' | 'ieee' | 'structureCritical' | 'structureWarning', number>;
 
@@ -81,6 +85,23 @@ function loadPolicy(): Policy | null {
   return null;
 }
 
+  
+  // 🔑 helper to normalize backend JSON (object) → array
+  function normalizeSectionFeedback(raw: any): SectionFeedback[] {
+    if (!raw || typeof raw !== 'object') return [];
+    return Object.entries(raw).map(([title, section]: [string, any], idx) => ({
+      id: `sec-${idx}`,
+      title,
+      expanded: false,
+      rules: Array.isArray(section.rules)
+        ? section.rules.map((r: any) => ({
+            rule: r.rule,
+            status: r.status as '✅' | '⚠️' | '❌',
+            explanation: r.explanation
+          }))
+        : []
+    }));
+  }
 
   useEffect(() => {
   if (!essayData) {
@@ -122,22 +143,25 @@ function loadPolicy(): Policy | null {
 
       setEssayContent(data.content);
       setGrammarIssues(data.grammarIssues);
-      setSectionFeedback(data.sectionFeedback);
-      setBaseScore(data.scoringSummary?.final_score || 100);
-      setOverallScore(data.scoringSummary?.final_score || 100);
+      setSectionFeedback(normalizeSectionFeedback(data.sectionFeedback));
+      // Use backend base score (typically 100) for recalculation baseline
+      setBaseScore((data.scoringSummary?.policy_used?.base_score as number) || 100);
+      // Initialize display with backend-calculated final score
+      setOverallScore((data.scoringSummary?.final_score as number) || 100);
       setOverallSummary(data.overallSummary || "")
 
 
-      // history save (unchanged)
-      if (user) {
-        const allHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
-        const userHistory = allHistory[user.email] || [];
+      // history save (guard email is non-null string)
+      if (user && typeof user.email === 'string' && user.email) {
+        const allHistory: Record<string, any[]> = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+        const emailKey = user.email as string;
+        const userHistory = Array.isArray(allHistory[emailKey]) ? allHistory[emailKey] : [];
         const newEntry = {
           essayTitle: essayData.file.name,
           date: new Date().toISOString().slice(0, 10),
           markdownSummary: data.scoringSummary?.mistake_summary_markdown || 'No summary.'
         };
-        allHistory[user.email] = [newEntry, ...userHistory];
+        allHistory[emailKey] = [newEntry, ...userHistory];
         localStorage.setItem(HISTORY_KEY, JSON.stringify(allHistory));
       }
     } catch (err) {
@@ -147,6 +171,11 @@ function loadPolicy(): Policy | null {
   })();
 }, [essayData, navigate, user]);
 
+
+  // Debug: confirm page code is the latest
+  useEffect(() => {
+    console.log('[ResultsPage] mounted - debug badge should be visible');
+  }, []);
 
 
   const handleIssueHover = (issue: GrammarIssue, event: React.MouseEvent) => {
@@ -166,30 +195,85 @@ function loadPolicy(): Policy | null {
     setHoveredIssue(null);
   };
 
-  // Example policy structure
-  // {
-  //   weights: { grammar: 0.3, sw: 0.2, ieee: 0.2, structure: 0.3 },
-  //   penalties: { critical: 10, major: 5, minor: 2 }
-  // }
+  // Recalculate score based on remaining issues using the same logic as backend
   function recalculateScoreFromBase(issues: GrammarIssue[], policy: any, baseScore: number) {
-    if (!policy || !policy.weights || !policy.penalties) {
+    if (!policy) {
       setOverallScore(baseScore);
       return;
     }
-    let deduction = 0;
+
+    // Count remaining issues by category (same as backend logic)
+    let grammarCount = 0;
+    let swCount = 0;
+    let ieeeCount = 0;
+    let structureCriticalCount = 0;
+    let structureWarningCount = 0;
+
+    // Count grammar and stylistic issues from remaining (non-removed) issues
     issues.forEach(issue => {
-      if (issue.removed) {
-        const weight = policy.weights[issue.category] || 0;
-        const penalty = policy.penalties[issue.severity] || 0;
-        deduction += weight * penalty;
+      if (!issue.removed) {
+        if (issue.grammar && issue.grammar.length > 0) {
+          grammarCount += issue.grammar.length;
+        }
+        if (issue["S&W"] && issue["S&W"].length > 0) {
+          swCount += issue["S&W"].length;
+        }
+        if (issue.IEEE && issue.IEEE.length > 0) {
+          ieeeCount += issue.IEEE.length;
+        }
       }
     });
-    const newScore = Math.max(0, baseScore - deduction);
-    console.log('Base Score:', baseScore, 'Deduction:', deduction, 'New Score:', newScore);
-    setOverallScore(newScore);
+
+    // Count structure issues from section feedback
+    sectionFeedback.forEach(section => {
+      section.rules.forEach(rule => {
+        if (rule.status === '❌') {
+          structureCriticalCount++;
+        } else if (rule.status === '⚠️') {
+          structureWarningCount++;
+        }
+      });
+    });
+
+    // Apply deductions using the same policy structure as backend
+    // The policy comes from localStorage with keys: grammar, sw, ieee, structureCritical, structureWarning
+    const grammarDeduction = Math.min(grammarCount * policy.grammar, 15);
+    const swDeduction = Math.min(swCount * policy.sw, 20);
+    const ieeeDeduction = Math.min(ieeeCount * policy.ieee, 10);
+    const structureDeduction = Math.min(
+      structureCriticalCount * policy.structureCritical + 
+      structureWarningCount * policy.structureWarning,
+      20
+    );
+
+    const totalDeduction = grammarDeduction + swDeduction + ieeeDeduction + structureDeduction;
+    const newScore = Math.max(0, baseScore - totalDeduction);
+    
+    console.log('Score Recalculation:', {
+      baseScore,
+      counts: { grammar: grammarCount, sw: swCount, ieee: ieeeCount, structureCritical: structureCriticalCount, structureWarning: structureWarningCount },
+      deductions: { grammar: grammarDeduction, sw: swDeduction, ieee: ieeeDeduction, structure: structureDeduction },
+      totalDeduction,
+      newScore
+    });
+    
+    const rounded = Math.round(newScore * 10) / 10;
+    setOverallScore(rounded); // Round to 1 decimal place like backend
+    setLastUpdated(new Date().toLocaleTimeString());
+    setLiveCounts({ grammar: grammarCount, sw: swCount, ieee: ieeeCount, structureCritical: structureCriticalCount, structureWarning: structureWarningCount });
+    setLiveDeductions({ grammar: Number(grammarDeduction.toFixed(1)), sw: Number(swDeduction.toFixed(1)), ieee: Number(ieeeDeduction.toFixed(1)), structure: Number(structureDeduction.toFixed(1)), total: Number(totalDeduction.toFixed(1)) });
+    console.log(`Current score: ${Math.round(newScore * 10) / 10}%`);
   }
 
+  // Auto-recalculate when issues/sections/policy/baseScore change
+  useEffect(() => {
+    if (!policy) return;
+    console.log('[Auto] Recalculating score due to state change');
+    recalculateScoreFromBase(grammarIssues, policy, baseScore);
+  }, [grammarIssues, sectionFeedback, policy, baseScore]);
+
   const removeIssue = (issueId: string) => {
+    console.log('[UI] Remove issue clicked:', { issueId });
     setGrammarIssues(prev => {
       const updated = prev.map(issue =>
         issue.id === issueId ? { ...issue, removed: true } : issue
@@ -202,6 +286,7 @@ function loadPolicy(): Policy | null {
   };
 
   const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
+    console.log('[UI] Remove suggestion clicked:', { issueId, type, idx });
     setGrammarIssues(prev => {
       const updated = prev.map(issue => {
         if (issue.id !== issueId) return issue;
@@ -234,6 +319,22 @@ function loadPolicy(): Policy | null {
           : section
       )
     );
+  };
+
+  const removeStructureRule = (sectionId: string, ruleIndex: number) => {
+    console.log('[UI] Remove structure rule clicked:', { sectionId, ruleIndex });
+    setSectionFeedback(prev => {
+      const updated = prev.map(section => {
+        if (section.id !== sectionId) return section;
+        const updatedRules = [...section.rules];
+        updatedRules.splice(ruleIndex, 1);
+        return { ...section, rules: updatedRules };
+      });
+      
+      // Recalculate score after structure change
+      recalculateScoreFromBase(grammarIssues, policy, baseScore);
+      return updated;
+    });
   };
 
   const renderHighlightedText = () => {
@@ -438,6 +539,16 @@ function loadPolicy(): Policy | null {
             }}>
               Essay Analysis Results
             </h1>
+            {/* Debug badge to verify updated UI is loaded */}
+            <div style={{
+              textAlign: 'center',
+              marginTop: '-20px',
+              marginBottom: '20px',
+              color: '#9e9e9e',
+              fontSize: 12
+            }}>
+              DEBUG: Results page updated build is active
+            </div>
 
             <div style={{
               display: 'flex',
@@ -601,23 +712,60 @@ function loadPolicy(): Policy | null {
                                 flexDirection: 'column',
                                 gap: '15px'
                               }}>
-                                {section.rules.map((rule, index) => (
+                                {section.rules.map((rule, index) => {
+                                let borderColor = '#ff6b6b'; // ❌ red default
+                                if (rule.status === '✅') borderColor = '#4CAF50';
+                                else if (rule.status === '⚠️') borderColor = '#ffc107';
+
+                                let statusLabel =
+                                  rule.status === '✅' ? 'Followed' :
+                                  rule.status === '⚠️' ? 'Partially Followed' :
+                                  'Not Followed';
+
+                                return (
                                   <div key={index} style={{
                                     padding: '15px',
                                     borderRadius: '8px',
                                     background: 'rgba(255, 255, 255, 0.04)',
-                                    borderLeft: `4px solid ${rule.status === 'Followed' ? '#4CAF50' :
-                                      rule.status === 'Partially Followed' ? '#ffc107' : '#ff6b6b'
-                                      }`
+                                    borderLeft: `4px solid ${borderColor}`,
+                                    position: 'relative'
                                   }}>
                                     <div style={{ fontWeight: 'bold', color: '#ffd166', marginBottom: '6px' }}>
-                                      {rule.statusIcon} {rule.rule}
+                                      {rule.status} {statusLabel}: {rule.rule}
                                     </div>
                                     <ReactMarkdown components={markdownComponents}>
                                       {rule.explanation}
                                     </ReactMarkdown>
+                                    {(rule.status === '❌' || rule.status === '⚠️') && (
+                                      <button
+                                        onClick={() => removeStructureRule(section.id, index)}
+                                        style={{
+                                          position: 'absolute',
+                                          top: '10px',
+                                          right: '10px',
+                                          background: rule.status === '❌' ? '#ff6b6b' : '#ffc107',
+                                          border: 'none',
+                                          borderRadius: '4px',
+                                          color: 'white',
+                                          padding: '4px 8px',
+                                          fontSize: '11px',
+                                          cursor: 'pointer',
+                                          transition: 'background 0.3s ease'
+                                        }}
+                                        onMouseEnter={(e) => {
+                                          e.currentTarget.style.background = rule.status === '❌' ? '#ff5252' : '#ffb300';
+                                        }}
+                                        onMouseLeave={(e) => {
+                                          e.currentTarget.style.background = rule.status === '❌' ? '#ff6b6b' : '#ffc107';
+                                        }}
+                                      >
+                                        Remove
+                                      </button>
+                                    )}
                                   </div>
-                                ))}
+                                );
+                              })}
+
                               </div>
                             )}
                           </div>
@@ -677,6 +825,25 @@ function loadPolicy(): Policy | null {
                       overallScore >= 80 ? 'Good' :
                         overallScore >= 70 ? 'Satisfactory' : 'Needs Improvement'}
                   </p>
+                  {/* Small debug/visibility aid */}
+                  <div style={{ marginTop: 8, fontSize: 12, color: '#9e9e9e' }}>
+                    {lastUpdated ? `Last updated: ${lastUpdated}` : 'Waiting for interaction…'}
+                  </div>
+                  <button
+                    onClick={() => recalculateScoreFromBase(grammarIssues, policy, baseScore)}
+                    style={{
+                      marginTop: 10,
+                      fontSize: 12,
+                      padding: '6px 10px',
+                      background: 'rgba(255, 255, 255, 0.08)',
+                      border: '1px solid rgba(255, 255, 255, 0.15)',
+                      borderRadius: 6,
+                      color: '#fff',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Recalculate now
+                  </button>
                 </div>
 
                 {/* Overall Feedback Card */}
@@ -696,6 +863,48 @@ function loadPolicy(): Policy | null {
                     {overallSummary || 
                       "Your essay demonstrates strong analytical skills and clear organization. The arguments are well-developed and supported with relevant examples. Focus on improving sentence variety and ensuring consistent verb tense throughout."}
                   </p>
+                </div>
+
+                {/* Score Details Panel */}
+                <div style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '12px',
+                  padding: '16px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <h3 style={{ margin: 0, color: '#fff', fontSize: 16 }}>Score Details</h3>
+                    <button
+                      onClick={() => setShowScoreDetails(v => !v)}
+                      style={{
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.15)',
+                        borderRadius: 6,
+                        color: '#fff',
+                        padding: '6px 10px',
+                        fontSize: 12,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {showScoreDetails ? 'Hide' : 'Show'}
+                    </button>
+                  </div>
+                  {showScoreDetails && (
+                    <div style={{ marginTop: 12, color: '#e0e0e0', fontSize: 14 }}>
+                      <div style={{ marginBottom: 8 }}><strong style={{ color: '#ffd166' }}>Counts</strong></div>
+                      <div>Grammar: {liveCounts.grammar}</div>
+                      <div>Strunk & White: {liveCounts.sw}</div>
+                      <div>IEEE: {liveCounts.ieee}</div>
+                      <div>Structure ❌: {liveCounts.structureCritical}</div>
+                      <div>Structure ⚠️: {liveCounts.structureWarning}</div>
+                      <div style={{ margin: '12px 0 8px' }}><strong style={{ color: '#ffd166' }}>Deductions</strong></div>
+                      <div>Grammar: {liveDeductions.grammar}</div>
+                      <div>Strunk & White: {liveDeductions.sw}</div>
+                      <div>IEEE: {liveDeductions.ieee}</div>
+                      <div>Structure: {liveDeductions.structure}</div>
+                      <div style={{ marginTop: 8 }}>Total deductions: <strong>{liveDeductions.total}</strong></div>
+                    </div>
+                  )}
                 </div>
 
 

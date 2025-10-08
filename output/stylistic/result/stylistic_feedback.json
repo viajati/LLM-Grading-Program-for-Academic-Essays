@@ -119,29 +119,20 @@
   {
     "Section": "evaluation",
     "Ruleset": "S&W",
-    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
-    "Rule ID": "15",
-    "Rule Title": "Express co-ordinate ideas in similar form",
-    "Explanation": "The parenthetical phrases describing the coordinate ideas (accuracy, latency, battery life) do not use a similar grammatical form. The structures are a noun phrase, a prepositional phrase, and a verb phrase, respectively.",
-    "Suggestion": "To create parallel structure, rephrase the descriptions consistently, for example: \"We evaluated accuracy (97% detection), latency (a 1.2s delay), and battery life (a 32-hour duration).\""
-  },
-  {
-    "Section": "evaluation",
-    "Ruleset": "S&W",
-    "Sentence": "Our results demonstrate feasibility for short-term health monitoring.",
-    "Rule ID": "17",
-    "Rule Title": "In summaries, keep to one tense",
-    "Explanation": "This sentence shifts to the present tense (\"demonstrate\") while the preceding sentences summarizing the evaluation are in the past tense (\"evaluated,\" \"was collected,\" \"reported\"). Summaries should maintain a consistent tense.",
-    "Suggestion": "Our results demonstrated feasibility for short-term health monitoring."
-  },
-  {
-    "Section": "evaluation",
-    "Ruleset": "S&W",
     "Sentence": "User feedback was collected through questionnaires.",
     "Rule ID": "9",
     "Rule Title": "Make the paragraph the unit of composition: one paragraph to each topic",
     "Explanation": "This paragraph combines two distinct topics: quantitative performance metrics (accuracy, latency, battery life) and qualitative user feedback. Introducing user feedback here shifts the focus mid-paragraph.",
     "Suggestion": "To give each topic proper focus, consider splitting the content. One paragraph could cover the quantitative results, and a second could be dedicated to user feedback."
+  },
+  {
+    "Section": "evaluation",
+    "Ruleset": "S&W",
+    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "Rule ID": "15",
+    "Rule Title": "Express co-ordinate ideas in similar form",
+    "Explanation": "The parenthetical phrases describing the coordinate ideas (accuracy, latency, battery life) do not use a similar grammatical form. The structures are a noun phrase, a prepositional phrase, and a verb phrase, respectively.",
+    "Suggestion": "To create parallel structure, rephrase the descriptions consistently, for example: \"We evaluated accuracy (97% detection), latency (a 1.2s delay), and battery life (a 32-hour duration).\""
   },
   {
     "Section": "evaluation",
@@ -160,6 +151,15 @@
     "Rule Title": "Mathematical Writing Guidelines",
     "Explanation": "The guidelines require a space between a number and its unit. The unit 's' for seconds is directly attached to the number.",
     "Suggestion": "Change '1.2s' to '1.2 s'."
+  },
+  {
+    "Section": "evaluation",
+    "Ruleset": "S&W",
+    "Sentence": "Our results demonstrate feasibility for short-term health monitoring.",
+    "Rule ID": "17",
+    "Rule Title": "In summaries, keep to one tense",
+    "Explanation": "This sentence shifts to the present tense (\"demonstrate\") while the preceding sentences summarizing the evaluation are in the past tense (\"evaluated,\" \"was collected,\" \"reported\"). Summaries should maintain a consistent tense.",
+    "Suggestion": "Our results demonstrated feasibility for short-term health monitoring."
   },
   {
     "Section": "implementation",
@@ -231,6 +231,15 @@
     "Rule ID": "13",
     "Rule Title": "Omit needless words",
     "Explanation": "The word \"this\" before \"structure\" is unnecessary and grammatically awkward. Every word should serve a purpose.",
+    "Suggestion": "This essay has no structure."
+  },
+  {
+    "Section": "related_work",
+    "Ruleset": "S&W",
+    "Sentence": "this essay has no this structure",
+    "Rule ID": "13",
+    "Rule Title": "Omit needless words",
+    "Explanation": "The word 'this' before 'structure' is unnecessary and makes the sentence ungrammatical. A sentence should contain no unnecessary words.",
     "Suggestion": "This essay has no structure."
   },
   {
@@ -322,15 +331,6 @@
     "Rule Title": "As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning",
     "Explanation": "Because the essay lacks a proper paragraph structure, it inherently fails to begin each paragraph with a topic sentence that states its central idea.",
     "Suggestion": "Once the essay is divided into paragraphs, ensure each one begins with a clear topic sentence that announces its main point."
-  },
-  {
-    "Section": "related_work",
-    "Ruleset": "S&W",
-    "Sentence": "this essay has no this structure",
-    "Rule ID": "13",
-    "Rule Title": "Omit needless words",
-    "Explanation": "The word 'this' before 'structure' is unnecessary and makes the sentence ungrammatical. A sentence should contain no unnecessary words.",
-    "Suggestion": "This essay has no structure."
   },
   {
     "Section": "related_work",

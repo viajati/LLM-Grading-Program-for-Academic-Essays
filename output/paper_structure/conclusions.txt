@@ -1,1 +1,4 @@
 Wearable technologies are transforming healthcare by enabling real-time monitoring and proactive intervention. However, issues such as interoperability, power consumption, and user comfort need to be addressed before large-scale deployment is feasible.
+
+X. Acknowledgement
+We thank Dr. Mei Lin for her support on the prototype validation, and the National Science Council for providing partial funding of the hardware components.

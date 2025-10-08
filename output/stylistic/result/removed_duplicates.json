@@ -1,0 +1,83 @@
+[
+  {
+    "Section": "acknowledgement",
+    "Ruleset": "S&W",
+    "Sentence": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+    "Rule ID": "15",
+    "Rule Title": "Express co-ordinate ideas in similar form",
+    "Explanation": "The sentence expresses two co-ordinate ideas (reasons for thanks) using dissimilar grammatical forms: a noun phrase (\"her support\") and a gerund phrase (\"providing partial funding\"). Parallelism requires matching structures for clarity and balance.",
+    "Suggestion": "We thank Dr. Mei Lin for supporting the prototype validation and the National Science Council for providing partial funding of the hardware components."
+  },
+  {
+    "Section": "background",
+    "Ruleset": "S&W",
+    "Sentence": "However, there is a lack of standardized frameworks for assessing their long-term impact in clinical settings.",
+    "Rule ID": "13",
+    "Rule Title": "Omit needless words",
+    "Explanation": "The phrase 'there is a lack of' is a wordy construction that can be made more concise.",
+    "Suggestion": "However, the field lacks standardized frameworks for assessing their long-term impact in clinical settings."
+  },
+  {
+    "Section": "evaluation",
+    "Ruleset": "S&W",
+    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "Rule ID": "15",
+    "Rule Title": "Express co-ordinate ideas in similar form",
+    "Explanation": "This sentence lists three co-ordinate ideas, but the parenthetical descriptions do not follow a parallel grammatical structure. The descriptions contain a noun phrase ('97% heart rate detection'), a prepositional phrase ('within 1.2s'), and a verb phrase ('lasted 32 hours').",
+    "Suggestion": "To maintain parallel structure, rephrase the descriptions to follow a consistent pattern. For example: \"We evaluated accuracy (achieving 97% heart rate detection), latency (responding within 1.2s), and battery life (lasting for 32 hours).\""
+  },
+  {
+    "Section": "evaluation",
+    "Ruleset": "IEEE",
+    "Sentence": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "Rule ID": "114",
+    "Rule Title": "Mathematical Writing Guidelines",
+    "Explanation": "The guidelines state that units accompanied by quantities should be abbreviated. The unit 'hours' should be abbreviated to 'h'.",
+    "Suggestion": "Change '32 hours' to '32 h'."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative construction ('don’t fully integrate'). Stating what something is, rather than what it is not, is typically more direct.",
+    "Suggestion": "Despite rapid adoption, many healthcare systems fail to fully integrate wearable data."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "Furthermore, patients may not wear the devices consistently, reducing data quality.",
+    "Rule ID": "12",
+    "Rule Title": "Put statements in positive form",
+    "Explanation": "This sentence uses a negative construction ('may not wear'). Phrasing this in the positive makes the statement more direct.",
+    "Suggestion": "Furthermore, patients often wear the devices inconsistently, reducing data quality."
+  },
+  {
+    "Section": "problem_statement",
+    "Ruleset": "S&W",
+    "Sentence": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
+    "Rule ID": "13",
+    "Rule Title": "Omit needless words",
+    "Explanation": "The introductory phrase 'One of the main problems is' is a wordy construction that can be made more concise.",
+    "Suggestion": "Key problems include inconsistent data formats and a lack of regulatory oversight."
+  },
+  {
+    "Section": "system_overview",
+    "Ruleset": "S&W",
+    "Sentence": "The system aims to provide real-time alerts while minimizing energy usage.",
+    "Rule ID": "15",
+    "Rule Title": "Express co-ordinate ideas in similar form",
+    "Explanation": "This sentence presents two co-ordinate ideas (the system's aims) in a non-parallel form: an infinitive ('to provide') and a gerund ('minimizing').",
+    "Suggestion": "To maintain parallel structure, change to: \"The system aims to provide real-time alerts and minimize energy usage.\""
+  },
+  {
+    "Section": "technical_approach",
+    "Ruleset": "S&W",
+    "Sentence": "The device uses photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
+    "Rule ID": "15",
+    "Rule Title": "Express co-ordinate ideas in similar form",
+    "Explanation": "The sentence presents two functions using non-parallel structures: an infinitive phrase ('to measure pulse') and a prepositional phrase ('for activity tracking'). Co-ordinate ideas should be expressed in similar grammatical form.",
+    "Suggestion": "Revise to use parallel structures, such as: \"The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity.\""
+  }
+]

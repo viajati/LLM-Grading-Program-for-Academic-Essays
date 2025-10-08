@@ -65,16 +65,6 @@
     "status": "kept"
   },
   {
-    "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
-    "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
-    "status": "swapped_fuzzy"
-  },
-  {
-    "corrected": "Our results demonstrate feasibility for short-term health monitoring.",
-    "original": null,
-    "status": "kept"
-  },
-  {
     "corrected": "User feedback was collected through questionnaires.",
     "original": null,
     "status": "kept"
@@ -88,6 +78,16 @@
     "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
     "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
     "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "original": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+    "status": "swapped_fuzzy"
+  },
+  {
+    "corrected": "Our results demonstrate feasibility for short-term health monitoring.",
+    "original": null,
+    "status": "kept"
   },
   {
     "corrected": "Clinicians were able to view dashboards via a web portal.",
@@ -121,6 +121,11 @@
   },
   {
     "corrected": "In recent years, wearable technology has changed how people interact with health data.",
+    "original": null,
+    "status": "kept"
+  },
+  {
+    "corrected": "this essay has no this structure",
     "original": null,
     "status": "kept"
   },
@@ -176,11 +181,6 @@
   },
   {
     "corrected": "The entire essay (as described by the user: 'this essay has no this structure').",
-    "original": null,
-    "status": "kept"
-  },
-  {
-    "corrected": "this essay has no this structure",
     "original": null,
     "status": "kept"
   },
