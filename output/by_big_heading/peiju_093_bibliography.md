@@ -1,0 +1,19 @@
+# Bibliography
+
+- [CTS + 24] Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano, Yoelle Maarek, Nicola Tonellotto, and Fabrizio Silvestri. The Power of Noise: Redefining Retrieval for RAG Systems. In Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval , pages 719-729, 2024.
+- [dGLC01] Bas de Graaf, Johan Lukkien, and Michel Chaudron. Constraints-Driven Design Space Exploration for Distributed Embedded Systems. Microprocessors and Microsystems , 25(2):103-112, 2001.
+- [FCBEY + 22] Morteza Fayazi, Zachary Colter, Zineb Benameur-El Youbi, Javad Bagherzadeh, Tutu Ajayi, and Ronald Dreslinski. FASCINET: A Fully Automated Single-Board Computer Generator Using Neural Networks. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems , 41(12):5435-5447, 2022.
+- [GDJ + 24] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al. The LLaMA 3 Herd of Models. arXiv preprint arXiv:2407.21783 , 2024.
+- [HGG + 21] Martijn Hendriks, Marc Geilen, Kees Goossens, Rob de Jong, and Twan Basten. Interface Modeling for Quality and Resource Management. Logical Methods in Computer Science , 17(2):19:1-19:34, 2021.
+- [LPP + 20] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in Neural Information Processing Systems , 33:9459-9474, 2020.
+
+- [LRC + 20] Richard Lin, Rohit Ramesh, Connie Chi, Nikhil Jain, Ryan Nuqui, Prabal Dutta, and Björn Hartmann. Polymorphic Blocks: Unifying High-Level Specification and LowLevel Control for Circuit Board Design. In Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology (UIST) , pages 529-541. ACM, 2020.
+- [Mai98] Daniel Mailharro. A Classification and Constraint-Based Framework for Configuration. AI EDAM , 12(4):383-397, 1998.
+- [RJL18] Pranav Rajpurkar, Robin Jia, and Percy Liang. Know What You Don't Know: Unanswerable Questions for SQuAD. arXiv preprint arXiv:1806.03822 , 2018.
+- [SSS + 24] Pranab Sahoo, Ayush Kumar Singh, Sriparna Saha, Vinija Jain, Samrat Mondal, and Aman Chadha. A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications. arXiv preprint arXiv:2402.07927 , 2024.
+- [SWK + 24] Utsav Sharma, Bing-Yue Wu, Sai Rahul Dhanvi Kankipati, Vidya A. Chhabria, and Austin Rovinski. OpenROAD-Assistant: An Open-Source Large Language Model for Physical Design Tasks. In Proceedings of the 2024 ACM/IEEE International Symposium on Machine Learning for CAD (MLCAD '24) , New York, NY, USA, 2024. Association for Computing Machinery.
+- [TAB + 23] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M. Dai, Anja Hauth, Katie Millican, et al. Gemini: A Family of Highly Capable Multimodal Models. arXiv preprint arXiv:2312.11805 , 2023.
+- [WKM + 22] Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi, and Hannaneh Hajishirzi. Self-Instruct: Aligning Language Models with Self-Generated Instructions. arXiv preprint arXiv:2212.10560 , 2022.
+- [ZPJ + 24] Tianjun Zhang, Shishir G. Patil, Naman Jain, Sheng Shen, Matei Zaharia, Ion Stoica, and Joseph E. Gonzalez. Raft: Adapting Language Model to Domain Specific RAG. In First Conference on Language Modeling , 2024.
+
+- [ZZL + 22] Xiaoyan Zhu, Zihan Zhao, Meng Li, Yixin Wang, Yixin Shi, and Bei Yu. Efficient Design Rule Checking Script Generation via Key Information Extraction. In Proceedings of the 59th ACM/IEEE Design Automation Conference (DAC) , pages 129-134, San Francisco, CA, USA, 2022.

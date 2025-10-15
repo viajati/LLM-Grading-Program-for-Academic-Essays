@@ -1,0 +1,7 @@
+# 2.1.1 Efficient Design Rule Checking Script Generation via Key Information Extraction
+
+Zhu et al. [ZZL + 22] present a deep learning-based approach for extracting key information from natural language design rules to generate design rule checking (DRC) scripts. Their method formulates the task as semantic role labeling, employing a BERT-based extractor to identify elements such as objects, properties, and value bounds. The extracted entities are then structured and translated into executable scripts through a modular translation pipeline.
+
+Although focused on layout rule enforcement in integrated circuit (IC) design, their work demonstrates the feasibility of using NLP techniques to convert unstructured engineering text into structured representations. In particular, it illustrates how language models can be used to extract semantically meaningful relationships from technical documentation.
+
+While the domain and application scope differ from our focus, Zhu et al.'s work offers a valuable methodological precedent. Their approach addresses semantic structuring at the level of rule interpretation and script generation, whereas our method targets COTS component datasheets and aims to construct symbolic, constraint-aware representations suitable for downstream feature modeling and system-level reasoning.

@@ -1,0 +1,11 @@
+# 6.3.4 Discussion and Summary
+
+The results of our evaluation reveal a consistent pattern across both models: while schema-constrained generation is largely successful in producing structurally valid outputs, semantic correctness remains the primary source of divergence. Notably, most errors stem not from formatting issues but from gaps in faithfully reflecting the intended QA answers, either through omission, simplification, or misalignment.
+
+One key insight concerns the assumed correctness of QA inputs. As noted in Section 6.2, the JSON-schema model evaluation is conducted under the assumption that QA answers are correct. However, our qualitative analysis in Section 6.3.3 reveals that a subset of errors originates from faulty QA inputs, particularly in Gemini's case, where hallucinated or imprecise answers were faithfully copied into the final JSON output. This finding suggests that even a high-performing JSON generator remains inherently constrained by the quality of upstream supervision. In other words, QA correctness forms a hard upper bound for downstream structured accuracy.
+
+Therefore, we posit that improving QA quality, especially in high-complexity fields such as ReferenceVoltage or Interface , can directly enhance JSON fidelity. This also underscores the importance of end-to-end validation strategies that trace errors back to their original source rather than isolating stages in pipeline evaluation. Future iterations of the system may incorporate dynamic QA verification mechanisms or self-reflective feedback loops during generation to detect upstream inconsistencies in real time.
+
+In summary, both LLaMA and Gemini exhibit high structural reliability but differ in their failure modalities. LLaMA's omission and truncation issues indicate potential limitations in decoding behavior or schema token planning, while Gemini's hallucination and QA-induced faults point to the risks of zero-shot inference without explicit grounding. These complementary failure patterns motivate
+
+a hybrid strategy, leveraging Gemini's stability as a teacher and LLaMA's compositional strengths under constraint, as a promising direction for further development.

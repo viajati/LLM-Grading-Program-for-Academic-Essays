@@ -1,0 +1,13 @@
+# 5.1.2 Datasheet Chunk Extraction
+
+The Gemini-based pipeline operates on visual inputs, as the model used, gemini-2.0-flash , is a vision-language model that accepts images as context. To accommodate this input format, datasheets in PDF format must first be converted into JPEG images.
+
+Each datasheet is processed using pdfplumber to identify candidate pages containing high-value information, typically sections titled Overview , Key Features , or Description . These sections are heuristically located within the first one to two pages of most datasheets using keyword matching and layout patterns.
+
+We initially experimented with using an embedding-based retriever to select field-relevant chunks across the entire document. However, we observed that the Overview page itself was already highly concentrated in semantic content. Further chunking of this page-such as splitting it by paragraph or layout-tended to degrade retrieval performance, likely due to context fragmentation and loss of intersentence coherence. As a result, we decided to treat the Overview page as a semantically condensed chunk, functionally equivalent to a retrieval result.
+
+This design enables a layered interpretation pipeline: the image page acts as a coarse retrieval step, while individual field queries function as fine-grained probes into the page's content. In this sense, the Gemini pipeline simulates retrieval-augmented reasoning without requiring an explicit retriever at inference time. Moreover, this approach maintains alignment with our overall goal of minimizing hallucination by anchoring all answers within a visually bounded, information-dense context.
+
+Once the target page is selected, it is rendered into a high-resolution JPEG image using pdf2image , typically at 300 to 600 DPI. This ensures the resulting image is legible to Gemini while remaining within the input size constraints of the API. Unlike text-based pipelines, no OCR is applied-Gemini consumes the image directly without preprocessing or layout parsing.
+
+The resulting image is then used as the shared visual context for a series of field-specific queries, forming the first round of the two-stage Gemini pipeline. Although only a single page is currently used per component, this setup can be extended in future iterations to support multi-page input, cropped subsections, or layout-aware segmentation for finer-grained extraction.

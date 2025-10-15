@@ -1,0 +1,19 @@
+# 2.2.1 Context-Aware Paradigms for Technical Document Understanding
+
+Technical documents, including COTS component datasheets, often convey domain-specific information in semi-structured formats, with essential content distributed across textual descriptions, tables, and figures. To support semantic understanding of such materials, recent research has introduced several context-aware strategies aimed at extending the capabilities of LLMs. Prominent approaches include retrieval augmented generation (RAG), retrieval-aware fine-tuning (RAFT), and prompt-based inference.
+
+RAG, introduced by Lewis et al. [LPP + 20], augments model responses by retrieving relevant documents at inference time. RAFT [ZPJ + 24], in contrast, shifts the retrieval process to the training phase by fine-tuning the model on question-context pairs using preselected document segments. While both paradigms incorporate external knowledge to support domain-specific reasoning, they encounter practical limitations in technical domains such as datasheet analysis.
+
+Datasheets often feature highly variable expressions, vendor-specific terminology, and critical information dispersed across loosely connected sections. Most retrievers rely on embedding similarity, making them ill-suited for capturing cross-sentence dependencies or identifying content of high semantic relevance. Consequently, retrieved passages may be frequent but not necessarily informative. Moreover, RAFT still depends on either heuristic rules or domain-aware retrievers to supply appropriate training context, introducing complexity and limiting generalization across diverse sources.
+
+This work adopts the underlying principle of RAFT-contextual grounding during training-but omits the retrieval component entirely. By directly utilizing the overview section of each datasheet as a fixed, high-density context, we eliminate the need for retrieval during both training and inference. This design simplifies the pipeline, ensures alignment with authoritative content, and improves the
+
+robustness of constraint-aware generation.
+
+Prompt-based inference, as reviewed by Sahoo et al. [SSS + 24], provides an alternative strategy by leveraging carefully crafted prompts to steer the behavior of frozen LLMs without requiring additional fine-tuning. This approach offers flexibility and rapid deployment, making it particularly attractive in scenarios where model retraining is impractical.
+
+However, prompt-based methods face critical limitations in tasks involving structured output or strict schema adherence. Engineering applications often require outputs that conform to predefined formats-such as parameter-value pairs or constraint-based representations-which are difficult to enforce through prompting alone. Achieving consistent results typically requires long and precisely formatted prompts, increasing token consumption and inference cost. Moreover, even well-designed prompts do not guarantee adherence to output constraints, often necessitating post-processing mechanisms to filter or repair malformed responses.
+
+In contrast, supervised fine-tuning offers a more reliable pathway to encode both structural and semantic constraints directly within the model. By training on examples that reflect the desired output schema, the model learns to produce well-formed and contextually grounded results more consistently.
+
+Overall, while prompt-based inference supports prototyping and lightweight adaptation, our approach favors fine-tuning with fixed context to ensure stability, constraint satisfaction, and semantic precision in technical document understanding.

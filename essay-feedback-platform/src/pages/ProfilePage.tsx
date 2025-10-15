@@ -3,6 +3,7 @@ import { useAuth } from '../components/AuthContext';
 import Sidebar from '../components/Sidebar';
 import { useNavigate } from 'react-router-dom';
 import { useNotification } from '../components/NotificationContext';
+import { updateProfile } from "firebase/auth";
 
 function getInitials(name: string) {
   return name
@@ -13,13 +14,12 @@ function getInitials(name: string) {
 }
 
 const ProfilePage: React.FC = () => {
-  const { user, updateProfile } = useAuth();
+  const { user } = useAuth(); // <-- FIXED
   const { showNotification } = useNotification();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: user?.name || '',
+    displayName: user?.displayName || '',
     email: user?.email || '',
-    password: user?.password || '',
   });
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState('');
@@ -33,9 +33,9 @@ const ProfilePage: React.FC = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile(form);
+    await updateProfile(user, { displayName: form.displayName });
     setEditing(false);
     setMessage('Profile updated!');
     showNotification('Profile updated!', 'success');
@@ -60,9 +60,9 @@ const ProfilePage: React.FC = () => {
             fontWeight: 'bold',
             fontSize: 28,
             userSelect: 'none',
-          }}>{getInitials(form.name)}</div>
+          }}>{getInitials(form.displayName)}</div>
           <div>
-            <div style={{ fontSize: '1.2rem', fontWeight: 500 }}>{form.name}</div>
+            <div style={{ fontSize: '1.2rem', fontWeight: 500 }}>{form.displayName}</div>
             <div style={{ fontSize: '1rem', opacity: 0.7 }}>{form.email}</div>
           </div>
         </div>
@@ -71,8 +71,8 @@ const ProfilePage: React.FC = () => {
             Name
             <input
               type="text"
-              name="name"
-              value={form.name}
+              name="displayName"
+              value={form.displayName}
               onChange={handleChange}
               disabled={!editing}
               style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
@@ -85,18 +85,7 @@ const ProfilePage: React.FC = () => {
               name="email"
               value={form.email}
               onChange={handleChange}
-              disabled={!editing}
-              style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
-            />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              disabled={!editing}
+              disabled
               style={{ width: '100%', padding: 10, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
             />
           </label>
@@ -104,7 +93,19 @@ const ProfilePage: React.FC = () => {
             {editing ? (
               <>
                 <button type="submit" className="btn">Save</button>
-                <button type="button" className="btn" onClick={() => { setEditing(false); setForm(user); }}>Cancel</button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    setEditing(false);
+                    setForm({
+                      displayName: user.displayName || '',
+                      email: user.email || '',
+                    });
+                  }}
+                >
+                  Cancel
+                </button>
               </>
             ) : (
               <button type="button" className="btn" onClick={() => setEditing(true)}>Edit Profile</button>
@@ -117,4 +118,4 @@ const ProfilePage: React.FC = () => {
   );
 };
 
-export default ProfilePage; 
+export default ProfilePage;

@@ -17,8 +17,10 @@ def calculate_score(policy,
 
     with open(structure_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
-        if lines[0].strip().startswith("```"): lines = lines[1:]
-        if lines[-1].strip().startswith("```"): lines = lines[:-1]
+        if lines[0].strip().startswith("```"): 
+            lines = lines[1:]
+        if lines[-1].strip().startswith("```"): 
+            lines = lines[:-1]
         structure_data = json.loads("".join(lines))
 
     # === Parse grammar log ===
@@ -73,13 +75,48 @@ def calculate_score(policy,
     structure_count_critical = status_counter["❌"]
     structure_count_warning = status_counter["⚠️"]
 
-    # === Apply scoring policy ===
-    grammar_penalty = min(grammar_count * policy["grammar_deduction"], policy["max_deductions"]["grammar"])
-    sw_penalty = min(sw_count * policy["style_deduction"]["S&W"], policy["max_deductions"]["S&W"])
-    ieee_penalty = min(ieee_count * policy["style_deduction"]["IEEE"], policy["max_deductions"]["IEEE"])
+    # === Apply scoring policy (soft decay + cap) ===
+    def soft_decay_penalty(n, w, cap, decay=0.9):
+        """Compute decayed penalty with category cap."""
+        if n == 0:
+            return 0.0
+        raw = w * (1 - decay ** n) / (1 - decay)
+        return min(raw, cap)
+
+    # Grammar
+    grammar_penalty = soft_decay_penalty(
+        grammar_count,
+        policy["grammar_deduction"],
+        policy["max_deductions"]["grammar"]
+    )
+
+    # Strunk & White
+    sw_penalty = soft_decay_penalty(
+        sw_count,
+        policy["style_deduction"]["S&W"],
+        policy["max_deductions"]["S&W"]
+    )
+
+    # IEEE
+    ieee_penalty = soft_decay_penalty(
+        ieee_count,
+        policy["style_deduction"]["IEEE"],
+        policy["max_deductions"]["IEEE"]
+    )
+
+    # Structure (combine ❌ and ⚠️ using same decay, then apply total cap)
+    structure_critical_pen = soft_decay_penalty(
+        structure_count_critical,
+        policy["structure_deduction"]["❌"],
+        policy["max_deductions"]["structure"]
+    )
+    structure_warning_pen = soft_decay_penalty(
+        structure_count_warning,
+        policy["structure_deduction"]["⚠️"],
+        policy["max_deductions"]["structure"]
+    )
     structure_penalty = min(
-        structure_count_critical * policy["structure_deduction"]["❌"] +
-        structure_count_warning * policy["structure_deduction"]["⚠️"],
+        structure_critical_pen + structure_warning_pen,
         policy["max_deductions"]["structure"]
     )
 

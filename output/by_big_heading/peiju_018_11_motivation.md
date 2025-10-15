@@ -1,0 +1,3 @@
+# 1.1 Motivation
+
+Commercial off-the-shelf (COTS) components are essential to modern electronic system design, yet their datasheets remain unstructured, inconsistent, and difficult to integrate into automated workflows. Designers must manually extract key specifications such as voltage ranges, protocol support, and usage constraints while ensuring compatibility with constraint-aware systems. Existing language model-based methods often lack semantic grounding and fail to produce outputs suitable for formal reasoning.

@@ -1,0 +1,11 @@
+# 3.2.2 Module Interface and Integration Points
+
+Within the Sysmaker architecture, the semantic extraction module functions as a semantic abstraction layer that bridges unstructured datasheet content with downstream formal reasoning processes. Its interface is designed to support modular integration with both upstream and downstream components, ensuring data continuity and semantic alignment throughout the system pipeline.
+
+Upstream, the module receives inputs in the form of component datasheets, typically provided in PDF or HTML formats. These documents serve as the primary source of truth for component specifications. In certain scenarios, user-provided design requirements-such as preferences for communication protocols or power constraints-can be used to guide the focus of extraction, enabling task-specific information retrieval. The module's input interface supports such directives through structured prompt templates or parameterized queries that narrow the scope of semantic interpretation.
+
+Downstream, the extracted outputs are encoded as symbolic representations in a structured JSON format that adheres to a predefined feature ontology. These representations include typed fields with explicit units, ranges, and optionality annotations, making them directly consumable by other modules within the system. The constraint reasoning engine utilizes this representation to construct satisfiabil-
+
+ity conditions and verify component compatibility, while the simulation engine relies on quantitative attributes (e.g., timing, power) to model dynamic behavior. Similarly, the design space exploration engine leverages the structured outputs to identify feasible combinations of components based on functional, electrical, and configurational constraints.
+
+The interface also supports traceability and feedback mechanisms. Each extracted field is annotated with provenance information, linking it to specific datasheet segments. This enables downstream modules or users to inspect the original source of information, resolve ambiguities, or trigger re-extraction if necessary. Such bidirectional traceability ensures robust integration and supports interactive, iterative workflows where semantic consistency and correctness must be maintained across multiple design iterations.

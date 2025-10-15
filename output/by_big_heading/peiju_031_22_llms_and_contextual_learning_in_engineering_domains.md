@@ -1,0 +1,3 @@
+# 2.2 LLMs and Contextual Learning in Engineering Domains
+
+Engineering domains are often characterized by limited task-specific data, complex technical language, and highly unstructured documentation. In this context, the integration of LLMs with external context information has emerged as a promising strategy for domain-specific modeling and automation. By combining access to relevant knowledge with generative reasoning, these models can support tasks such as technical question answering, structured data extraction, and semantic document transformation-even when only limited training data is available.
