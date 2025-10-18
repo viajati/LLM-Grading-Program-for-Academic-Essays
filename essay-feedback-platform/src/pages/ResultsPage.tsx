@@ -54,6 +54,8 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [grammarIssues, setGrammarIssues] = useState<GrammarIssue[]>([]);
   const [sectionFeedback, setSectionFeedback] = useState<SectionFeedback[]>([]);
   const [overallScore, setOverallScore] = useState<number>(100);
+  const [isRecalculating, setIsRecalculating] = useState<boolean>(false);
+  const [recalcError, setRecalcError] = useState<string | null>(null);
   const [feedbackCardVisible, setFeedbackCardVisible] = useState(false);
   const [policy, setPolicy] = useState<any | null>(null);
   const [baseScore, setBaseScore] = useState<number>(100);
@@ -195,82 +197,53 @@ function loadPolicy(): Policy | null {
     setHoveredIssue(null);
   };
 
-  // Recalculate score based on remaining issues using the same logic as backend
-  function recalculateScoreFromBase(issues: GrammarIssue[], policy: any, baseScore: number) {
-    if (!policy) {
-      setOverallScore(baseScore);
-      return;
-    }
-
-    // Count remaining issues by category (same as backend logic)
-    let grammarCount = 0;
-    let swCount = 0;
-    let ieeeCount = 0;
-    let structureCriticalCount = 0;
-    let structureWarningCount = 0;
-
-    // Count grammar and stylistic issues from remaining (non-removed) issues
-    issues.forEach(issue => {
-      if (!issue.removed) {
-        if (issue.grammar && issue.grammar.length > 0) {
-          grammarCount += issue.grammar.length;
-        }
-        if (issue["S&W"] && issue["S&W"].length > 0) {
-          swCount += issue["S&W"].length;
-        }
-        if (issue.IEEE && issue.IEEE.length > 0) {
-          ieeeCount += issue.IEEE.length;
-        }
-      }
-    });
-
-    // Count structure issues from section feedback
-    sectionFeedback.forEach(section => {
-      section.rules.forEach(rule => {
-        if (rule.status === '❌') {
-          structureCriticalCount++;
-        } else if (rule.status === '⚠️') {
-          structureWarningCount++;
-        }
+  // Request backend to recompute score (single source of truth)
+  async function recalculateScoreFromBase() {
+    if (!policy) return;
+    setIsRecalculating(true);
+    setRecalcError(null);
+    try {
+      const res = await fetch('/api/score/recalculate-trial', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ policy })
       });
-    });
-
-    // Apply deductions using the same policy structure as backend
-    // The policy comes from localStorage with keys: grammar, sw, ieee, structureCritical, structureWarning
-    const grammarDeduction = Math.min(grammarCount * policy.grammar, 15);
-    const swDeduction = Math.min(swCount * policy.sw, 20);
-    const ieeeDeduction = Math.min(ieeeCount * policy.ieee, 10);
-    const structureDeduction = Math.min(
-      structureCriticalCount * policy.structureCritical + 
-      structureWarningCount * policy.structureWarning,
-      20
-    );
-
-    const totalDeduction = grammarDeduction + swDeduction + ieeeDeduction + structureDeduction;
-    const newScore = Math.max(0, baseScore - totalDeduction);
-    
-    console.log('Score Recalculation:', {
-      baseScore,
-      counts: { grammar: grammarCount, sw: swCount, ieee: ieeeCount, structureCritical: structureCriticalCount, structureWarning: structureWarningCount },
-      deductions: { grammar: grammarDeduction, sw: swDeduction, ieee: ieeeDeduction, structure: structureDeduction },
-      totalDeduction,
-      newScore
-    });
-    
-    const rounded = Math.round(newScore * 10) / 10;
-    setOverallScore(rounded); // Round to 1 decimal place like backend
-    setLastUpdated(new Date().toLocaleTimeString());
-    setLiveCounts({ grammar: grammarCount, sw: swCount, ieee: ieeeCount, structureCritical: structureCriticalCount, structureWarning: structureWarningCount });
-    setLiveDeductions({ grammar: Number(grammarDeduction.toFixed(1)), sw: Number(swDeduction.toFixed(1)), ieee: Number(ieeeDeduction.toFixed(1)), structure: Number(structureDeduction.toFixed(1)), total: Number(totalDeduction.toFixed(1)) });
-    console.log(`Current score: ${Math.round(newScore * 10) / 10}%`);
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.detail?.message || data?.error || 'Recalculation failed';
+        throw new Error(msg);
+      }
+      const finalScore = (data?.scoringSummary?.final_score as number) ?? baseScore;
+      const rawCounts = data?.scoringSummary?.raw_counts || {};
+      const deductions = data?.scoringSummary?.deductions || {};
+      setOverallScore(finalScore);
+      setLastUpdated(new Date().toLocaleTimeString());
+      setLiveCounts({
+        grammar: rawCounts.grammar || 0,
+        sw: rawCounts['S&W'] || 0,
+        ieee: rawCounts['IEEE'] || 0,
+        structureCritical: rawCounts['structure_❌'] || 0,
+        structureWarning: rawCounts['structure_⚠️'] || 0
+      });
+      setLiveDeductions({
+        grammar: deductions.grammar || 0,
+        sw: deductions['S&W'] || 0,
+        ieee: deductions['IEEE'] || 0,
+        structure: deductions.structure || 0,
+        total: data?.scoringSummary?.total_deductions || 0
+      });
+    } catch (e: any) {
+      setRecalcError(e?.message || 'Failed to contact backend');
+    } finally {
+      setIsRecalculating(false);
+    }
   }
 
-  // Auto-recalculate when issues/sections/policy/baseScore change
+  // Auto-recalculate by calling backend when policy changes (or after initial load)
   useEffect(() => {
     if (!policy) return;
-    console.log('[Auto] Recalculating score due to state change');
-    recalculateScoreFromBase(grammarIssues, policy, baseScore);
-  }, [grammarIssues, sectionFeedback, policy, baseScore]);
+    recalculateScoreFromBase();
+  }, [policy]);
 
   const removeIssue = (issueId: string) => {
     console.log('[UI] Remove issue clicked:', { issueId });
@@ -278,11 +251,11 @@ function loadPolicy(): Policy | null {
       const updated = prev.map(issue =>
         issue.id === issueId ? { ...issue, removed: true } : issue
       );
-      recalculateScoreFromBase(updated, policy, baseScore);
       return updated;
     });
     setHoveredIssue(null);
     setFeedbackCardVisible(false);
+    recalculateScoreFromBase();
   };
 
   const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
@@ -304,11 +277,11 @@ function loadPolicy(): Policy | null {
         }
         return updatedIssue;
       });
-      recalculateScoreFromBase(updated, policy, baseScore);
       return updated;
     });
     setHoveredIssue(null);
     setFeedbackCardVisible(false);
+    recalculateScoreFromBase();
   };
 
   const toggleSectionExpansion = (sectionId: string) => {
@@ -331,10 +304,9 @@ function loadPolicy(): Policy | null {
         return { ...section, rules: updatedRules };
       });
       
-      // Recalculate score after structure change
-      recalculateScoreFromBase(grammarIssues, policy, baseScore);
       return updated;
     });
+    recalculateScoreFromBase();
   };
 
   const renderHighlightedText = () => {
@@ -539,16 +511,7 @@ function loadPolicy(): Policy | null {
             }}>
               Essay Analysis Results
             </h1>
-            {/* Debug badge to verify updated UI is loaded */}
-            <div style={{
-              textAlign: 'center',
-              marginTop: '-20px',
-              marginBottom: '20px',
-              color: '#9e9e9e',
-              fontSize: 12
-            }}>
-              DEBUG: Results page updated build is active
-            </div>
+            
 
             <div style={{
               display: 'flex',
@@ -736,32 +699,7 @@ function loadPolicy(): Policy | null {
                                     <ReactMarkdown components={markdownComponents}>
                                       {rule.explanation}
                                     </ReactMarkdown>
-                                    {(rule.status === '❌' || rule.status === '⚠️') && (
-                                      <button
-                                        onClick={() => removeStructureRule(section.id, index)}
-                                        style={{
-                                          position: 'absolute',
-                                          top: '10px',
-                                          right: '10px',
-                                          background: rule.status === '❌' ? '#ff6b6b' : '#ffc107',
-                                          border: 'none',
-                                          borderRadius: '4px',
-                                          color: 'white',
-                                          padding: '4px 8px',
-                                          fontSize: '11px',
-                                          cursor: 'pointer',
-                                          transition: 'background 0.3s ease'
-                                        }}
-                                        onMouseEnter={(e) => {
-                                          e.currentTarget.style.background = rule.status === '❌' ? '#ff5252' : '#ffb300';
-                                        }}
-                                        onMouseLeave={(e) => {
-                                          e.currentTarget.style.background = rule.status === '❌' ? '#ff6b6b' : '#ffc107';
-                                        }}
-                                      >
-                                        Remove
-                                      </button>
-                                    )}
+                                    {/* Remove button deleted as requested */}
                                   </div>
                                 );
                               })}
@@ -826,11 +764,16 @@ function loadPolicy(): Policy | null {
                         overallScore >= 70 ? 'Satisfactory' : 'Needs Improvement'}
                   </p>
                   {/* Small debug/visibility aid */}
+                  {recalcError && (
+                    <div style={{ marginTop: 8, fontSize: 12, color: '#ff6b6b' }}>
+                      {recalcError}
+                    </div>
+                  )}
                   <div style={{ marginTop: 8, fontSize: 12, color: '#9e9e9e' }}>
-                    {lastUpdated ? `Last updated: ${lastUpdated}` : 'Waiting for interaction…'}
+                    {isRecalculating ? 'Recalculating…' : lastUpdated ? `Last updated: ${lastUpdated}` : 'Ready'}
                   </div>
                   <button
-                    onClick={() => recalculateScoreFromBase(grammarIssues, policy, baseScore)}
+                    onClick={() => recalculateScoreFromBase()}
                     style={{
                       marginTop: 10,
                       fontSize: 12,
@@ -839,8 +782,10 @@ function loadPolicy(): Policy | null {
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: 6,
                       color: '#fff',
-                      cursor: 'pointer'
+                      cursor: isRecalculating ? 'not-allowed' : 'pointer',
+                      opacity: isRecalculating ? 0.6 : 1
                     }}
+                    disabled={isRecalculating}
                   >
                     Recalculate now
                   </button>

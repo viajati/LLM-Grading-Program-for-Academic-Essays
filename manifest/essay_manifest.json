@@ -86,5 +86,10 @@
     "file": "output/paper_structure/acknowledgment.txt",
     "uri": "https://generativelanguage.googleapis.com/v1beta/files/lymit0944cem",
     "mime": "text/plain"
+  },
+  "essay_1": {
+    "path": "../essay/student_essay.txt",
+    "mime": "text/plain",
+    "inline_transfer": true
   }
 }
