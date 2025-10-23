@@ -54,18 +54,16 @@ const ResultsPage: React.FC<ResultsPageProps> = ({ essayData }) => {
   const [grammarIssues, setGrammarIssues] = useState<GrammarIssue[]>([]);
   const [sectionFeedback, setSectionFeedback] = useState<SectionFeedback[]>([]);
   const [overallScore, setOverallScore] = useState<number>(100);
-  const [isRecalculating, setIsRecalculating] = useState<boolean>(false);
-  const [recalcError, setRecalcError] = useState<string | null>(null);
   const [feedbackCardVisible, setFeedbackCardVisible] = useState(false);
   const [policy, setPolicy] = useState<any | null>(null);
-  const [baseScore, setBaseScore] = useState<number>(100);
   const navigate = useNavigate();
   const { user } = useAuth();
   const [overallSummary, setOverallSummary] = useState<string>("")
-  const [lastUpdated, setLastUpdated] = useState<string>("")
   const [showScoreDetails, setShowScoreDetails] = useState<boolean>(false)
-  const [liveCounts, setLiveCounts] = useState<{ grammar: number; sw: number; ieee: number; structureCritical: number; structureWarning: number }>({ grammar: 0, sw: 0, ieee: 0, structureCritical: 0, structureWarning: 0 })
-  const [liveDeductions, setLiveDeductions] = useState<{ grammar: number; sw: number; ieee: number; structure: number; total: number }>({ grammar: 0, sw: 0, ieee: 0, structure: 0, total: 0 })
+  const [scoreCounts, setScoreCounts] = useState<{ grammar: number; sw: number; ieee: number; structureCritical: number; structureWarning: number }>({ grammar: 0, sw: 0, ieee: 0, structureCritical: 0, structureWarning: 0 })
+  const [scoreDeductions, setScoreDeductions] = useState<{ grammar: number; sw: number; ieee: number; structure: number; total: number }>({ grammar: 0, sw: 0, ieee: 0, structure: 0, total: 0 })
+  const [isSaving, setIsSaving] = useState(false);     // loading spinner while saving
+  const [saveMessage, setSaveMessage] = useState("");  // status message after saving
 
   type Policy = Record<'grammar' | 'sw' | 'ieee' | 'structureCritical' | 'structureWarning', number>;
 
@@ -146,11 +144,27 @@ function loadPolicy(): Policy | null {
       setEssayContent(data.content);
       setGrammarIssues(data.grammarIssues);
       setSectionFeedback(normalizeSectionFeedback(data.sectionFeedback));
-      // Use backend base score (typically 100) for recalculation baseline
-      setBaseScore((data.scoringSummary?.policy_used?.base_score as number) || 100);
-      // Initialize display with backend-calculated final score
+      // Set score from backend
       setOverallScore((data.scoringSummary?.final_score as number) || 100);
-      setOverallSummary(data.overallSummary || "")
+      setOverallSummary(data.overallSummary || "");
+      
+      // Set score details from backend
+      const rawCounts = data.scoringSummary?.raw_counts || {};
+      const deductions = data.scoringSummary?.deductions || {};
+      setScoreCounts({
+        grammar: rawCounts.grammar || 0,
+        sw: rawCounts['S&W'] || 0,
+        ieee: rawCounts['IEEE'] || 0,
+        structureCritical: rawCounts['structure_❌'] || 0,
+        structureWarning: rawCounts['structure_⚠️'] || 0
+      });
+      setScoreDeductions({
+        grammar: deductions.grammar || 0,
+        sw: deductions['S&W'] || 0,
+        ieee: deductions['IEEE'] || 0,
+        structure: deductions.structure || 0,
+        total: data.scoringSummary?.total_deductions || 0
+      });
 
 
       // history save (guard email is non-null string)
@@ -197,54 +211,6 @@ function loadPolicy(): Policy | null {
     setHoveredIssue(null);
   };
 
-  // Request backend to recompute score (single source of truth)
-  async function recalculateScoreFromBase() {
-    if (!policy) return;
-    setIsRecalculating(true);
-    setRecalcError(null);
-    try {
-      const res = await fetch('/api/score/recalculate-trial', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ policy })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        const msg = data?.detail?.message || data?.error || 'Recalculation failed';
-        throw new Error(msg);
-      }
-      const finalScore = (data?.scoringSummary?.final_score as number) ?? baseScore;
-      const rawCounts = data?.scoringSummary?.raw_counts || {};
-      const deductions = data?.scoringSummary?.deductions || {};
-      setOverallScore(finalScore);
-      setLastUpdated(new Date().toLocaleTimeString());
-      setLiveCounts({
-        grammar: rawCounts.grammar || 0,
-        sw: rawCounts['S&W'] || 0,
-        ieee: rawCounts['IEEE'] || 0,
-        structureCritical: rawCounts['structure_❌'] || 0,
-        structureWarning: rawCounts['structure_⚠️'] || 0
-      });
-      setLiveDeductions({
-        grammar: deductions.grammar || 0,
-        sw: deductions['S&W'] || 0,
-        ieee: deductions['IEEE'] || 0,
-        structure: deductions.structure || 0,
-        total: data?.scoringSummary?.total_deductions || 0
-      });
-    } catch (e: any) {
-      setRecalcError(e?.message || 'Failed to contact backend');
-    } finally {
-      setIsRecalculating(false);
-    }
-  }
-
-  // Auto-recalculate by calling backend when policy changes (or after initial load)
-  useEffect(() => {
-    if (!policy) return;
-    recalculateScoreFromBase();
-  }, [policy]);
-
   const removeIssue = (issueId: string) => {
     console.log('[UI] Remove issue clicked:', { issueId });
     setGrammarIssues(prev => {
@@ -255,14 +221,19 @@ function loadPolicy(): Policy | null {
     });
     setHoveredIssue(null);
     setFeedbackCardVisible(false);
-    recalculateScoreFromBase();
   };
 
-  const removeFeedbackItem = (issueId: string, type: 'grammar' | 'S&W' | 'IEEE', idx: number) => {
+  const removeFeedbackItem = async (
+  issueId: string,
+  type: 'grammar' | 'S&W' | 'IEEE',
+  idx: number,
+  lineText: string,
+  mistakeText: string
+) => {
     console.log('[UI] Remove suggestion clicked:', { issueId, type, idx });
     setGrammarIssues(prev => {
-      const updated = prev.map(issue => {
-        if (issue.id !== issueId) return issue;
+    const updated = prev.map(issue => {
+      if (issue.id === issueId) {
         const updatedIssue = { ...issue };
         if (Array.isArray(updatedIssue[type])) {
           updatedIssue[type] = [...updatedIssue[type]!];
@@ -276,12 +247,56 @@ function loadPolicy(): Policy | null {
           updatedIssue.removed = true;
         }
         return updatedIssue;
-      });
-      return updated;
+      }
+      return issue;
     });
+    return updated;
+  });
     setHoveredIssue(null);
     setFeedbackCardVisible(false);
-    recalculateScoreFromBase();
+
+    
+    try {
+      const res = await fetch('/api/record_removed_feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          essay_id: essayData?.file?.name,
+          issue_id: issueId,
+          type,
+          line_text: lineText,
+          mistake_text: mistakeText,
+          policy: policy // ✅ send current policy so backend can recalc properly
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.status === "success" && data.scoring_summary) {
+        console.log('✅ Updated score received:', data.scoring_summary);
+
+        // ✅ Update frontend UI instantly
+        setOverallScore(data.scoring_summary.final_score);
+        setScoreCounts({
+          grammar: data.scoring_summary.raw_counts.grammar,
+          sw: data.scoring_summary.raw_counts["S&W"],
+          ieee: data.scoring_summary.raw_counts["IEEE"],
+          structureCritical: data.scoring_summary.raw_counts["structure_❌"],
+          structureWarning: data.scoring_summary.raw_counts["structure_⚠️"]
+        });
+        setScoreDeductions({
+          grammar: data.scoring_summary.deductions.grammar,
+          sw: data.scoring_summary.deductions["S&W"],
+          ieee: data.scoring_summary.deductions["IEEE"],
+          structure: data.scoring_summary.deductions.structure,
+          total: data.scoring_summary.total_deductions
+        });
+      } else {
+        console.warn('⚠️ No score update received.');
+      }
+    } catch (err) {
+      console.error('❌ Failed to record removed feedback:', err);
+    }
   };
 
   const toggleSectionExpansion = (sectionId: string) => {
@@ -306,8 +321,111 @@ function loadPolicy(): Policy | null {
       
       return updated;
     });
-    recalculateScoreFromBase();
   };
+
+  const filterRemovedFeedback = async () => {
+    try {
+      const response = await fetch("/api/get_removed_feedback");
+      if (!response.ok) {
+        console.warn("⚠️ Failed to fetch removed feedback");
+        return { filteredGrammar: grammarIssues, filteredSection: sectionFeedback };
+      }
+
+      const removedList = await response.json();
+      console.log("🧹 Removed feedback entries:", removedList);
+
+      const normalize = (text: string) =>
+        text.toLowerCase().replace(/[.,!?;:'"()]/g, "").trim();
+
+      // --- Filter grammar ---
+      const filteredGrammar = grammarIssues.filter(issue => {
+        const match = removedList.find(
+          (r: any) =>
+            r.type === "grammar" &&
+            normalize(r.line_text).includes(normalize(issue.text))
+        );
+        return !match; // keep only non-removed
+      });
+
+      // --- Filter stylistic ---
+      const filteredSection = sectionFeedback.map(section => {
+        const filteredRules = section.rules.filter(rule => {
+          const match = removedList.find(
+            (r: any) =>
+              (r.type === "S&W" || r.type === "IEEE") &&
+              normalize(r.line_text).includes(normalize(section.title)) &&
+              normalize(r.mistake_text).includes(normalize(rule.explanation))
+          );
+          return !match;
+        });
+        return { ...section, rules: filteredRules };
+      });
+
+      return { filteredGrammar, filteredSection };
+    } catch (err) {
+      console.error("Error filtering removed feedback:", err);
+      return { filteredGrammar: grammarIssues, filteredSection: sectionFeedback };
+    }
+  };
+
+  const handleSaveToHistory = async () => {
+  setIsSaving(true);
+  setSaveMessage("");
+
+  // 1️⃣ Apply removal filtering
+  const { filteredGrammar, filteredSection } = await filterRemovedFeedback();
+
+  // 2️⃣ Build the payload with cleaned data
+  const payload = {
+    user: user?.email || "guest",
+    essay_id: essayData?.file?.name || "untitled",
+    score: overallScore,
+    grammarIssues: filteredGrammar,       // ⬅️ use filtered ones
+    sectionFeedback: filteredSection,     // ⬅️ use filtered ones
+    overallSummary,
+    policy,
+    timestamp: new Date().toISOString(),
+  };
+
+  try {
+    const response = await fetch("/api/save_history", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+    if (result.status === "success") {
+      setSaveMessage("✅ Saved successfully!");
+      setTimeout(() => navigate("/home"), 1000);
+    } else {
+      setSaveMessage("⚠️ Failed to save history.");
+    }
+  } catch (err) {
+    console.error(err);
+    setSaveMessage("❌ Error saving history.");
+  } finally {
+    setIsSaving(false);
+  }
+};
+
+// similar for View History
+const handleViewHistory = async () => {
+const { filteredGrammar, filteredSection } = await filterRemovedFeedback();
+
+  // You could temporarily store this cleaned data in sessionStorage to display in /history
+  sessionStorage.setItem(
+    "cleanedAnalysis",
+    JSON.stringify({
+      grammarIssues: filteredGrammar,
+      sectionFeedback: filteredSection,
+      score: overallScore,
+    })
+  );
+
+  navigate("/history");
+};
+
 
   const renderHighlightedText = () => {
     if (!essayContent) return null;
@@ -415,7 +533,7 @@ function loadPolicy(): Policy | null {
                   {item}
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ff6b6b', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index)}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'grammar', index, hoveredIssueData.text, (hoveredIssueData.grammar ?? [])[index])}
                   >Remove suggestion</button>
                 </li>
               ))}
@@ -432,7 +550,7 @@ function loadPolicy(): Policy | null {
                   {item}
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#ffc107', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index)}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'S&W', index, hoveredIssueData.text, (hoveredIssueData["S&W"] ?? [])[index])}
                   >Remove suggestion</button>
                 </li>
               ))}
@@ -449,7 +567,7 @@ function loadPolicy(): Policy | null {
                   {item}
                   <button
                     style={{ marginLeft: 8, fontSize: 11, color: '#fff', background: '#64b5f6', border: 'none', borderRadius: 3, cursor: 'pointer', padding: '2px 6px' }}
-                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index)}
+                    onClick={() => removeFeedbackItem(hoveredIssueData.id, 'IEEE', index, hoveredIssueData.text, (hoveredIssueData.IEEE ?? [])[index])}
                   >Remove suggestion</button>
                 </li>
               ))}
@@ -763,32 +881,6 @@ function loadPolicy(): Policy | null {
                       overallScore >= 80 ? 'Good' :
                         overallScore >= 70 ? 'Satisfactory' : 'Needs Improvement'}
                   </p>
-                  {/* Small debug/visibility aid */}
-                  {recalcError && (
-                    <div style={{ marginTop: 8, fontSize: 12, color: '#ff6b6b' }}>
-                      {recalcError}
-                    </div>
-                  )}
-                  <div style={{ marginTop: 8, fontSize: 12, color: '#9e9e9e' }}>
-                    {isRecalculating ? 'Recalculating…' : lastUpdated ? `Last updated: ${lastUpdated}` : 'Ready'}
-                  </div>
-                  <button
-                    onClick={() => recalculateScoreFromBase()}
-                    style={{
-                      marginTop: 10,
-                      fontSize: 12,
-                      padding: '6px 10px',
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                      borderRadius: 6,
-                      color: '#fff',
-                      cursor: isRecalculating ? 'not-allowed' : 'pointer',
-                      opacity: isRecalculating ? 0.6 : 1
-                    }}
-                    disabled={isRecalculating}
-                  >
-                    Recalculate now
-                  </button>
                 </div>
 
                 {/* Overall Feedback Card */}
@@ -837,17 +929,17 @@ function loadPolicy(): Policy | null {
                   {showScoreDetails && (
                     <div style={{ marginTop: 12, color: '#e0e0e0', fontSize: 14 }}>
                       <div style={{ marginBottom: 8 }}><strong style={{ color: '#ffd166' }}>Counts</strong></div>
-                      <div>Grammar: {liveCounts.grammar}</div>
-                      <div>Strunk & White: {liveCounts.sw}</div>
-                      <div>IEEE: {liveCounts.ieee}</div>
-                      <div>Structure ❌: {liveCounts.structureCritical}</div>
-                      <div>Structure ⚠️: {liveCounts.structureWarning}</div>
+                      <div>Grammar: {scoreCounts.grammar}</div>
+                      <div>Strunk & White: {scoreCounts.sw}</div>
+                      <div>IEEE: {scoreCounts.ieee}</div>
+                      <div>Structure ❌: {scoreCounts.structureCritical}</div>
+                      <div>Structure ⚠️: {scoreCounts.structureWarning}</div>
                       <div style={{ margin: '12px 0 8px' }}><strong style={{ color: '#ffd166' }}>Deductions</strong></div>
-                      <div>Grammar: {liveDeductions.grammar}</div>
-                      <div>Strunk & White: {liveDeductions.sw}</div>
-                      <div>IEEE: {liveDeductions.ieee}</div>
-                      <div>Structure: {liveDeductions.structure}</div>
-                      <div style={{ marginTop: 8 }}>Total deductions: <strong>{liveDeductions.total}</strong></div>
+                      <div>Grammar: {scoreDeductions.grammar}</div>
+                      <div>Strunk & White: {scoreDeductions.sw}</div>
+                      <div>IEEE: {scoreDeductions.ieee}</div>
+                      <div>Structure: {scoreDeductions.structure}</div>
+                      <div style={{ marginTop: 8 }}>Total deductions: <strong>{scoreDeductions.total}</strong></div>
                     </div>
                   )}
                 </div>
@@ -856,18 +948,25 @@ function loadPolicy(): Policy | null {
                 {/* Action Buttons */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <button
-                    onClick={() => navigate('/')}
-                    className="btn"
+                    onClick={handleSaveToHistory}
+                    disabled={isSaving}
                     style={{
                       width: '100%',
                       padding: '12px',
-                      fontSize: '16px'
+                      fontSize: '16px',
+                      background: isSaving ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.1)',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      borderRadius: '8px',
+                      color: '#fff',
+                      cursor: isSaving ? 'not-allowed' : 'pointer',
+                      transition: 'background 0.3s ease'
                     }}
                   >
-                    Analyze Another Essay
+                    {isSaving ? 'Saving...' : '💾 Save & Return Home'}
                   </button>
+
                   <button
-                    onClick={() => window.print()}
+                    onClick={handleViewHistory}
                     style={{
                       width: '100%',
                       padding: '12px',
@@ -880,8 +979,9 @@ function loadPolicy(): Policy | null {
                       transition: 'background 0.3s ease'
                     }}
                   >
-                    Export Results
+                    📜 View History
                   </button>
+
                 </div>
               </div>
             </div>

@@ -1,10 +1,11 @@
-from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi import FastAPI, HTTPException, UploadFile, File, Request
 from pydantic import BaseModel
 from typing import Optional, Dict
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pathlib import Path
 import os, json, uuid, shutil
+from datetime import datetime
 
 from scoring_engine import calculate_score  # ✅ Your scoring engine module
 
@@ -31,6 +32,9 @@ class EssayRequest(BaseModel):
 
 
 REQUIRED_KEYS = ["grammar", "sw", "ieee", "structureCritical", "structureWarning"]
+
+REMOVED_LOG_PATH = Path("output/removed_feedback.json")
+
 
 
 def coerce_nonneg_float(val) -> float:
@@ -153,114 +157,6 @@ async def analyze_essay(request: EssayRequest):
     }
 
 
-# === Trial endpoint to recompute score from current files and provided policy ===
-class RecalculateTrialRequest(BaseModel):
-    policy: Dict[str, float]
-    counts: Optional[Dict[str, int]] = None  # optional client-provided remaining counts
-
-
-@app.post("/api/score/recalculate-trial")
-async def recalculate_trial(request: RecalculateTrialRequest):
-    missing = [k for k in REQUIRED_KEYS if k not in request.policy]
-    if missing:
-        raise HTTPException(status_code=400, detail={
-            "message": "Missing required policy fields.",
-            "missing": missing
-        })
-
-    errors = {}
-    cleaned_policy: Dict[str, float] = {}
-    for k in REQUIRED_KEYS:
-        try:
-            cleaned_policy[k] = coerce_nonneg_float(request.policy[k])
-        except ValueError as e:
-            errors[k] = f"Invalid value: {request.policy[k]!r} ({e})"
-
-    if errors:
-        raise HTTPException(status_code=400, detail={
-            "message": "Invalid policy values.",
-            "errors": errors
-        })
-
-    policy = {
-        "base_score": 100,
-        "grammar_deduction": cleaned_policy["grammar"],
-        "style_deduction": {
-            "S&W": cleaned_policy["sw"],
-            "IEEE": cleaned_policy["ieee"]
-        },
-        "structure_deduction": {
-            "❌": cleaned_policy["structureCritical"],
-            "⚠️": cleaned_policy["structureWarning"]
-        },
-        "adjustments": {
-            "readability": 0,
-            "organization": 0,
-            "coherence": 0
-        },
-        "max_deductions": {
-            "grammar": 15,
-            "S&W": 20,
-            "IEEE": 10,
-            "structure": 20
-        }
-    }
-
-    # If client provided counts, compute using same decay and caps, without re-reading files
-    if request.counts is not None:
-        # Normalize keys that may come from frontend
-        n_grammar = int(request.counts.get("grammar", 0))
-        n_sw = int(request.counts.get("S&W", request.counts.get("sw", 0)))
-        n_ieee = int(request.counts.get("IEEE", request.counts.get("ieee", 0)))
-        n_struct_crit = int(request.counts.get("structure_❌", request.counts.get("structureCritical", 0)))
-        n_struct_warn = int(request.counts.get("structure_⚠️", request.counts.get("structureWarning", 0)))
-
-        def soft_decay_penalty(n: int, w: float, cap: float, decay: float = 0.9) -> float:
-            if n <= 0:
-                return 0.0
-            raw = w * (1 - decay ** n) / (1 - decay)
-            return min(raw, cap)
-
-        grammar_penalty = soft_decay_penalty(n_grammar, policy["grammar_deduction"], policy["max_deductions"]["grammar"]) 
-        sw_penalty = soft_decay_penalty(n_sw, policy["style_deduction"]["S&W"], policy["max_deductions"]["S&W"]) 
-        ieee_penalty = soft_decay_penalty(n_ieee, policy["style_deduction"]["IEEE"], policy["max_deductions"]["IEEE"]) 
-        structure_crit_pen = soft_decay_penalty(n_struct_crit, policy["structure_deduction"]["❌"], policy["max_deductions"]["structure"]) 
-        structure_warn_pen = soft_decay_penalty(n_struct_warn, policy["structure_deduction"]["⚠️"], policy["max_deductions"]["structure"]) 
-        structure_penalty = min(structure_crit_pen + structure_warn_pen, policy["max_deductions"]["structure"]) 
-
-        total_deduction = grammar_penalty + sw_penalty + ieee_penalty + structure_penalty
-        final_score = max(0, policy["base_score"] - total_deduction)
-
-        scoring_summary = {
-            "final_score": round(final_score, 1),
-            "deductions": {
-                "grammar": round(grammar_penalty, 1),
-                "S&W": round(sw_penalty, 1),
-                "IEEE": round(ieee_penalty, 1),
-                "structure": round(structure_penalty, 1),
-            },
-            "total_deductions": round(total_deduction, 1),
-            "raw_counts": {
-                "grammar": n_grammar,
-                "S&W": n_sw,
-                "IEEE": n_ieee,
-                "structure_❌": n_struct_crit,
-                "structure_⚠️": n_struct_warn,
-            },
-            "policy_used": policy,
-        }
-
-        return {"scoringSummary": scoring_summary}
-
-    # Otherwise, compute from files for current data on server
-    try:
-        scoring_summary = calculate_score(policy)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Scoring calculation failed: {str(e)}")
-
-    return {"scoringSummary": scoring_summary}
-
-
 @app.get("/api/markdown/{filename}")
 def get_markdown_file(filename: str):
     base_path = os.path.dirname(__file__)
@@ -294,3 +190,88 @@ async def upload_pdf(file: UploadFile = File(...)):
         "relative_path": f"uploads/pdfs/{stored_name}",
         "size_bytes": dest_path.stat().st_size
     }
+
+@app.post("/api/record_removed_feedback")
+async def record_removed_feedback(request: Request):
+    data = await request.json()
+
+    # Load & append removed feedback
+    REMOVED_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if REMOVED_LOG_PATH.exists():
+        try:
+            existing = json.loads(REMOVED_LOG_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing = []
+    else:
+        existing = []
+
+    entry = {
+        "essay_id": data.get("essay_id"),
+        "issue_id": data.get("issue_id"),
+        "type": data.get("type"),
+        "line_text": data.get("line_text"),
+        "mistake_text": data.get("mistake_text"),
+        "index": data.get("index"),
+        "timestamp": data.get("timestamp", datetime.utcnow().isoformat())
+    }
+    existing.append(entry)
+    REMOVED_LOG_PATH.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # ✅ Normalize policy before scoring
+    def normalize_policy(policy):
+        if not policy:
+            raise ValueError("Policy missing in request.")
+        return {
+            "base_score": 100,
+            "grammar_deduction": policy.get("grammar", 1.2),
+            "style_deduction": {
+                "S&W": policy.get("sw", 1.2),
+                "IEEE": policy.get("ieee", 2.0)
+            },
+            "structure_deduction": {
+                "❌": policy.get("structureCritical", 3.0),
+                "⚠️": policy.get("structureWarning", 1.5)
+            },
+            "max_deductions": {
+                "grammar": 15,
+                "S&W": 20,
+                "IEEE": 10,
+                "structure": 20
+            }
+        }
+
+    try:
+        normalized_policy = normalize_policy(data.get("policy"))
+        scoring_summary = calculate_score(normalized_policy)
+        return {
+            "status": "success",
+            "message": "Removed feedback recorded and score recalculated.",
+            "scoring_summary": scoring_summary
+        }
+    except Exception as e:
+        print(f"❌ Error recalculating score: {e}")
+        return {"status": "error", "message": str(e)}
+
+@app.get("/api/get_removed_feedback")
+async def get_removed_feedback():
+    if REMOVED_LOG_PATH.exists():
+        try:
+            data = json.loads(REMOVED_LOG_PATH.read_text(encoding="utf-8"))
+            return data
+        except json.JSONDecodeError:
+            return []
+    return []
+
+@app.post("/api/save_history")
+async def save_history(payload: dict):
+    history_path = Path("output/history.json")
+    try:
+        existing = []
+        if history_path.exists():
+            existing = json.loads(history_path.read_text(encoding="utf-8"))
+        existing.insert(0, payload)
+        history_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+        return {"status": "success", "message": "History saved successfully"}
+    except Exception as e:
+        print(f"❌ Failed to save history: {e}")
+        return {"status": "error", "message": str(e)}
