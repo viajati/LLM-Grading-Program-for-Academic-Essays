@@ -1,0 +1,335 @@
+# Chapter 6 Evaluation
+
+This chapter presents a comprehensive evaluation of our two-stage system, which consists of a QA model for field-level information extraction and a JSON-schema model for structured output generation. The evaluation aims to assess the system's ability to extract accurate, verifiable, and schemaconformant information from real-world component datasheets across diverse documentation conditions. We first describe the benchmark dataset, including its construction criteria and categorization based on the explicitness of ADC-related information. We then evaluate the QA model in terms of answer correctness and evidence traceability, followed by an assessment of the JSON-schema model's ability to produce semantically faithful and structurally valid outputs. Both quantitative metrics and qualitative analyses are provided to identify key strengths and limitations, offering insights into model behavior under constraint-based requirements and informing directions for improving traceability and structural reliability.
+
+## 6.1 Datasets
+
+To assess the effectiveness and robustness of the proposed QA and JSON-schema generation models, we constructed a benchmark dataset comprising 35 real-world component datasheets. These datasheets were selected from a diverse set of manufacturers and exhibit a wide range of documentation styles, particularly in their description of ADC functionality.
+
+## 6.1.1 Selection Criteria
+
+The dataset encompasses components that implement various ADC architectures, such as Successive Approximation Register (SAR) and Delta-Sigma, as well as components that lack any ADC capability. All datasheets are publicly available and follow common documentation conventions in the
+
+Table 6.1: Dataset Distribution by Documentation Condition
+
+| Category     |   Count | Examples                                              |
+|--------------|---------|-------------------------------------------------------|
+| Explicit-ADC |      15 | AD6645, ADS1118, MAX11410, AD9207, ADS8509, etc.      |
+| Implicit-ADC |      15 | AFE4400, MAX86176, MAX30112, AMC6V704, MAX86181, etc. |
+| Absent-ADC   |       5 | PCA9555, AT45DB321E, TCA6408A, TCA9554A, TX73H32      |
+
+semiconductor industry. To emulate realistic engineering workflows such as rapid component review and feature identification, we restrict the input context to the first overview page of each datasheet.
+
+## 6.1.2 Categorization for Robustness Evaluation
+
+To facilitate a systematic analysis of model performance under different documentation conditions, we introduce a three-tier classification scheme based on the explicitness of ADC-related information within each datasheet:
+
+- Explicit-ADC : The presence of ADC functionality is clearly stated, with explicit references to parameters such as resolution, architecture, and sampling rate (e.g., 12-bit SAR ADC).
+- Implicit-ADC : The datasheet suggests the existence of ADC features, but the relevant information is vague, fragmented, or only implied rather than explicitly defined.
+- Absent-ADC : The datasheet does not contain any references to ADC-related functionality.
+
+It is important to emphasize that this categorization is employed exclusively for evaluation purposes without loss of generality of the internal modeling process. The underlying system remains constraint-oriented and domain-agnostic, consistent with the foundational philosophy of the Sysmaker framework.
+
+## 6.1.3 Dataset Distribution
+
+Full Component List. For transparency and reproducibility, the complete list of evaluated datasheets is provided in Appendix B .
+
+## 6.2 QA-Model Evaluation
+
+This section evaluates the QA stage of our system, which is responsible for extracting field-level answers and their supporting evidence from datasheet overviews. Unlike the downstream JSON-schema
+
+generation, this evaluation isolates the QA component to assess two key dimensions: (1) factual accuracy of extracted values and (2) traceability of supporting sentences. By comparing LLaMA (finetuned) with Gemini (teacher baseline), we aim to understand both the strengths and limitations of answer correctness and evidence alignment under diverse documentation conditions.
+
+## 6.2.1 Evaluation Setup
+
+To assess the performance of the QA models, we evaluate their ability to independently answer fieldspecific questions and identify corresponding support sentences from component datasheets. Two models are considered in this study:
+
+- LLaMA (fine-tuned) : A supervised fine-tuned LLaMA model trained on question-answer (QA) pairs with support sentence annotations.
+- Gemini (QA-only stage) : A Gemini-based system that receives the same input prompts as LLaMA, evaluated solely on its QA performance before any downstream JSON generation.
+
+Each datasheet is queried using a dual-query format for every target field:
+
+1. Answer Query: What is the value for a specific technical field (e.g., ADC resolution, interface type)?
+2. Support Query: What sentence(s) in the datasheet support or justify the above answer?
+
+Crucially, the answer is generated independently of the support sentence. This design allows us to assess not only factual accuracy, but also the model's ability to identify traceable evidence for each claim.
+
+The evaluation covers 13 structured fields relevant to ADC characterization, including Model , Supported , Type , Resolution , SampleRates , Channels , ReferenceVoltage , SupplyVoltage , InputRanges , Interface , ControlPorts , Features , and SpecialFeatures .
+
+Both models are evaluated on a dataset of 35 real-world datasheets, as detailed in Section 6.1. This evaluation set comprises three documentation categories designed to capture varying levels of ADC-related information explicitness:
+
+- Explicit-ADC (15 components): Datasheets with clearly stated ADC specifications.
+
+Table 6.2: QA Scoring Criteria
+
+| Label                             | Answer Correct?   | Support Sentence Correct?   |
+|-----------------------------------|-------------------|-----------------------------|
+| Pass                              | Yes               | Yes                         |
+| Partial Pass (Evidence correct)   | No                | Yes                         |
+| Partial Pass (Traceability issue) | Yes               | No                          |
+| Fail                              | No                | No                          |
+
+- Implicit-ADC (15 components): Datasheets that suggest the presence of ADC features but do so in a vague or fragmented manner.
+- Absent-ADC (5 components): Datasheets without any mention of ADC functionality.
+
+This categorization enables robustness evaluation under diverse documentation conditions and reflects common real-world ambiguities in datasheet design.
+
+## 6.2.2 Scoring Criteria
+
+To evaluate the QA models in a traceability-aware manner, we adopt a two-dimensional scoring scheme that jointly considers the correctness of the answer and the validity of its supporting evidence. Each field-level response is classified into one of four outcome categories, as shown in Table 6.2.
+
+This classification enables a fine-grained analysis of model behavior, distinguishing between factual inaccuracies and evidence localization failures. For example, a model may correctly infer that a component supports a 12-bit SAR ADC, yet cite an unrelated sentence, suggesting a traceability gap rather than a reasoning error.
+
+For components in the Absent-ADC category, i.e., those that do not include any ADC-related functionality, we restrict evaluation to only two fields: Model and Supported . This reflects the constraintoriented logic of our system: if a component does not support ADC, downstream extraction of ADC parameters is logically and functionally irrelevant. This selective evaluation ensures conceptual consistency while reducing unnecessary annotation overhead.
+
+## 6.2.3 Quantitative Results
+
+We evaluate the QA performance of Gemini and LLaMA across 13 structured fields and 35 components, totaling 910 field-level predictions. Table 6.3 reports field-wise accuracy for both answer and support sentence identification, while Table 6.4 breaks down the error types by model.
+
+Gemini as Teacher Baseline. Gemini, used as the data generator for LLaMA fine-tuning, serves as a zero-shot baseline. It demonstrates strong and consistent performance across most fields, achieving perfect accuracy in foundational categories such as Model and Supported . Across all fields, Gemini exhibits minimal traceability errors and no complete failures, confirming its role as a reliable source of supervision.
+
+LLaMA'sGeneralization and Strengths. Although LLaMA was trained solely on Gemini-generated QA pairs, it demonstrates the ability to generalize beyond rote memorization. It slightly outperforms Gemini in answer accuracy on fields such as Resolution (96.7% vs. 93.3%) and SupplyVoltage (96.7% vs. 93.3%), and matches or exceeds Gemini in fields like Interface , ControlPorts , and Features . This suggests that LLaMA captures broader structural patterns from the context and learns stable answer distributions despite limited training signal granularity.
+
+Traceability Limitations. Most of LLaMA's support sentence errors occur in complex fields, particularly ReferenceVoltage , InputRanges , and SpecialFeatures , where supporting evidence is often vague, scattered, or implicit in the datasheet. As shown in Table 6.4, LLaMA frequently returns correct answers but fails to identify the correct evidence, producing many 'answer correct / support incorrect' cases. This points to a lack of alignment between answer prediction and source attribution, which may be mitigated in future work through stronger evidence-aware supervision or contrastive training objectives.
+
+Answer Stability and Constraint Usability. Despite its traceability challenges, LLaMA exhibits stable answer-level accuracy across most fields. In practical terms, this stability is sufficient for downstream use in constraint-based systems, which primarily rely on factual answer correctness rather than source citation. From a system design perspective, LLaMA's reliable answer behavior fulfills the functional needs of schema construction and constraint modeling, even if its explanations are sometimes imperfect.
+
+Future Directions. While Gemini remains a robust teacher, LLaMA shows encouraging signs of structural generalization. Its traceability gap reflects the limitations of sentence-only supervision but does not hinder its effectiveness for answer-centric tasks. Future improvements may incorporate
+
+Table 6.3: Field-Level QA Accuracy Summary
+
+| Field            |   Sample Size | LLaMA (Ans./Supp.)   | Gemini (Ans./Supp.)   |
+|------------------|---------------|----------------------|-----------------------|
+| Model            |            35 | 100.0% / 100.0%      | 100.0% / 100.0%       |
+| Supported        |            35 | 100.0% / 82.9%       | 100.0% / 100.0%       |
+| Type             |            30 | 70.0% / 83.3%        | 100.0% / 100.0%       |
+| Resolution       |            30 | 96.7% / 86.7%        | 93.3% / 93.3%         |
+| SampleRates      |            30 | 86.7% / 80.0%        | 100.0% / 96.7%        |
+| Channels         |            30 | 83.3% / 83.3%        | 93.3% / 93.3%         |
+| ReferenceVoltage |            30 | 40.0% / 36.7%        | 73.3% / 70.0%         |
+| SupplyVoltage    |            30 | 96.7% / 90.0%        | 93.3% / 86.7%         |
+| InputRanges      |            30 | 26.7% / 43.3%        | 73.3% / 73.3%         |
+| Interface        |            30 | 90.0% / 76.7%        | 70.0% / 70.0%         |
+| ControlPorts     |            30 | 93.3% / 86.7%        | 66.7% / 66.7%         |
+| Features         |            30 | 93.3% / 80.0%        | 63.3% / 60.0%         |
+| SpecialFeatures  |            30 | 100.0% / 93.3%       | 66.7% / 66.7%         |
+
+instruction tuning, multi-field contextual linking, or retrieval-augmented supervision to enhance both factual grounding and explainability.
+
+Overall Takeaway. The evaluation highlights a fundamental trade-off between answer accuracy and evidential traceability. Gemini, serving as a zero-shot teacher, maintains consistently high performance across both dimensions. Notably, LLaMA, despite being trained exclusively on Geminigenerated QA pairs, achieves comparable or even superior answer accuracy in fields such as Resolution , SupplyVoltage , and ControlPorts , suggesting effective generalization within schema-constrained settings.
+
+However, its support sentence accuracy remains limited, particularly in semantically complex fields like InputRanges and ReferenceVoltage , where multi-hop inference or domain-specific interpretation is required. As visualized in Fig. 6.1, these discrepancies reveal a gap between factual prediction and evidence grounding, underscoring the importance of traceability-aware evaluation for constraint-based applications.
+
+These findings affirm the viability of LLaMA for downstream symbolic modeling, while motivating the need for enhanced supervision strategies to ensure transparency, verifiability, and alignment between output and source.
+
+Table 6.4: Field-Level QA Outcome Breakdown (Pass / Partial / Fail)
+
+| Field            | Gemini   | Gemini          | Gemini                | Gemini   | LLaMA   | LLaMA                   | LLaMA                   | LLaMA   |
+|------------------|----------|-----------------|-----------------------|----------|---------|-------------------------|-------------------------|---------|
+| Field            | Pass     | A incorrect / S | correct A correct / S | Fail     | Pass    | A incorrect / S correct | A correct / S incorrect | Fail    |
+| Model            | 35       | 0               | 0                     | 0        | 35      | 0                       | 0                       | 0       |
+| Supported        | 35       | 0               | 0                     | 0        | 29      | 0                       | 6                       | 0       |
+| Type             | 30       | 0               | 0                     | 0        | 17      | 8                       | 4                       | 1       |
+| Resolution       | 28       | 0               | 0                     | 0        | 26      | 0                       | 3                       | 1       |
+| SampleRates      | 29       | 0               | 1                     | 0        | 24      | 0                       | 2                       | 4       |
+| Channels         | 28       | 0               | 0                     | 0        | 25      | 0                       | 0                       | 5       |
+| ReferenceVoltage | 21       | 0               | 1                     | 0        | 11      | 0                       | 1                       | 18      |
+| SupplyVoltage    | 26       | 0               | 2                     | 0        | 27      | 0                       | 2                       | 1       |
+| InputRanges      | 22       | 0               | 0                     | 0        | 7       | 6                       | 1                       | 16      |
+| Interface        | 21       | 0               | 0                     | 0        | 23      | 0                       | 4                       | 3       |
+| ControlPorts     | 20       | 0               | 0                     | 0        | 26      | 0                       | 2                       | 2       |
+| Features         | 18       | 0               | 1                     | 0        | 24      | 0                       | 4                       | 2       |
+| SpecialFeatures  | 20       | 0               | 0                     | 0        | 28      | 0                       | 2                       | 0       |
+
+## 6.2.4 Error Case Study
+
+Although both models were evaluated under the same framework, this error analysis focuses exclusively on LLaMA. Gemini, serving as the zero-shot teacher in our training pipeline, is not expected to be flawless; as observed in Section 6.1 and Fig. 6.1, it exhibits a small number of imperfect predictions, particularly in complex fields such as InputRanges or ReferenceVoltage . However, its overall behavior remains stable, accurate, and traceable, fulfilling its role as a reliable supervision source. In contrast, LLaMA presents a broader spectrum of errors that reveal valuable insights into generalization dynamics and constraint-sensitive failure patterns.
+
+To gain a deeper understanding of LLaMA's limitations, we conducted a qualitative analysis of incorrect predictions across the 35-component evaluation set. Each error was manually categorized based on its root cause. Our goal was to identify recurring failure modes and assess their potential impact on downstream constraint modeling.
+
+Error Taxonomy. Table 6.5 summarizes the six major error categories identified in the study. These categories provide a conceptual framework for analyzing the model's behavior across fields and components.
+
+Representative Cases. Several patterns emerged during our analysis:
+
+- In MAX86181 , the model misinterpreted the analog input current limit ( ± 900 nA) as the InputRanges , which expects a voltage range. This highlights the model's difficulty in differentiating between current and voltage domains.
+
+Table 6.5: Taxonomy of LLaMA QA Errors
+
+| Error Type                 | Description                                                                                                                                                                                   |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Hallucination              | The model generates a value that does not appear anywhere in the datasheet and cannot be inferred from the surround- ing context. Common in fields such as InputRanges and ReferenceVoltage . |
+| Semantic Misinterpretation | The model misinterprets the functional role of information, e.g., mistaking supply voltage ( VDD ) for reference voltage, or confusing GPIO channels with ADC inputs.                         |
+| Traceability Error         | The model produces a correct answer but fails to cite a valid support sentence, making verification impossible. Often seen as 'Not mentioned' support.                                        |
+| Incomplete Answer          | The model replies conservatively with Unknown despite con- textual cues (e.g., ADC type implied by block diagram or architectural hints).                                                     |
+| Formatting Error           | Output does not conform to the expected JSON schema. For instance, using a string instead of an empty list for InputRanges .                                                                  |
+| Over-interpretation        | The model infers a feature or capability (e.g., OffsetCalibration ) based on vague or indirect phras- ing, without direct evidence.                                                           |
+
+LLaMA Answer LLaMA Support Gemini Answer Gemini Support
+
+Figure 6.1: Field-Level QA Accuracy Comparison: LLaMA vs Gemini
+
+<!-- image -->
+
+- In MSPM0G3519 , the InputRanges field was hallucinated as 0-4095 analogValue , likely inferred from a 12-bit resolution. While the guess may be statistically plausible, it lacks textual grounding and violates traceability principles.
+- In STM32C051C6 , the model incorrectly predicted a SampleRates value of 0.4 SPS, with no supporting sentence and an obviously incorrect unit. This reflects both hallucination and formatting issues.
+- In ADC122S706 , the model predicted the Type as 'SAR' despite no such keyword appearing in the datasheet. The answer may reflect naming convention intuition, but lacks evidence, thus breaking traceability.
+- For TCA9554A and other non-ADC components, the model correctly outputs Supported = false and marks the support as 'Not mentioned.' This behavior follows training guidance but suggests an area for improvement: future versions could distinguish between 'irrelevant field' and 'undocumented value' to enhance transparency.
+- In ADC084S021 , the model misinterpreted pin names such as IN1 or IN4 as numerical voltage ranges for InputRanges , demonstrating semantic role confusion and an inability to distinguish naming from quantity.
+- In MAX30112 , the ReferenceVoltage was hallucinated from an unrelated LED voltage, showcasing the model's tendency to overgeneralize electrical roles.
+- In AD9207 , several values including ReferenceVoltage and InputRanges were fabricated despite no supporting information, and the model provided specific numbers (e.g., ± 2.5 V) with no textual basis, leading to critical hallucinations.
+
+Impact on Constraint Modeling. While many of these errors may be acceptable in general-purpose QA systems, they present risks in constraint-driven environments. Hallucinated values or misattributions can introduce invalid assumptions in downstream symbolic modeling. Additionally, traceability errors compromise the transparency and verifiability that are crucial for engineering and certification use cases.
+
+Implications for Future Work. To improve reliability and traceability, we suggest the following enhancements:
+
+- Trace-aware Supervision: Ensure that each predicted answer is explicitly anchored to a valid support sentence during training.
+- Multi-hop QA or Retrieval-Augmented Inference: Enable the model to reason across multiple supporting spans to validate and cross-check outputs.
+- Schema-Aware Output Constraints: Enforce strict adherence to output schema (e.g., list types, valid ranges) at both training and inference stages.
+- Fine-Grained Support Classification: Move beyond binary 'mentioned/not mentioned' to more expressive evidence types such as 'irrelevant,' 'structurally implied,' or 'explicitly absent.'
+
+These improvements would help bridge the gap between answer correctness and evidential alignment, enabling better integration with constraint-aware systems like Sysmaker.
+
+## 6.3 JSON-Schema Model Evaluation
+
+This section evaluates the second stage of our system: generating structured JSON outputs based on QA results. Whereas the QA model focuses on factual correctness and evidential traceability, the JSON-schema model is responsible for converting these answers into semantically faithful and schema-conformant representations. This evaluation assesses whether the generated outputs accurately reflect the intended field values and satisfy the structural constraints required for downstream integration in constraint-based modeling systems such as Sysmaker.
+
+## 6.3.1 Evaluation Setup and Metrics
+
+To evaluate the quality of structured outputs generated by our JSON-schema model, we design a twostage evaluation protocol that focuses on (1) semantic consistency with QA results, and (2) conformance to the predefined output schema. The JSON-schema model takes as input a full set of QA field answers and is expected to produce a complete JSON object that complies with our domain-specific schema constraints (as described in Section 5.2.1).
+
+Model Assumption. It is important to note that both the LLaMA-based and Gemini-based JSON generation models are conditioned on the same set of field-level QA answers, which are themselves produced by the LLaMA QA model described in Section 6.2. These QA answers are not necessarily perfect and may contain errors or ambiguities. However, in this evaluation, we do not aim to reassess the correctness of QA outputs. Instead, our focus is on the ability of the JSON-schema model to accurately and consistently translate those answers into structured JSON that (1) faithfully reflects the QA's semantic intent, and (2) satisfies schema-level constraints.
+
+This evaluation setting also reflects a realistic deployment scenario: in practice, the QA results may originate from imperfect or black-box sources. Therefore, assessing whether a downstream system can robustly convert such imperfect inputs into structurally usable data is essential for ensuring end-to-end reliability. By isolating the evaluation of semantic fidelity and structural validity, we aim to better understand the strengths and limitations of the schema generation model under real-world constraints.
+
+Evaluation Metrics. Each field in the generated JSON output is evaluated independently based on the following two criteria:
+
+- Faithful Copy. This metric assesses whether the JSON value semantically reflects the corresponding QA answer. Minor formatting differences (e.g., converting a string to a key-value object) are allowed, as long as the meaning is preserved. Fields are marked as TRUE if the answer is faithfully copied, and FALSE if the content is incorrect, missing, or structurally misleading.
+- Schema Validity. This metric verifies whether the generated JSON conforms to the required output structure using a JSON Schema validator. Fields are marked as TRUE if the content can be parsed into the expected type and format (e.g., nested objects, lists, units), and FALSE if structural violations occur.
+
+Evaluation Scope. For components that do not include ADC functionality (e.g., PCA9555 , TCA9554A ), we restrict evaluation to the Model and Supported fields only. This reflects the design of the QA stage, which is instructed to reply with false when ADC is not mentioned in the document.
+
+Result Format. All evaluation results are recorded in tabular form with the following columns:
+
+Table 6.6: Field-wise JSON Evaluation Accuracy (Percentage) for LLaMA and Gemini
+
+| Field            |   Faithful Copy (LLaMA) |   Faithful Copy (Gemini) |   JSON Valid (LLaMA) |   JSON Valid (Gemini) |
+|------------------|-------------------------|--------------------------|----------------------|-----------------------|
+| Channels         |                  0.9667 |                   0.9667 |               1      |                1      |
+| ControlPorts     |                  0.9667 |                   1      |               1      |                1      |
+| Features         |                  0.9667 |                   1      |               0.9667 |                1      |
+| InputRanges      |                  0.9667 |                   1      |               0.9667 |                0.9667 |
+| Interface        |                  0.7    |                   0.9333 |               0.9667 |                1      |
+| Model            |                  0.9143 |                   0.9714 |               1      |                1      |
+| ReferenceVoltage |                  0.9667 |                   0.8333 |               1      |                1      |
+| Resolution       |                  1      |                   1      |               1      |                1      |
+| SampleRates      |                  1      |                   0.9667 |               1      |                1      |
+| SpecialFeatures  |                  0.9667 |                   1      |               0.9667 |                1      |
+| SupplyVoltage    |                  1      |                   0.9667 |               1      |                1      |
+| Supported        |                  1      |                   1      |               1      |                1      |
+| Type             |                  1      |                   1      |               1      |                1      |
+
+Table 6.7: Field-wise JSON Evaluation Results (Raw Counts) for LLaMA and Gemini
+
+| Field            | Faithful Copy (LLaMA)   | Faithful Copy (Gemini)   | JSON Valid (LLaMA)   | JSON Valid (Gemini)   |
+|------------------|-------------------------|--------------------------|----------------------|-----------------------|
+| Channels         | 29/30                   | 29/30                    | 30/30                | 30/30                 |
+| ControlPorts     | 29/30                   | 30/30                    | 30/30                | 30/30                 |
+| Features         | 29/30                   | 30/30                    | 29/30                | 30/30                 |
+| InputRanges      | 29/30                   | 30/30                    | 29/30                | 29/30                 |
+| Interface        | 21/30                   | 28/30                    | 29/30                | 30/30                 |
+| Model            | 32/35                   | 34/35                    | 35/35                | 35/35                 |
+| ReferenceVoltage | 29/30                   | 25/30                    | 30/30                | 30/30                 |
+| Resolution       | 30/30                   | 30/30                    | 30/30                | 30/30                 |
+| SampleRates      | 30/30                   | 29/30                    | 30/30                | 30/30                 |
+| SpecialFeatures  | 29/30                   | 30/30                    | 29/30                | 30/30                 |
+| SupplyVoltage    | 30/30                   | 29/30                    | 30/30                | 30/30                 |
+| Supported        | 35/35                   | 35/35                    | 35/35                | 35/35                 |
+| Type             | 30/30                   | 30/30                    | 30/30                | 30/30                 |
+
+Field, QA Answer, JSON Value, Faithful Copy, JSON Schema Valid, Who is wrong, Note
+
+Boolean fields are represented using uppercase values ( TRUE , FALSE ) for consistency across datasets. All results are aggregated into per-component CSV reports for downstream analysis.
+
+## 6.3.2 Quantitative Results and Analysis
+
+Tables 6.6 and 6.7 summarize the comparative evaluation results of the JSON outputs generated by LLaMA and Gemini across 13 key fields. Table 6.6 reports normalized accuracy percentages for two criteria: Faithful Copy , which assesses the semantic alignment between the JSON value and its original QA answer, and JSON Validity , which evaluates compliance with the predefined schema. Complementarily, Table 6.7 presents the corresponding raw counts ( Correct / Total ) for each metric, further grounding the analysis in field-level resolution.
+
+Overall, both models achieve near-perfect performance in generating syntactically valid JSON outputs, with all fields exceeding 96% in schema conformity. This indicates that both LLaMA and
+
+<!-- image -->
+
+Figure 6.2: Per-field Faithful Copy Accuracy Comparison between LLaMA and Gemini.
+
+<!-- image -->
+
+Gemini are capable of producing machine-readable, structurally consistent outputs suitable for downstream parsing or constraint modeling.
+
+LLaMA's Competitiveness. Although the LLaMA model was trained solely on structured JSON outputs that were programmatically generated from Gemini's QA answers, it demonstrates strong generalization and semantic alignment across most fields. As illustrated in Fig. 6.2, LLaMA achieves perfect fidelity in several categories, including SampleRates , Resolution , Supported , Type , and SupplyVoltage . Notably, in the ReferenceVoltage field, often associated with numeric and analog precision, LLaMA even outperforms Gemini (0.9667 vs. 0.8333), reflecting greater stability in interpreting voltagerelated parameters. In aggregate, these results highlight LLaMA's ability to preserve semantic correctness under structured schema constraints, despite relying entirely on Gemini-derived supervision.
+
+Challenging Fields and Error Concentration. However, the performance gap widens in fields that demand more contextual inference or multi-layered mapping. In particular, Interface exhibits the lowest Faithful Copy accuracy for LLaMA (0.7000), indicating its difficulty in handling loosely defined descriptors or variable phrasing. Similarly, minor drops in the Features and ControlPorts fields (each at 0.9667) suggest that LLaMA may underperform when extracting compound features
+
+Table 6.8: Error Type Definitions
+
+| Error Type        | Description                                                                                         |
+|-------------------|-----------------------------------------------------------------------------------------------------|
+| Omission          | The JSON output failed to include information explicitly present in the QA answer.                  |
+| Hallucination     | The model introduced unsupported or fabricated content not grounded in any input evidence.          |
+| Misinterpretation | The model distorted, generalized, or simplified the semantic intent of the QA answer.               |
+| Schema Violation  | The output format violated JSON schema constraints (e.g., illegal data types or malformed objects). |
+| Truncation        | The JSON generation process was cut off, resulting in in- complete fields or abrupt terminations.   |
+| QA Fault          | The error originated from the QA stage, which produced incorrect or misleading answers.             |
+
+or enumerated control flags. These patterns are consistent with fields that often require the model to aggregate or disambiguate non-local textual signals.
+
+The discrepancy between schema validity and semantic alignment, especially in contextually complex fields, underscores the need for nuanced evaluation criteria. These observations motivate a more detailed error analysis, which we present in the following subsection.
+
+## 6.3.3 Qualitative Error Case Study
+
+To further examine the behavior of our JSON-schema models beyond aggregate metrics, we conducted a qualitative error analysis of all incorrect predictions made by LLaMA and Gemini. Each erroneous output was manually reviewed and categorized into one of six error types, as summarized in Table 6.8.
+
+Error Taxonomy. We adopt a content-based classification scheme to distinguish the root causes of failure:
+
+LLaMA Error Patterns. LLaMA exhibited 20 total errors across 13 components. The most common error type was Omission (12 cases), followed by Truncation (5 cases) and Misinterpretation (3 cases). Omission typically involved partial Model or Interface fields, especially when multiple variants or domain qualifiers were expected. For instance, in the MSPM0L2228-Q1 entry, only one model was retained in JSON despite the QA correctly listing all family variants. Similarly, Interface fields often dropped domain annotations (e.g., Digital vs. Analog), leading to semantic under-specification.
+
+Truncation errors were concentrated in a single component ( ADS8509 ), where multiple fields, namely InputRanges , Interface , ControlPorts , Features , and SpecialFeatures , were either incomplete or entirely missing from the generated JSON. Upon inspection, we observed that the QA answer for the InputRanges field was unusually long, resulting in a prompt that likely exceeded LLaMA's decoding window or internal handling capacity. As a consequence, the model failed to continue generating the remaining fields.
+
+Interestingly, Gemini was able to gracefully handle the same input without exhibiting any truncation behavior. This contrast highlights a notable robustness gap: Gemini appears more resilient in processing verbose or structurally deep answers within limited context budgets, possibly due to superior internal compression or reranking mechanisms. From a system design perspective, this example suggests that efficient handling of long or dense input contexts, particularly in schema-constrained generation, is an area where LLaMA could benefit from architectural or prompt-level improvements inspired by Gemini's behavior.
+
+Gemini Error Patterns. Gemini exhibited 13 total errors, spanning a broader distribution of types. In contrast to LLaMA, Gemini's dominant error types were more evenly split: Omission (4), Misinterpretation (3), Hallucination (2), QA Fault (2), and Schema Violation (1). This reflects its robustness in structure, but increased vulnerability to semantic generalization or unsupported inference.
+
+Hallucination occurred in components such as AD9207 , where fabricated ReferenceVoltage values were generated without grounding. Misinterpretation often involved Interface or SampleRates , where fallback heuristics led to lossy simplifications. Notably, Gemini's QA-generated answers occasionally contained errors ( QAFault ), which were faithfully copied into JSON (e.g., MAX86181 missing reference voltage).
+
+Comparative Insight. While both models demonstrate high structural validity, their semantic vulnerabilities differ. LLaMA tends to omit fine-grained structural distinctions (e.g., domains, model variants), likely due to its decoding and copying strategies under schema constraints. Gemini, by contrast, occasionally hallucinates plausible-looking values or generalizes beyond evidence, reflecting the trade-offs of its zero-shot inference behavior.
+
+These observations support a multi-pronged refinement strategy: schema-aware enforcement for
+
+Figure 6.3: Distribution of Error Types for LLaMA and Gemini
+
+<!-- image -->
+
+LLaMA, and evidence-anchored supervision for Gemini. Representative examples of each error type are discussed below.
+
+To better illustrate the qualitative differences between the two models, we plot the distribution of error types in Fig. 6.3. LLaMA exhibits a high concentration of Omission and Truncation errors, often failing to reproduce answers when QA inputs are excessively long or semantically fragmented. This is particularly evident in components like ADS8509 , where the model fails to output several fields after encountering a long InputRanges answer.
+
+In contrast, Gemini shows a wider spread of error types. While its JSON outputs are structurally more stable (fewer truncations), it suffers from Hallucination and QA Fault , where unsupported information is introduced or QA responses deviate from ground truth. These errors reflect Gemini's tendency to overgeneralize or infer beyond textual evidence, which, while beneficial in fluent text generation, can lead to subtle inaccuracies in constrained tasks.
+
+## Representative Errors.
+
+- Omission (LLaMA): MSPM0L2227-Q1 - JSON omitted the 'Domain' attribute from the Interface field despite being present in the QA.
+- Truncation (LLaMA): ADS8509 - Several fields such as InputRanges and SpecialFeatures were incompletely serialized.
+
+- Misinterpretation (Gemini): AMC6V704 - The Interface field in JSON included only SPI , failing to represent the full multi-protocol support from QA.
+- Hallucination (Gemini): AD9207 - Gemini fabricated a set of external references not found in the original text.
+- QA Fault (Gemini): ADPD1080 - QA answer claimed Channels = 1 despite no supporting sentence, and the JSON retained this hallucinated value.
+
+## 6.3.4 Discussion and Summary
+
+The results of our evaluation reveal a consistent pattern across both models: while schema-constrained generation is largely successful in producing structurally valid outputs, semantic correctness remains the primary source of divergence. Notably, most errors stem not from formatting issues but from gaps in faithfully reflecting the intended QA answers, either through omission, simplification, or misalignment.
+
+One key insight concerns the assumed correctness of QA inputs. As noted in Section 6.2, the JSON-schema model evaluation is conducted under the assumption that QA answers are correct. However, our qualitative analysis in Section 6.3.3 reveals that a subset of errors originates from faulty QA inputs, particularly in Gemini's case, where hallucinated or imprecise answers were faithfully copied into the final JSON output. This finding suggests that even a high-performing JSON generator remains inherently constrained by the quality of upstream supervision. In other words, QA correctness forms a hard upper bound for downstream structured accuracy.
+
+Therefore, we posit that improving QA quality, especially in high-complexity fields such as ReferenceVoltage or Interface , can directly enhance JSON fidelity. This also underscores the importance of end-to-end validation strategies that trace errors back to their original source rather than isolating stages in pipeline evaluation. Future iterations of the system may incorporate dynamic QA verification mechanisms or self-reflective feedback loops during generation to detect upstream inconsistencies in real time.
+
+In summary, both LLaMA and Gemini exhibit high structural reliability but differ in their failure modalities. LLaMA's omission and truncation issues indicate potential limitations in decoding behavior or schema token planning, while Gemini's hallucination and QA-induced faults point to the risks of zero-shot inference without explicit grounding. These complementary failure patterns motivate
+
+a hybrid strategy, leveraging Gemini's stability as a teacher and LLaMA's compositional strengths under constraint, as a promising direction for further development.

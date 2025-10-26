@@ -1,0 +1,105 @@
+# Chapter 4 Technical Approach
+
+The proposed technical approach addresses the longstanding challenge of transforming unstructured datasheet text into structured, constraint-aware representations that are suitable for downstream reasoning and automated design. Our methodology emphasizes robustness, accuracy, and traceability: robustness against heterogeneous formats and terminology, accuracy in mapping field-specific values to technical concepts, and traceability by grounding each extracted item in its originating sentence. To achieve these objectives, we combine LLMs with a domain-specific JSON schema, supported by mechanisms for behavior control and supervision. The framework follows a hybrid model strategy that leverages Gemini for high-quality supervision and LLaMA for efficient fine-tuned deployment, thereby balancing reliability with openness and scalability.
+
+## 4.1 Problem Definition
+
+Automated extraction of component specifications from datasheets remains a fundamental yet unresolved challenge in EDA. Datasheets, although authoritative sources of technical information, are often long, unstandardized documents characterized by inconsistent formatting, varied terminology, and heterogeneous structures across manufacturers and device families.
+
+This study focuses on the structured extraction of constraint-aware, semantically meaningful representations from such unstructured datasheet content. In particular, we target two highinformation-density sectionsOverview and Key Features -as the primary input sources. These sections are typically designed to summarize the core capabilities of the component and frequently encapsulate critical electrical and functional specifications in a condensed textual format.
+
+Several challenges emerge in this context:
+
+- Format and linguistic variability : Different vendors employ diverse layouts and terminolo-
+
+gies, even for components with similar functions.
+
+- Limitations of traditional parsing and LLM-only approaches : Rule-based extraction methods often fail due to a lack of structural regularity, while purely generative LLM approaches tend to overfit, generate hallucinated values, or struggle with aligning field-specific outputs to grounded context.
+
+To address these challenges, we formulate the task as a semantic parsing problem: the goal is to extract structured key-value representations aligned with a predefined JSON schema from selected portions of the datasheet.
+
+- Input : A chunk of text extracted from the Overview and Key Features sections of a datasheet.
+- Output : A structured JSON object describing technical fields such as ADC resolution, power supply range, or SPI configuration.
+
+The design requirements guiding this task are as follows:
+
+- No hallucination : Only explicitly stated information should appear in the output.
+- Field-specific precision : Each output field must be accurately mapped to the corresponding technical concept in the text.
+- Constraint compatibility : The resulting representation must support downstream integration with constraint solvers and symbolic reasoning engines.
+
+## 4.2 Model Selection Rationale
+
+To balance performance, controllability, and cost, we adopt a hybrid LLM strategy: Gemini [TAB + 23] is used for training data generation, while LLaMA [GDJ + 24] is used for downstream deployment.
+
+Gemini, a commercial foundation model, is selected for its accessible and stable API, high accuracy in field-specific QA tasks, and robust instruction adherence. In contrast to other proprietary models such as OpenAI's ChatGPT, Gemini offers a free-tier API with sufficient reliability for largescale automated supervision. This makes it particularly suitable for generating both QA pairs and structured JSON annotations used in downstream fine-tuning, without introducing substantial cost or integration barriers.
+
+Figure 4.1: Overview of the dual-stage inference pipeline. The left pipeline uses Gemini for QA and JSON generation, while the right pipeline uses fine-tuned LLaMA for local inference.
+
+<!-- image -->
+
+In contrast, LLaMA is selected for its openness, fine-tuning flexibility, and low deployment overhead. We fine-tune the unsloth/llama-3-8b-bnb-4bit model using Gemini-generated supervision to enforce domain-specific constraints and reduce hallucination. Its compact memory footprint enables fast, local inference without reliance on external APIs or commercial services.
+
+This design follows a 'distill-and-deploy' paradigm: Gemini serves as a high-quality oracle for bootstrapping supervision, while LLaMA replicates this behavior after fine-tuning. Our strategy is conceptually aligned with the Self-Instruct framework [WKM + 22], which leverages powerful models to guide the adaptation of smaller, controllable models via instruction tuning.
+
+## 4.3 Dual-Model Pipeline Overview
+
+Weframe the structured extraction task as a transformation from unstructured datasheet text to semantically organized JSON representations. Specifically, given a chunk of text, typically drawn from the Overview or Key Features sections, the system is expected to extract field-specific values and produce a machine-readable JSON object aligned with a predefined schema. To accomplish this, we propose two complementary pipelines as illustrated in Fig. 4.1.
+
+Model 1: Two-Round Gemini (Inference-Oriented) The first pipeline leverages Gemini to per-
+
+form structured extraction in two stages:
+
+1. Field-specific Question Answering : For each field defined in the schema (e.g., ADC Resolution , Voltage Range ), a targeted query is constructed and posed to Gemini along with the datasheet chunk.
+2. Answer-to-JSON Conversion : The resulting answers are parsed and assembled into a structured JSON object that aligns with the expected output schema.
+
+This approach is designed for robustness and accuracy, taking advantage of Gemini's reliable instructionfollowing behavior and contextual reasoning. However, its reliance on proprietary APIs limits its applicability for offline or open deployment scenarios.
+
+- Model 2: Two-Stage supervised fine-tuning LLaMA (Trainable and Deployable) The second pipeline employs supervised fine-tuning on LLaMA in two stages:
+1. Stage 1 - QA-LLaMA : The model is fine-tuned using field-specific QA pairs generated by Gemini, learning to answer technical questions grounded in datasheet text.
+2. Stage 2 - JSON-LLaMA : A second LLaMA model is trained to synthesize full JSON objects from datasheet chunks, using Gemini-generated structured outputs as targets.
+
+Once trained, this pipeline enables direct inference from datasheet chunks to structured outputs, without the need for external APIs or multi-step interaction.
+
+Comparison and Rationale Model 1 offers high answer consistency and low hallucination rates, making it suitable for scenarios where inference quality is paramount. Model 2, by contrast, enables full control over model behavior and deployment, making it more appropriate for integration into automated pipelines or locally hosted design environments. Together, these two pipelines provide a flexible trade-off between stability and autonomy.
+
+## 4.4 Semantic JSON Schema Construction
+
+A central aspect of the proposed framework is the design of a semantically structured output format that supports downstream constraint-based reasoning. To achieve this, we construct a domain-specific JSON schema that represents key electrical and functional attributes of COTS components. The schema is carefully designed to reflect engineering semantics and enable symbolic integration with constraint solvers and design automation tools.
+
+The schema adheres to three primary design principles. First, each key corresponds to a clearly defined semantic feature, such as ADC resolution, power supply voltage, or SPI configuration mode. This semantic clarity ensures that extracted values can be accurately interpreted and compared across components. Second, the schema is aligned with constraint modeling needs: it encodes not only raw parameter values but also structural relationships such as valid conditions, multiple ranges, and device variants. Third, the schema explicitly accounts for uncertainty and ambiguity, allowing fields to take values such as "Unknown" or null , and to include flags like "Selectable" when user-configurable options are implied in the text.
+
+The schema is organized around commonly encountered functional domains in embedded systems. For analog-to-digital converters (ADC), the schema includes fields such as Resolution , SampleRates , ReferenceVoltage , and InputRanges , often accompanied by conditional constraints that reflect reference voltage requirements or gain settings. For serial interfaces such as SPI, the schema captures parameters including MaxClockRate , ClockControl (i.e., phase and polarity), data width, duplex mode, and the presence of ChipSelect signals. Power-related fields include input voltage ranges, organized into structured entries that distinguish between analog, digital, and I/O domains.
+
+To handle datasheets that specify multiple device variants within the same document, the schema supports multi-model representation: each variant is expressed as a separate JSON object with its own set of values. Additionally, list-based substructures are used to represent multiple valid options when specified, such as several SPI clock rates, voltage ranges, or supported modes.
+
+While the current schema emphasizes ADCs, signal interfaces, and power domains, it has been designed with extensibility in mind. Additional domains-such as timers, PWM modules, or communication peripherals (e.g., I 2 C, UART)-can be supported through new keys or nested structures. This modularity ensures that the schema can evolve with minimal disruption to existing tooling, while maintaining compatibility with constraint-based reasoning engines.
+
+## 4.5 Model Behavior Control
+
+To ensure reliable and semantically accurate outputs, our system incorporates several techniques for controlling model behavior at both the prompting and fine-tuning stages. These controls are critical for minimizing hallucination, enforcing schema consistency, and aligning field outputs with their intended meanings.
+
+At the core of the system is a field-specific prompting strategy. Rather than relying on generic prompts or end-to-end instructions, we design one query per schema field, tailored to the technical language and data type expected for that field. For example, queries targeting ADC resolution explicitly mention bit depth, while queries for voltage ranges request both upper and lower bounds. Each prompt includes a fallback rule-if the information is not explicitly stated in the input, the model is instructed to return a predefined default such as "Unknown" or null . This design not only enhances robustness but also improves alignment with the constraint-aware schema.
+
+In addition to schema-aligned output generation, we extend the QA fine-tuning stage by requiring the model not only to answer questions but also to identify the specific sentence or fragment within the input that supports its answer. This explicit grounding enhances the interpretability of the system and mitigates the 'black-box' nature of language model reasoning. During evaluation, this traceability enables automated checking of whether a field-level answer is justifiably inferred from the given context. To our knowledge, such a traceability mechanism has not been explicitly adopted in existing schema-based pipelines for automated COTS datasheet analysis.
+
+For Gemini, field-specific prompting is applied in both question-answer generation and schemaaligned output construction. Responses from Gemini are post-processed using regular expressionbased filters to remove markdown syntax, standardize units, and normalize values (e.g., converting '3.3 V' and '3.3V' to "Value": 3.3, "Unit": "V" ). These cleaned answers are used both to construct training examples for the LLaMA-based models and to generate ground-truth JSONs for schema-level supervision.
+
+During model training, we adopt a staged fine-tuning strategy that emphasizes both factual precision and format compliance. In the first stage, the QA-LLaMA model is trained using concise, Gemini-generated answers, along with their supporting evidence sentences. We apply SQuAD2-style training [RJL18] to teach the model to return short, factual responses and to avoid answering when no evidence is present, following best practices for unanswerable QA [CTS + 24]. In the second stage, the JSON-LLaMA model is trained on full-schema outputs, using Gemini-constructed JSONs as supervision. The fine-tuning objective includes adherence to the JSON format, correct data typing, and accurate field mapping.
+
+Throughout both stages, hallucination is explicitly penalized. The models are never rewarded for inferring values not grounded in the input. This is enforced both through dataset construction,
+
+which ensures that each answer is traceable to input evidence, and through prompt formulation, which explicitly forbids guessing. As a result, the final model exhibits robust behavior even in the presence of vague or incomplete inputs, reliably defaulting to safe fallback values when necessary.
+
+Two classes of prompts are designed in this system. The first class consists of field-specific QA prompts , which are designed to extract individual parameter values. These prompts are concise, unambiguous, and include explicit fallback rules. The second class defines the structure and logic of fullschema extraction. These prompts include detailed field-wise instructions, data type requirements, and fallback behavior. A complete example of this structured prompt is provided in Appendix A.
+
+## 4.6 Retrieval-Augmented Foundation
+
+Although our final inference pipeline does not explicitly incorporate a retriever module, the data generation and training strategy are deeply inspired by the principles of RAFT. [ZPJ + 24] In particular, we adopt a retrieval-oriented supervision approach in which each schema field is associated with a semantically meaningful query, and relevant input chunks are preselected using a content-aware segmentation strategy.
+
+To simulate the behavior of a retriever, we begin by dividing each datasheet into coherent text chunks, with an emphasis on semantically dense regions such as Overview , Features , and Electrical Characteristics . These chunks are manually or heuristically selected based on section titles and formatting cues. For each schema field (e.g., ADC resolution, reference voltage, interface type), a field-specific query is issued against these selected chunks using Gemini (see Section 4.5), which serves as an oracle-level retriever-reader combination.
+
+This approach produces high-quality field-wise QA pairs that are inherently retrieval-grounded. That is, each answer is based on a specific datasheet segment that was semantically matched to the query. These QA pairs are used to train a question-answering model (QA-LLaMA) capable of fieldlevel inference. The same retrieved answers are subsequently integrated into structured outputs for schema-level supervision (JSON-LLaMA), thereby preserving the alignment between question, evidence, and final structured representation. We explain in more detail in Chapter 5.
+
+By adopting this offline retrieval-aware construction pipeline, we retain many of the benefits of RAFT, including field-level grounding, reduced hallucination, and interpretable supervision, all without incurring the complexity or runtime overhead of a trainable retriever during inference. In future
+
+work, the retrieval stage may be made adaptive through integration with embedding-based similarity search, but we find that our current approach already yields high-quality supervision with minimal noise.

@@ -1,0 +1,73 @@
+# Chapter 1 Introduction
+
+This chapter introduces the motivation and key contributions of this thesis, and concludes with an outline of the thesis structure.
+
+## 1.1 Motivation
+
+Commercial off-the-shelf (COTS) components are essential to modern electronic system design, yet their datasheets remain unstructured, inconsistent, and difficult to integrate into automated workflows. Designers must manually extract key specifications such as voltage ranges, protocol support, and usage constraints while ensuring compatibility with constraint-aware systems. Existing language model-based methods often lack semantic grounding and fail to produce outputs suitable for formal reasoning.
+
+## 1.1.1 Unstructured Datasheets and AI Limitations
+
+COTS component datasheets present significant challenges for both human designers and machine learning systems due to their inherently unstructured and vendor-specific nature. Key technical specifications are often distributed across multiple sections, expressed using inconsistent terminology and formatting conventions, thereby requiring manual cross-referencing and expert interpretation even for basic design tasks.
+
+From the perspective of automated processing, these inconsistencies introduce substantial obstacles to reliable information extraction. The absence of standardized semantic markup, combined with long-range contextual dependencies and fragmented descriptions, complicates the application of natural language processing (NLP) techniques. Rule-based approaches are brittle and difficult to generalize, while large language models (LLMs) relying solely on inference frequently produce hal-
+
+lucinated or semantically invalid outputs, particularly in safety- or constraint-critical design contexts.
+
+These limitations highlight a critical gap: the information contained in COTS datasheets, even when successfully extracted, cannot be readily transformed into structured, constraint-aware representations suitable for symbolic modeling or formal reasoning tasks. Addressing this gap is essential for enabling the reliable integration of AI technologies into system-level electronic design workflows.
+
+## 1.1.2 Gaps in Constraint-Aware Representations
+
+Constraint-aware modeling in system-level electronic design necessitates not only the extraction of parameter values, but also the capture of structured semantic context and conditional dependencies. Accurate reasoning about component compatibility, timing, power behavior, or signal integrity requires formal representations that encode relationships between parameters-such as the dependency of an ADC's effective resolution on its supply voltage, reference configuration, or sampling mode. Similarly, certain features may only be available under specific operational conditions, such as particular clock polarities or power domains.
+
+Symbolic modeling frameworks, including tools like Sysmaker, rely on representations that explicitly define value domains, inter-parameter constraints, and requirement-provision mappings to perform tasks such as satisfiability checking, design validation, and configuration space exploration. However, such relational semantics are rarely stated explicitly in COTS datasheets. Instead, they are often implied through natural language phrasing or distributed across disconnected tables and notes.
+
+As a result, even when individual fields are successfully extracted, the resulting data is typically semantically incomplete and structurally incompatible with constraint-aware modeling workflows. This misalignment presents a major barrier to the direct integration of datasheet information into formal reasoning systems.
+
+## 1.1.3 Overview-Driven Semantic Extraction
+
+Akey observation motivating this research is that many COTS datasheets present a concentrated summary of functional and electrical characteristics in the 'Overview' or 'Key Features' section, typically located on the first page. This section often encapsulates critical semantic information-such as voltage levels, supported interfaces, signal types, and usage constraints-that are otherwise dispersed throughout the document.
+
+Leveraging this high-density semantic anchor, this thesis proposes a semantic extraction pipeline
+
+tailored for constraint-aware modeling. Instead of employing a retriever-based architecture, our method adopts a fixed-context design in which the entire Overview page serves as the sole input for all downstream predictions. A LLM is used to answer field-specific questions directly from this context, producing both concise answers and their corresponding support sentences. These results are then structured into schema-conformant JSON representations by a second-stage model trained to generate structured outputs aligned with the defined schema.
+
+By transforming high-level natural language descriptions into formal, machine-usable constraints, this pipeline bridges the gap between unstructured datasheet documentation and symbolic design automation workflows. The resulting outputs are directly consumable by constraint modeling frameworks such as Sysmaker, enabling scalable, verifiable integration of COTS components into embedded system design processes.
+
+## 1.1.4 From Heuristics to Semantic Reasoning
+
+While recent advancements have improved various aspects of design automation, the extraction and structuring of technical data from COTS datasheets remain largely manual. Rule-based systems-such as handcrafted templates and ontology-driven pipelines-offer domain-specific transparency but lack scalability across heterogeneous datasheet formats. More recent methods leveraging machine learning and NLP improve robustness but often focus on shallow field extraction, such as parameter values or keyword-based summaries, without modeling the deeper semantics and conditional logic essential for design reasoning.
+
+Notable examples such as FASCINET's datasheet scrubbing techniques or model-based systems like Flux demonstrate the promise of learning-based approaches, yet they still fall short of capturing inter-parameter constraints or requirement-provision alignment. As such, most existing pipelines fail to produce structured, constraint-aware representations that support downstream tasks such as design-space exploration or symbolic validation.
+
+Recent progress in LLMs offers a compelling alternative. These models enable the transformation of unstructured documentation into semantically rich, structured representations when guided by domain-specific prompts and high-density input. This thesis builds on these capabilities by proposing a semantic extraction framework that uses the Overview section of the datasheet-typically located on the first page-as the sole input context. The Overview serves as a dense semantic anchor that summarizes key parameters, constraints, and capabilities, enabling efficient extraction without relying on
+
+document-wide retrieval.
+
+Initial experiments explored a retrieval-based design that employed field-specific queries to extract relevant chunks from the full datasheet. However, empirical results showed that using the Overview alone consistently outperformed the retriever-based variant in both extraction accuracy and interpretability. This observation suggests that the Overview section inherently provides sufficient semantic coverage to fulfill the role of a retriever, while simplifying the pipeline and improving controllability.
+
+To summarize, this work is positioned at the intersection of language model inference, constraintaware representation, and symbolic reasoning. It addresses a critical gap in datasheet automation by leveraging structured overview sections and LLM-guided semantic extraction to support robust, interpretable, and scalable integration into system-level design tools.
+
+## 1.2 Contributions
+
+The core contribution of this thesis is a semantic extraction framework that makes unstructured COTS datasheets directly usable for automated design. By leveraging the high-density Overview section, the proposed method achieves robust and accurate extraction of constraint-aware representations that are both traceable to source sentences and immediately integrable into symbolic tools such as Sysmaker . This capability turns otherwise ambiguous and fragmented documentation into verifiable, machine-readable models, enabling engineers to filter, query, and validate component choices with unprecedented efficiency.
+
+The main contributions are summarized as follows:
+
+## · Overview-Based Semantic Extraction:
+
+Demonstrates that focusing exclusively on the 'Overview' section of datasheets yields robust and efficient semantic extraction. Unlike retrieval-based approaches that risk introducing irrelevant noise, this strategy leverages the high semantic density of the Overview to achieve both accuracy and traceability-each extracted item can be directly verified against its source sentence. This design simplifies the pipeline while ensuring the structured outputs remain reliable inputs for the Sysmaker framework.
+
+## · Representation Schema for Constraint Modeling: Introduces a constraint-aware JSON schema
+
+that goes beyond simple key-value extraction by explicitly encoding parameter domains, crossfield dependencies, and conditionally valid configurations. This enables direct use in symbolic reasoning and satisfiability analysis, turning free-form datasheet text into verifiable models that can be seamlessly integrated with formal design and verification tools.
+
+- Two-Stage Fine-Tuning Strategy: Achieves higher robustness and structural fidelity by separating field-level extraction from schema-conformant generation. The pipeline first fine-tunes a QA model with Gemini-generated supervision to ensure precise, evidence-grounded answers, and then employs a second model to synthesize full JSON outputs. This division of responsibilities outperforms single-model approaches by improving both answer consistency and schema reliability.
+- Efficient Deployment with Open Models: Enables practical and reproducible deployment by implementing the pipeline entirely with open-source LLaMA models that run efficiently on a single RTX 4090 GPU. This design lowers hardware barriers, ensures accessibility beyond large data centers, and makes the framework adoptable in both academic research and industrial applications.
+- Integration and Evaluation within System Design Tools: Validates the practical impact of the framework by integrating it into the Sysmaker toolchain, where it successfully supports reasoning and verification tasks on real component models. This end-to-end evaluation not only demonstrates immediate applicability but also highlights clear directions for future enhancement.
+
+## 1.3 Thesis Organization
+
+This thesis is organized as follows. Chapter 1 introduces the motivation behind structured semantic extraction from COTS datasheets, outlines the challenges associated with ambiguity, format variation, and constraint inconsistency, and presents an overview of the proposed solution. Chapter 2 reviews relevant literature across three domains: information extraction, LLM-based QA systems, and constraint modeling in engineering contexts. Chapter 3 provides a high-level overview of the proposed system architecture, highlighting its modular design and integration with Sysmaker. Chapter 4 explains the core design of the two-stage LLM pipeline, including prompt strategies, schema
+
+alignment, and techniques for mitigating hallucination and enhancing traceability. Chapter 5 details the implementation of both the Gemini-based and fine-tuned LLaMA components, including training procedures, data preprocessing, and integration with symbolic engines. Chapter 6 presents the experimental setup and results, comparing accuracy, structural completeness, and constraint fidelity across multiple extraction strategies. Finally, Chapter 7 concludes the thesis and discusses future research directions, such as adaptive schema evolution and broader integration with EDA pipelines.

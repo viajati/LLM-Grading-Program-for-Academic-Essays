@@ -17,25 +17,46 @@ const HistoryPage: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // ✅ Load history from backend instead of localStorage
+    const loadHistoryFromBackend = async () => {
+      try {
+        const response = await fetch('/api/debug_history');
+        const data = await response.json();
+        
+        if (data.latest_entry) {
+          // Convert backend format to frontend format
+          const historyEntries: HistoryEntry[] = [{
+            essayTitle: data.latest_entry.essay_id || "Unknown Essay",
+            date: new Date().toISOString().slice(0, 10), // Use current date
+            markdownFile: "overall_feedback"
+          }];
+          setHistoryData(historyEntries);
+        } else {
+          // Fallback to sample data if no backend history
+          const sample: HistoryEntry[] = [
+            {
+              essayTitle: "The Role of Smart Wearables in Future Healthcare",
+              date: "2024-06-01",
+              markdownFile: "overall_feedback",
+            },
+          ];
+          setHistoryData(sample);
+        }
+      } catch (error) {
+        console.error('Failed to load history from backend:', error);
+        // Fallback to sample data
+        const sample: HistoryEntry[] = [
+          {
+            essayTitle: "The Role of Smart Wearables in Future Healthcare",
+            date: "2024-06-01",
+            markdownFile: "overall_feedback",
+          },
+        ];
+        setHistoryData(sample);
+      }
+    };
 
-    /*
-    // 🔒 Login-protected version (for future)
-    if (!user) {
-      navigate('/login');
-      return;
-    }
-    const allHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
-    setHistoryData(allHistory[user.email] || []);
-    */
-    const sample: HistoryEntry[] = [
-      {
-        essayTitle: "The Role of Smart Wearables in Future Healthcare",
-        date: "2024-06-01",
-        markdownFile: "overall_feedback",
-      },
-    ];
-    const stored = localStorage.getItem("essay-feedback-history-debug");
-    setHistoryData(stored ? JSON.parse(stored) : sample);
+    loadHistoryFromBackend();
   }, []);
 
   const goToFeedback = (entry: HistoryEntry) => {
@@ -47,14 +68,30 @@ const HistoryPage: React.FC = () => {
     });
   };
 
-  const handleDelete = (index: number) => {
-    setHistoryData((prev) => {
-      const arr = [...prev];
-      arr.splice(index, 1);
-      localStorage.setItem("essay-feedback-history-debug", JSON.stringify(arr));
-      return arr;
-    });
-    showNotification("Entry deleted.", "success");
+  const handleDelete = async (index: number) => {
+    try {
+      // ✅ Delete from backend
+      const response = await fetch('/api/delete_history_entry', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ index })
+      });
+      
+      if (response.ok) {
+        // ✅ Update local state
+        setHistoryData((prev) => {
+          const arr = [...prev];
+          arr.splice(index, 1);
+          return arr;
+        });
+        showNotification("Entry deleted.", "success");
+      } else {
+        showNotification("Failed to delete entry.", "error");
+      }
+    } catch (error) {
+      console.error('Delete failed:', error);
+      showNotification("Failed to delete entry.", "error");
+    }
   };
 
   const handleDownload = async (entry: HistoryEntry) => {
@@ -92,22 +129,38 @@ const HistoryPage: React.FC = () => {
         {historyData.map((entry, index) => (
           <div
             key={index}
+            onClick={() => goToFeedback(entry)}
             style={{
               marginBottom: 32,
               padding: 20,
               background: "#ffffff10",
               borderRadius: 12,
               position: "relative",
+              cursor: "pointer",
+              transition: "all 0.3s ease",
+              border: "1px solid rgba(255, 255, 255, 0.1)",
             }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#ffffff15";
+              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.2)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#ffffff10";
+              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.1)";
+            }}
+            title="Click anywhere to view full feedback"
           >
             <h2
-              onClick={() => goToFeedback(entry)}
-              style={{ cursor: "pointer", color: "#ffd166" }}
-              title="Open full feedback"
+              style={{ 
+                color: "#ffd166",
+                marginBottom: 8,
+                fontSize: "1.4rem",
+                fontWeight: "600"
+              }}
             >
               {entry.essayTitle}
             </h2>
-            <p>
+            <p style={{ margin: "8px 0", color: "#e0e0e0" }}>
               <strong>Date:</strong> {entry.date}
             </p>
             <div
@@ -121,7 +174,7 @@ const HistoryPage: React.FC = () => {
                 color: "#ccc",
               }}
             >
-              🔍 Click the title to view full markdown summary on a new page.
+              🔍 Click anywhere on this card to view full feedback summary.
             </div>
 
             <div
@@ -135,14 +188,20 @@ const HistoryPage: React.FC = () => {
             >
               <button
                 className="btn"
-                onClick={() => handleDownload(entry)}
+                onClick={(e) => {
+                  e.stopPropagation(); // Prevent card click
+                  handleDownload(entry);
+                }}
                 style={{ fontSize: 14, padding: "6px 12px" }}
               >
                 Download
               </button>
               <button
                 className="btn"
-                onClick={() => handleDelete(index)}
+                onClick={(e) => {
+                  e.stopPropagation(); // Prevent card click
+                  handleDelete(index);
+                }}
                 style={{
                   fontSize: 14,
                   padding: "6px 12px",

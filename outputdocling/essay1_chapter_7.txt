@@ -1,0 +1,25 @@
+# Chapter 7
+
+## Conclusions and Future Work
+
+This chapter concludes the thesis by summarizing the main contributions and highlighting their significance, followed by a discussion of promising directions for future research and development.
+
+## 7.1 Conclusions
+
+This thesis presents a semantic extraction framework for transforming unstructured COTS datasheets into structured, constraint-aware representations. By leveraging the high-density content found in Overview sections, the proposed method bypasses document-wide retrieval and enables precise, fieldaligned extraction via a two-stage pipeline. This pipeline combines Gemini-based supervision for QA generation with fine-tuned LLaMA models for schema-compliant JSON synthesis, achieving both structural fidelity and interpretability.
+
+Empirical results demonstrate that the extracted representations capture key electrical and interface characteristics with high accuracy, while remaining compatible with symbolic reasoning frameworks such as Sysmaker. The designed schema supports the expression of value domains, conditional constraints, and configuration-specific attributes, facilitating downstream applications including design validation, feature composition, and constraint checking.
+
+Overall, this work contributes to the broader goal of automating design knowledge acquisition from technical documentation. It demonstrates the viability of using fixed-context language models for constraint-oriented modeling, and establishes a methodology that balances robustness, transparency, and deployment flexibility-providing a foundation for future extensions toward generalizable, machine-interpretable engineering specifications.
+
+## 7.2 Future Work
+
+This thesis introduces a generalizable pipeline for constraint-oriented information extraction from COTS datasheets using LLMs. While the evaluation centers on ADCs as a representative component class, the methodology itself is component-agnostic and readily extensible to a wider range of electronic devices. Several directions merit further investigation to enhance the scalability, accuracy, and practical applicability of the proposed framework.
+
+First, extending the pipeline to encompass additional component types-such as timers, power management ICs, communication interfaces (e.g., UART, I 2 C), or even complex SoCs-would further demonstrate the generality of the approach. Moreover, incorporating supplementary sections of datasheets, including Electrical Characteristics, Timing Diagrams, and Functional Descriptions, could enrich the semantic coverage and enable finer-grained constraint modeling.
+
+Second, the inference process itself could benefit from improved structural rigor. Although the current schema encodes key parameters and conditional constraints, future models may incorporate stricter type enforcement, inter-field consistency checks, and more robust decoding strategies to reduce hallucinations and enhance generalization across diverse datasheet formats.
+
+Third, while Gemini-generated supervision facilitates scalable training data construction, its output quality is not always consistent. The introduction of high-quality, manually curated annotations-particularly for ambiguous cases or structurally complex components-could significantly improve model fidelity. A hybrid supervision strategy that combines automated generation with targeted manual refinement may offer an optimal balance between scalability and precision.
+
+Finally, deeper integration with the Sysmaker design framework presents an important opportunity for downstream validation. Future research may explore the use of satisfiability solvers, symbolic simulation, or design-space exploration engines to verify the correctness and completeness of extracted representations. Realizing a fully automated, closed-loop workflow-from unstructured datasheets to constraint-validated design artifacts-would represent a substantive advancement toward practical, AI-driven system design automation.

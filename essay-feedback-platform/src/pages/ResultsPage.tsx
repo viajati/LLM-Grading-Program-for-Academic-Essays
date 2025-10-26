@@ -231,31 +231,38 @@ function loadPolicy(): Policy | null {
   mistakeText: string
 ) => {
     console.log('[UI] Remove suggestion clicked:', { issueId, type, idx });
+    
+    // ✅ Update UI state first
     setGrammarIssues(prev => {
-    const updated = prev.map(issue => {
-      if (issue.id === issueId) {
-        const updatedIssue = { ...issue };
-        if (Array.isArray(updatedIssue[type])) {
-          updatedIssue[type] = [...updatedIssue[type]!];
-          updatedIssue[type]!.splice(idx, 1);
+      const updated = prev.map(issue => {
+        if (issue.id === issueId) {
+          const updatedIssue = { ...issue };
+          if (Array.isArray(updatedIssue[type])) {
+            updatedIssue[type] = [...updatedIssue[type]!];
+            updatedIssue[type]!.splice(idx, 1);
+          }
+          
+          // ✅ Check if all suggestions are removed and mark issue as removed
+          if (
+            (!updatedIssue.grammar || updatedIssue.grammar.length === 0) &&
+            (!updatedIssue["S&W"] || updatedIssue["S&W"].length === 0) &&
+            (!updatedIssue.IEEE || updatedIssue.IEEE.length === 0)
+          ) {
+            updatedIssue.removed = true;
+            console.log(`🗑️ Marked issue ${issueId} as completely removed`);
+          }
+          
+          return updatedIssue;
         }
-        if (
-          (!updatedIssue.grammar || updatedIssue.grammar.length === 0) &&
-          (!updatedIssue["S&W"] || updatedIssue["S&W"].length === 0) &&
-          (!updatedIssue.IEEE || updatedIssue.IEEE.length === 0)
-        ) {
-          updatedIssue.removed = true;
-        }
-        return updatedIssue;
-      }
-      return issue;
+        return issue;
+      });
+      return updated;
     });
-    return updated;
-  });
+    
     setHoveredIssue(null);
     setFeedbackCardVisible(false);
 
-    
+    // ✅ Send removal request to backend for permanent deletion
     try {
       const res = await fetch('/api/record_removed_feedback', {
         method: 'POST',
@@ -309,83 +316,20 @@ function loadPolicy(): Policy | null {
     );
   };
 
-  const removeStructureRule = (sectionId: string, ruleIndex: number) => {
-    console.log('[UI] Remove structure rule clicked:', { sectionId, ruleIndex });
-    setSectionFeedback(prev => {
-      const updated = prev.map(section => {
-        if (section.id !== sectionId) return section;
-        const updatedRules = [...section.rules];
-        updatedRules.splice(ruleIndex, 1);
-        return { ...section, rules: updatedRules };
-      });
-      
-      return updated;
-    });
-  };
-
-  const filterRemovedFeedback = async () => {
-    try {
-      const response = await fetch("/api/get_removed_feedback");
-      if (!response.ok) {
-        console.warn("⚠️ Failed to fetch removed feedback");
-        return { filteredGrammar: grammarIssues, filteredSection: sectionFeedback };
-      }
-
-      const removedList = await response.json();
-      console.log("🧹 Removed feedback entries:", removedList);
-
-      const normalize = (text: string) =>
-        text.toLowerCase().replace(/[.,!?;:'"()]/g, "").trim();
-
-      // --- Filter grammar ---
-      const filteredGrammar = grammarIssues.filter(issue => {
-        const match = removedList.find(
-          (r: any) =>
-            r.type === "grammar" &&
-            normalize(r.line_text).includes(normalize(issue.text))
-        );
-        return !match; // keep only non-removed
-      });
-
-      // --- Filter stylistic ---
-      const filteredSection = sectionFeedback.map(section => {
-        const filteredRules = section.rules.filter(rule => {
-          const match = removedList.find(
-            (r: any) =>
-              (r.type === "S&W" || r.type === "IEEE") &&
-              normalize(r.line_text).includes(normalize(section.title)) &&
-              normalize(r.mistake_text).includes(normalize(rule.explanation))
-          );
-          return !match;
-        });
-        return { ...section, rules: filteredRules };
-      });
-
-      return { filteredGrammar, filteredSection };
-    } catch (err) {
-      console.error("Error filtering removed feedback:", err);
-      return { filteredGrammar: grammarIssues, filteredSection: sectionFeedback };
-    }
-  };
-
   const handleSaveToHistory = async () => {
   setIsSaving(true);
   setSaveMessage("");
 
-  // 1️⃣ Apply removal filtering
-  const { filteredGrammar, filteredSection } = await filterRemovedFeedback();
-
-  // 2️⃣ Build the payload with cleaned data
+  // 🧾 Just send metadata; backend handles feedback + filtering
   const payload = {
     user: user?.email || "guest",
     essay_id: essayData?.file?.name || "untitled",
     score: overallScore,
-    grammarIssues: filteredGrammar,       // ⬅️ use filtered ones
-    sectionFeedback: filteredSection,     // ⬅️ use filtered ones
     overallSummary,
     policy,
-    timestamp: new Date().toISOString(),
   };
+
+  console.log("💾 Sending history save request to backend with metadata:", payload);
 
   try {
     const response = await fetch("/api/save_history", {
@@ -395,37 +339,25 @@ function loadPolicy(): Policy | null {
     });
 
     const result = await response.json();
+
     if (result.status === "success") {
       setSaveMessage("✅ Saved successfully!");
+      // if user clicked "Save & Return Home"
       setTimeout(() => navigate("/home"), 1000);
     } else {
       setSaveMessage("⚠️ Failed to save history.");
     }
   } catch (err) {
-    console.error(err);
+    console.error("❌ Error saving history:", err);
     setSaveMessage("❌ Error saving history.");
   } finally {
     setIsSaving(false);
   }
 };
 
-// similar for View History
 const handleViewHistory = async () => {
-const { filteredGrammar, filteredSection } = await filterRemovedFeedback();
-
-  // You could temporarily store this cleaned data in sessionStorage to display in /history
-  sessionStorage.setItem(
-    "cleanedAnalysis",
-    JSON.stringify({
-      grammarIssues: filteredGrammar,
-      sectionFeedback: filteredSection,
-      score: overallScore,
-    })
-  );
-
   navigate("/history");
 };
-
 
   const renderHighlightedText = () => {
     if (!essayContent) return null;

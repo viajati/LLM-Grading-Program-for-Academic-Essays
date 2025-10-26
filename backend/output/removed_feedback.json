@@ -1,47 +1,11 @@
 [
   {
-    "essay_id": "Eating and Weight_v1_student.pdf",
+    "essay_id": "ardila-a-2014-aphasia-handbook-miami-fl-florida-international-university2.pdf",
     "issue_id": "d8651369",
     "type": "grammar",
     "line_text": "Smart wearable devices has become increasingly prevalent in modern society.",
     "mistake_text": "Subject-verb agreement: The plural subject 'devices' requires the plural verb 'have'.",
     "index": null,
-    "timestamp": "2025-10-23T18:53:07.610404"
-  },
-  {
-    "essay_id": "Eating and Weight_v1_student.pdf",
-    "issue_id": "d8651369",
-    "type": "S&W",
-    "line_text": "Smart wearable devices has become increasingly prevalent in modern society.",
-    "mistake_text": "[Make the paragraph the unit of composition: one paragraph to each topic]: This single paragraph combines multiple distinct topics: a general introduction, the specific focus of the paper (impact on healthcare), a summary of results, and a list of remaining challenges. Each of these represents a different stage in the discussion and could be developed in its own paragraph. Suggestion: To improve clarity, consider subdividing this material. For instance, an introductory paragraph could state the prevalence of the devices. A second paragraph could detail the paper's focus on healthcare impacts. A third could briefly discuss the findings and remaining challenges.",
-    "index": null,
-    "timestamp": "2025-10-23T18:53:30.824452"
-  },
-  {
-    "essay_id": "Eating and Weight_v1_student.pdf",
-    "issue_id": "5629de2c",
-    "type": "S&W",
-    "line_text": "In recent years, wearable technology has changed how people interact with health data.",
-    "mistake_text": "[Misuse of \"People\"]: The rule suggests avoiding \"people\" when referring to individuals or the public in a general, non-political sense, favoring \"persons\" instead. Suggestion: In recent years, wearable technology has changed how individuals interact with health data.",
-    "index": null,
-    "timestamp": "2025-10-23T18:53:34.071421"
-  },
-  {
-    "essay_id": "Eating and Weight_v1_student.pdf",
-    "issue_id": "a81d862a",
-    "type": "S&W",
-    "line_text": "The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes.",
-    "mistake_text": "[Omit needless words]: The phrase \"The motivation for this paper is to examine\" is a wordy way to state the paper's purpose. A more direct construction makes every word count. Suggestion: This paper examines how wearables improve healthcare delivery and outcomes.",
-    "index": null,
-    "timestamp": "2025-10-23T18:53:37.196797"
-  },
-  {
-    "essay_id": "Eating and Weight_v1_student.pdf",
-    "issue_id": "e2a43b82",
-    "type": "S&W",
-    "line_text": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
-    "mistake_text": "[Omit needless words]: The phrase 'One of the main problems is' is a wordy construction. A more direct phrasing can make the sentence more concise. Suggestion: Key problems include the inconsistency of data formats and a lack of regulatory oversight.",
-    "index": null,
-    "timestamp": "2025-10-23T18:53:40.230695"
+    "timestamp": "2025-10-26T07:05:25.771947"
   }
 ]

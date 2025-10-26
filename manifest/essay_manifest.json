@@ -1,6 +1,6 @@
 {
   "essay1": {
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/hslxtm8fb8uo",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/sjmfm9r6mfdv",
     "mime": "text/plain"
   },
   "corrected_essay1": {
@@ -8,8 +8,7 @@
     "mime": "text/plain"
   },
   "essay1_abstract": {
-    "file": "output/paper_structure/abstract.txt",
-    "uri": "https://generativelanguage.googleapis.com/v1beta/files/2k5nz6q9deli",
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ahrrrb7ufchy",
     "mime": "text/plain"
   },
   "essay1_background": {
@@ -91,5 +90,97 @@
     "path": "../essay/student_essay.txt",
     "mime": "text/plain",
     "inline_transfer": true
+  },
+  "essay1_國_立_清_華_大_學": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/3a3gu01r4bwd",
+    "mime": "text/plain"
+  },
+  "essay1_national_tsing_hua_university": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/yidmljumnj1b",
+    "mime": "text/plain"
+  },
+  "essay1_碩_士_論_文_master's_thesis": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/mhhql9gpimhd",
+    "mime": "text/plain"
+  },
+  "essay1_國_立_清_華_大_學_2": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/nqc0dxeycy9i",
+    "mime": "text/plain"
+  },
+  "essay1_national_tsing_hua_university_2": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/2epn1bvb7k3x",
+    "mime": "text/plain"
+  },
+  "essay1_碩_士_論_文_master's_thesis_2": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/hcnyc6aj77ah",
+    "mime": "text/plain"
+  },
+  "essay1_learning_fron_the_first_llm-based_extraction_of_constraint-oriented_models_fron_cots_datasheet_overviews_page": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ckst0dgwdr3f",
+    "mime": "text/plain"
+  },
+  "essay1_learning_fron_the_first_llm-based_extraction_of_constraint-oriented_models_fron_cots_datasheet_overviews_page_2": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/4qby91h0277s",
+    "mime": "text/plain"
+  },
+  "essay1_摘_要": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/89v7x3exyozs",
+    "mime": "text/plain"
+  },
+  "essay1_acknowledgments": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/4kexxd3r350q",
+    "mime": "text/plain"
+  },
+  "essay1_contents": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/mau4jgjk8l20",
+    "mime": "text/plain"
+  },
+  "essay1_a_adc_prompt_specification_73_b_list_of_evaluated_components_76": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ka0cvvs6m4tx",
+    "mime": "text/plain"
+  },
+  "essay1_list_of_figures": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/dzzgml5y0ki8",
+    "mime": "text/plain"
+  },
+  "essay1_list_of_tables": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ey1vog3u96ya",
+    "mime": "text/plain"
+  },
+  "essay1_listings": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/sj8ar7azpv33",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_1_introduction": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/fog8s9qkfwoi",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_2_related_work": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/xg356ndlj0e3",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_3_system_overview": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/frga9cw78f42",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_4_technical_approach": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/ktbn5kcrvpf2",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_5": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/2hcrgc4crh39",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_6_evaluation": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/55a19z79e9gz",
+    "mime": "text/plain"
+  },
+  "essay1_chapter_7": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/39thrzc8n5l3",
+    "mime": "text/plain"
+  },
+  "essay1_bibliography": {
+    "uri": "https://generativelanguage.googleapis.com/v1beta/files/p5yiucycd35i",
+    "mime": "text/plain"
   }
 }
