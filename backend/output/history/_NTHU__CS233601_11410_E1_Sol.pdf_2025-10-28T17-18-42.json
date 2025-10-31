@@ -1,0 +1,883 @@
+{
+  "user": "winidepooh11@gmail.com",
+  "essay_id": "_NTHU__CS233601_11410_E1_Sol.pdf",
+  "score": 51.4,
+  "overallSummary": "Overall, the writing is generally clear, professional, and follows a logical high-level structure. The most significant weakness is a recurring grammatical error in subject-verb agreement that appears consistently throughout the document. Other areas for improvement include correcting minor stylistic issues, such as inconsistent parallelism in lists and occasional passive voice. Finally, the paper's structure could be strengthened by adding a dedicated Related Work section and providing more explicit justifications for key decisions.",
+  "policy": {
+    "grammar": 1.2,
+    "sw": 1.2,
+    "ieee": 2,
+    "structureCritical": 3,
+    "structureWarning": 1.5
+  },
+  "grammarIssues": [
+    {
+      "id": "b3311919",
+      "text": "The device was tested on 10 users in real-world scenarios.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [],
+      "IEEE": [
+        "[Mathematical Writing Guidelines]: According to the guide, numbers below 11 that are not accompanied by a unit of measure should be spelled out. Suggestion: The device was tested on ten users in real-world scenarios."
+      ]
+    },
+    {
+      "id": "1e77849c",
+      "text": "From a historical viewpoint, cities have always faced these tensions.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Viewpoint\"]: The term 'viewpoint' is used where 'point of view' is the preferred phrasing. Suggestion: From a historical point of view, cities have always faced these tensions."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "df1d9eac",
+      "text": "We applied a hybrid filtering algorithm to remove noise from motion artifacts.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[In summaries, keep to one tense]: This paragraph, which functions as a summary, shifts from present tense ('uses') to past tense ('applied') and back to present tense ('is extended'). Summaries should maintain a single, consistent tense for clarity. Suggestion: To maintain a consistent tense, change 'applied' to 'apply' to match the present tense used in the other sentences."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "1cc856eb",
+      "text": "this essay has no this structure",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The word \"this\" before \"structure\" is unnecessary and grammatically awkward. Every word should serve a purpose. Suggestion: This essay has no structure.",
+        "[Omit needless words]: The word 'this' before 'structure' is unnecessary and makes the sentence ungrammatical. A sentence should contain no unnecessary words. Suggestion: This essay has no structure."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "c7543988",
+      "text": "The paper will first cover background information, then propose evaluation metrics, and finally discusses future opportunities.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Parallel structure: The verbs in the list should be in the same form ('cover', 'propose', 'discuss')."
+      ],
+      "S&W": [
+        "[As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning]: The paragraph begins with a topic sentence about how wearable technology has changed interaction with health data. However, it ends by introducing a new, unrelated point about the paper's structure, which does not reinforce the opening idea. Suggestion: Conclude the paragraph with a sentence that summarizes or reinforces its main point about the impact of wearables. The sentence outlining the paper's structure could be moved to a separate introductory paragraph."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "a81d862a",
+      "text": "The motivation for this paper is to examine how wearables improve healthcare delivery and outcomes.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The phrase \"The motivation for this paper is to examine\" is a wordy way to state the paper's purpose. A more direct construction makes every word count. Suggestion: This paper examines how wearables improve healthcare delivery and outcomes."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "c9c8dac5",
+      "text": "We evaluated accuracy (97% heart rate detection), latency (real-time within 1.2s), and battery life (lasted 32 hours).",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Punctuation: A space is required between a number and its unit of measurement."
+      ],
+      "S&W": [
+        "[Express co-ordinate ideas in similar form]: The parenthetical phrases describing the coordinate ideas (accuracy, latency, battery life) do not use a similar grammatical form. The structures are a noun phrase, a prepositional phrase, and a verb phrase, respectively. Suggestion: To create parallel structure, rephrase the descriptions consistently, for example: \"We evaluated accuracy (97% detection), latency (a 1.2s delay), and battery life (a 32-hour duration).\"",
+        "[As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning]: The paragraph opens with specific data rather than a topic sentence that states the paragraph's central idea (the overall evaluation). This forces the reader to infer the main point from the details. Suggestion: Begin with a clear topic sentence that introduces the paragraph's scope. For example: 'Our evaluation covered both key performance metrics and user feedback.'"
+      ],
+      "IEEE": [
+        "[Mathematical Writing Guidelines]: The guidelines require a space between a number and its unit. The unit 's' for seconds is directly attached to the number. Suggestion: Change '1.2s' to '1.2 s'."
+      ]
+    },
+    {
+      "id": "f01f8c2f",
+      "text": "Navigating these competing interests is a very difficult task for any city planner.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Very\"]: The word 'very' is a weak intensifier; use a stronger, more precise word instead. Suggestion: Navigating these competing interests is a formidable task for any city planner."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "5c55a116",
+      "text": "It seems alright on the surface, but this constant connectivity has a downside.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"All right\"]: \"Alright\" is a common misspelling. The correct form is always two words: \"all right.\" Suggestion: It seems all right on the surface, but this constant connectivity has a downside."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "55a36ff7",
+      "text": "Every citizen wants their voice to be heard.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"They\"]: The plural pronoun 'their' is used with the singular antecedent 'Every citizen.' Suggestion: Every citizen wants his or her voice to be heard."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "d8651369",
+      "text": "Smart wearable devices has become increasingly prevalent in modern society.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Make the paragraph the unit of composition: one paragraph to each topic]: This single paragraph combines multiple distinct topics: a general introduction, the specific focus of the paper (impact on healthcare), a summary of results, and a list of remaining challenges. Each of these represents a different stage in the discussion and could be developed in its own paragraph. Suggestion: To improve clarity, consider subdividing this material. For instance, an introductory paragraph could state the prevalence of the devices. A second paragraph could detail the paper's focus on healthcare impacts. A third could briefly discuss the findings and remaining challenges."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "a29f813c",
+      "text": "To begin, one official stated that traffic congestion is the primary concern.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"State\"]: The verb 'stated' is used as a substitute for 'said' or 'remarked.' 'State' should be restricted to formal or full, clear expressions. Suggestion: To begin, one official said that traffic congestion is the primary concern."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "27c6f15b",
+      "text": "Furthermore, the problem is very complex, involving economic and social factors.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Very\"]: The word 'very' is a weak intensifier; use a stronger, more precise word instead. Suggestion: Furthermore, the problem is intricate, involving economic and social factors."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "bc02fd91",
+      "text": "Some residents want more green spaces, while others demand more parking.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"While\"]: 'While' is used here to mean 'but' or 'and.' Its use should be restricted to time-related contexts or for concessive clauses ('although'). Suggestion: Some residents want more green spaces, but others demand more parking."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "c2194f18",
+      "text": "The system aim to provide real-time alerts while minimizing energy usage.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The singular subject 'system' requires the singular verb 'aims'."
+      ],
+      "S&W": [
+        "[Express co-ordinate ideas in similar form]: This sentence violates parallelism. The two aims of the system are expressed in different grammatical forms: an infinitive ('to provide') and a gerund ('minimizing'). Co-ordinate ideas should be expressed in a similar form for clarity and impact. Suggestion: The system aims to provide real-time alerts and to minimize energy usage.",
+        "[Misuse of \"System\"]: The word 'system' is frequently overused and can often be replaced by a more specific term or removed without loss of meaning. Suggestion: The framework aims to provide real-time alerts while minimizing energy usage.",
+        "[Misuse of \"While\"]: The word 'while' can imply a time-based relationship, but here it is used to connect two simultaneous goals, similar to 'and'. Using 'and' or restructuring for parallelism is clearer. Suggestion: The system aims to provide real-time alerts and minimize energy usage."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "adb31612",
+      "text": "Data was collected for a 24-hour period and uploaded to our cloud platform.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: For consistency with its use elsewhere in the text and in formal writing, the plural noun 'data' requires the plural verb 'were'."
+      ],
+      "S&W": [
+        "[Avoid a succession of loose sentences]: The essay section consists of a series of short, declarative sentences with a similar structure (Subject-Verb-Object). This succession creates a choppy and monotonous rhythm. Suggestion: Data collected over a 24-hour period was uploaded to our cloud platform, allowing clinicians to view dashboards via a web portal."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "e2911228",
+      "text": "Another important phase of this discussion is mental health support.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Phase\"]: 'Phase' should refer to a stage of development or transition, not an 'aspect' or 'topic' of a subject. Suggestion: Another important aspect of this discussion is mental health support."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "42b5ba17",
+      "text": "User feedback was collected through questionnaires.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The passive construction \"was collected\" is less direct and slightly wordier than an active voice alternative. Suggestion: We collected user feedback through questionnaires.",
+        "[Make the paragraph the unit of composition: one paragraph to each topic]: This paragraph combines two distinct topics: quantitative performance metrics (accuracy, latency, battery life) and qualitative user feedback. Introducing user feedback here shifts the focus mid-paragraph. Suggestion: To give each topic proper focus, consider splitting the content. One paragraph could cover the quantitative results, and a second could be dedicated to user feedback."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "7088071d",
+      "text": "When employees possess a sense of psychological safety, they are more likely to innovate and collaborate effectively.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Possess\"]: The rule suggests avoiding 'possess' as a simple substitute for 'have' or 'own.' Using 'have' is often more direct and less pretentious. Suggestion: When employees have a sense of psychological safety, they are more likely to innovate and collaborate effectively."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "0bf050f9",
+      "text": "Our world is becoming increasingly interconnected, a global village where information travels at the speed of light (or at least, at the speed of our internet connections.).",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Proper Use of Parentheses]: A period should not be placed inside the parentheses unless the entire parenthetical expression is a separate, complete sentence. Here, it is part of the main sentence. Suggestion: Our world is becoming increasingly interconnected, a global village where information travels at the speed of light (or at least, at the speed of our internet connections)."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "50b376ed",
+      "text": "[2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” Proc. ACM Health, pp. 45–52, 2022.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Titles]: According to the rule, titles of major works like conference proceedings are often italicized to distinguish them from article titles. The proceedings title here is not italicized. Suggestion: [2] L. Chen et al., “Improving Sleep Tracking via Smartwatches,” *Proc. ACM Health*, pp. 45–52, 2022."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "ddd7a62e",
+      "text": "These devices, which include smartwatches and fitness trackers, offers continuous monitoring capabilities that are useful for both patients and clinicians.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The plural subject 'devices' requires the plural verb 'offer'."
+      ],
+      "S&W": [
+        "[Make the paragraph the unit of composition: one paragraph to each topic]: This single paragraph combines several distinct topics: a general introduction to the subject, the specific motivation and contribution of the paper, and an outline of the paper's structure. Each of these could be its own paragraph to improve clarity. Suggestion: Consider dividing the material into more focused paragraphs. For example, one paragraph could provide the background on wearable technology, and a second could state the paper's specific motivation, contribution, and structure."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "0afca1b0",
+      "text": "Clinicians were able to view dashboards via a web portal.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The phrase 'were able to view' is a wordy construction. A more direct verb makes the sentence more concise. Suggestion: Clinicians viewed dashboards via a web portal."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "e9d8491a",
+      "text": "Despite rapid adoption, many healthcare systems don’t fully integrate wearable data.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Style: Contractions like 'don't' should be avoided in formal academic writing."
+      ],
+      "S&W": [],
+      "IEEE": []
+    },
+    {
+      "id": "23ca8a12",
+      "text": "Our results demonstrate feasibility for short-term health monitoring.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[In summaries, keep to one tense]: This sentence shifts to the present tense (\"demonstrate\") while the preceding sentences summarizing the evaluation are in the past tense (\"evaluated,\" \"was collected,\" \"reported\"). Summaries should maintain a consistent tense. Suggestion: Our results demonstrated feasibility for short-term health monitoring."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "d7317c2e",
+      "text": "The result show promising outcomes, but also challenges remains, such as data privacy and energy efficiency.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The context implies multiple outcomes, so the plural subject 'results' should be used with the plural verb 'show'.",
+        "Subject-verb agreement: The plural subject 'challenges' requires the plural verb 'remain'."
+      ],
+      "S&W": [],
+      "IEEE": [
+        "[Index Terms Requirements]: The abstract section is missing the required 'Index Terms' paragraph, which must appear as the final paragraph of the section to categorize the article's content. Suggestion: Add an 'Index Terms' paragraph following the abstract. For example: Index Terms—Data privacy, healthcare, smart devices, wearable technology."
+      ]
+    },
+    {
+      "id": "5629de2c",
+      "text": "In recent years, wearable technology has changed how people interact with health data.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"People\"]: The rule suggests avoiding \"people\" when referring to individuals or the public in a general, non-political sense, favoring \"persons\" instead. Suggestion: In recent years, wearable technology has changed how individuals interact with health data."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "b6de3180",
+      "text": "[1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” IEEE J. Biomed. Health Inform., vol. 22, no. 3, pp. 623–630, Mar. 2020.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Titles]: According to the rule, titles of major works like journals are often italicized to distinguish them from article titles. The journal title here is not italicized. Suggestion: [1] M. Patel, J. Wang, “Trends in Wearable Health Devices,” *IEEE J. Biomed. Health Inform.*, vol. 22, no. 3, pp. 623–630, Mar. 2020."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "13f12da3",
+      "text": "We thank Dr. Mei Lin for her support on the prototype validation and the National Science Council for providing partial funding of the hardware components.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The sentence contains needless words. Phrases like 'support on the' and 'providing partial funding of' can be made more direct and concise. Suggestion: Consider: \"We thank Dr. Mei Lin for supporting the prototype validation and the National Science Council for partially funding the hardware components.\"",
+        "[Express co-ordinate ideas in similar form]: The two reasons for giving thanks are not in parallel form. The first is a noun phrase ('her support on...') while the second is a gerund phrase ('providing...'). Suggestion: To create parallel structure, use the same form for both reasons: \"We thank Dr. Mei Lin for supporting the prototype validation and the National Science Council for providing partial funding for the hardware components.\""
+      ],
+      "IEEE": [
+        "[Acknowledgment Formatting]: Acknowledgments must be written in the third person (e.g., 'The authors thank...'). Additionally, names should be cited with a first initial and last name, not the full first name. Suggestion: Rewrite in the third person, such as: 'The authors thank Dr. M. Lin for her support...'. Per IEEE style, financial acknowledgements should be placed in the first footnote or author affiliation."
+      ]
+    },
+    {
+      "id": "c29268e1",
+      "text": "X. Acknowledgement",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Spelling/Convention: The standard heading for this section is the plural form 'Acknowledgments'."
+      ],
+      "S&W": [],
+      "IEEE": []
+    },
+    {
+      "id": "c32d434b",
+      "text": "The device lacks capability for ECG-level diagnostics.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Grammar: The definite article 'the' is needed before 'capability' for grammatical correctness."
+      ],
+      "S&W": [
+        "[Omit needless words]: The phrase 'lacks capability for' is a verbose way to say the device cannot do something. Suggestion: The device cannot perform ECG-level diagnostics."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "e35364a1",
+      "text": "This viewpoint is shared by many experts.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"Viewpoint\"]: The term 'viewpoint' is used where 'point of view' or simply 'view' is preferred. Suggestion: This point of view is shared by many experts."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "bef68b28",
+      "text": "Prior studies has shown that such devices can reliably detect heart rate irregularities and sleep disorders.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The plural subject 'studies' requires the plural verb 'have'."
+      ],
+      "S&W": [],
+      "IEEE": []
+    },
+    {
+      "id": "aa909e63",
+      "text": "The device use photoplethysmography (PPG) to measure pulse, combined with accelerometers for activity tracking.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The singular subject 'device' requires the singular verb 'uses'."
+      ],
+      "S&W": [
+        "[Express co-ordinate ideas in similar form]: The rule requires co-ordinate ideas to be in similar form. The sentence describes two functions using different grammatical structures: an infinitive ('to measure pulse') and a prepositional phrase ('for activity tracking'). Suggestion: To create parallel structure, use the same form for both ideas: 'The device uses photoplethysmography (PPG) to measure pulse and accelerometers to track activity.'"
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "9a77b14e",
+      "text": "A recent study showed that companies with comprehensive wellness initiatives saw a 25% reduction in absenteeism, as fewer people took sick days.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"People\"]: The rule advises using 'persons' instead of 'people' when referring to a specific or countable number of individuals for greater clarity. Suggestion: A recent study showed that companies with comprehensive wellness initiatives saw a 25% reduction in absenteeism, as fewer persons took sick days."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "80dde986",
+      "text": "However, there is a lack of standardized frameworks for assessing their long term impact in clinical settings.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Punctuation: A hyphen is needed for the compound adjective 'long-term' when it precedes a noun."
+      ],
+      "S&W": [
+        "[Omit needless words]: The phrase 'there is a lack of' is a wordy construction that can be made more concise. Suggestion: However, the field lacks standardized frameworks for assessing their long-term impact in clinical settings.",
+        "[Misuse of \"However\"]: To mean 'nevertheless,' the word 'however' should not be placed at the beginning of a sentence. Suggestion: There is, however, a lack of standardized frameworks for assessing their long-term impact in clinical settings."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "e29aba32",
+      "text": "There is significant debate as to whether this trade-off is worth it.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"As to whether\"]: The phrase \"as to whether\" is a wordy and redundant construction. Using \"whether\" alone is more concise. Suggestion: There is significant debate whether this trade-off is worth it."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "fc0ea834",
+      "text": "Investing in wellness is not an expense but an investment in the company’s future, and the results are so rewarding.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"So\"]: Avoid using 'so' as an intensifier. It is often vague and can be replaced with 'very' or a stronger, more descriptive word. Suggestion: Investing in wellness is not an expense but an investment in the company’s future, and the results are highly rewarding."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "5ef489d8",
+      "text": "However, issues such as interoperability, power consumption, and user comfort needs to be addressed before large-scale deployment is feasible.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The plural subject 'issues' requires the plural verb 'need'."
+      ],
+      "S&W": [
+        "[Misuse of \"However\"]: When 'however' means 'nevertheless,' it should not be placed at the beginning of the sentence. Suggestion: Issues such as interoperability, power consumption, and user comfort, however, need to be addressed before large-scale deployment is feasible."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "684057e0",
+      "text": "The entire essay (as described by the user: 'this essay has no this structure').",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Make the paragraph the unit of composition: one paragraph to each topic]: The description implies the essay is not subdivided into distinct paragraphs, each focusing on a single topic, which hinders reader comprehension. Suggestion: Subdivide the material into distinct, unified paragraphs, with each paragraph dedicated to a single main idea or step in the argument.",
+        "[As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning]: Because the essay lacks a proper paragraph structure, it inherently fails to begin each paragraph with a topic sentence that states its central idea. Suggestion: Once the essay is divided into paragraphs, ensure each one begins with a clear topic sentence that announces its main point."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "faaf52c6",
+      "text": "Although the framework performs well, some limitations exist.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The phrase 'some limitations exist' is a wordy construction that can be stated more directly. Suggestion: Although the framework performs well, it has limitations."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "94dc62aa",
+      "text": "Wearable technologies is transforming healthcare by enabling real-time monitoring and proactive intervention.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Subject-verb agreement: The plural subject 'technologies' requires the plural verb 'are'."
+      ],
+      "S&W": [],
+      "IEEE": []
+    },
+    {
+      "id": "e2a43b82",
+      "text": "One of the main problems is the inconsistency of data formats and lack of regulatory oversight.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Omit needless words]: The phrase 'One of the main problems is' is a wordy construction. A more direct phrasing can make the sentence more concise. Suggestion: Key problems include the inconsistency of data formats and a lack of regulatory oversight.",
+        "[Misuse of \"One of the most\"]: This sentence begins with a formula ('One of the main...') that is overused and lacks force. Suggestion: State the point more directly: \"A main problem is the inconsistency of data formats and lack of regulatory oversight.\" or \"Inconsistent data formats and a lack of regulatory oversight present key problems.\""
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "1a939575",
+      "text": "They believe that without significant investment in public transport, the city will grind to a halt.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Misuse of \"They\"]: The plural pronoun 'They' is used with the singular antecedent 'one official' from the preceding sentence. Suggestion: He or she believes that without significant investment in public transport, the city will grind to a halt."
+      ],
+      "IEEE": []
+    },
+    {
+      "id": "890af045",
+      "text": "This paper explores their impact on healthcare, focusing on monitoring, early diagnosis and data-driven treatment.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [
+        "Punctuation: A serial comma is needed before 'and' in a list of three or more items."
+      ],
+      "S&W": [],
+      "IEEE": []
+    },
+    {
+      "id": "6e4db313",
+      "text": "Future work should include cellular fallback or mesh networking options.",
+      "type": "combined",
+      "removed": false,
+      "grammar": [],
+      "S&W": [
+        "[Express co-ordinate ideas in similar form]: The items in the list, 'cellular fallback' and 'mesh networking options,' are not in parallel form. The word 'options' applies only to the second item, creating an unbalanced structure. Suggestion: Future work should include options for cellular fallback or mesh networking."
+      ],
+      "IEEE": []
+    }
+  ],
+  "sectionFeedback": [
+    {
+      "title": "Title",
+      "rules": [
+        {
+          "rule": "Be clear and specific; avoid humor or vagueness.",
+          "status": "⚠️",
+          "explanation": "Partially follows: The title is clear but somewhat vague. 'Future Healthcare' is broad, and it doesn't specify the paper's core contribution, which is a framework and prototype system."
+        },
+        {
+          "rule": "Use informative phrasing and include key concepts.",
+          "status": "⚠️",
+          "explanation": "Partially follows: The title includes the key concept of 'Smart Wearables' but omits the specific contributions like the evaluation framework, the PPG-based device, or the key findings."
+        },
+        {
+          "rule": "Titles are crucial for discoverability and first impressions.",
+          "status": "⚠️",
+          "explanation": "Partially follows: The title is discoverable for general searches but may not attract researchers looking for specific technical solutions, as it reads more like a review paper than a research paper with a technical contribution."
+        }
+      ]
+    },
+    {
+      "title": "Abstract",
+      "rules": [
+        {
+          "rule": "Write the abstract last.",
+          "status": "❌",
+          "explanation": "Does not follow: Based on the content, this rule was likely not followed. The abstract fails to reflect the paper's specific methods (the proposed framework, Arduino prototype) and key results (97% accuracy, 32-hour battery life), suggesting it was written before the full details were finalized."
+        },
+        {
+          "rule": "Concisely summarize the objective, method, key results, and implications.",
+          "status": "❌",
+          "explanation": "Does not follow: The abstract states a general objective and implications but completely omits the method (the proposed modular framework and prototype) and key quantitative results from the Evaluation section."
+        },
+        {
+          "rule": "Avoid undefined terms and citations.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        },
+        {
+          "rule": "Think of it as a mini-version of the paper: problem → result → impact.",
+          "status": "❌",
+          "explanation": "Does not follow: It presents a problem and impact but omits the 'result' or 'solution' part, breaking the logical flow of a mini-paper."
+        }
+      ]
+    },
+    {
+      "title": "Introduction",
+      "rules": [
+        {
+          "rule": "Begin with the central motivation and hypothesis.",
+          "status": "✅",
+          "explanation": "This section follows the rule, as it begins by establishing the motivation to examine how wearables improve healthcare."
+        },
+        {
+          "rule": "Include: Objectives, Justification (why it matters), Background (what’s been done), Roadmap (what to expect)",
+          "status": "⚠️",
+          "explanation": "Partially follows: It includes clear objectives and a roadmap. However, the justification is only implied, and the background is very brief."
+        },
+        {
+          "rule": "The first sentence should state the purpose clearly.",
+          "status": "❌",
+          "explanation": "Does not follow: The first sentence provides general context about wearable technology rather than stating the specific purpose of the paper, which appears later in the paragraph."
+        }
+      ]
+    },
+    {
+      "title": "Background",
+      "rules": [
+        {
+          "rule": "Only include essential context to understand your work.",
+          "status": "✅",
+          "explanation": "This section follows the rule, providing brief but essential context on the evolution of wearables and existing research."
+        },
+        {
+          "rule": "Avoid full literature reviews or digressions.",
+          "status": "✅",
+          "explanation": "This section follows the rule; it is concise and avoids becoming a comprehensive literature review."
+        },
+        {
+          "rule": "Support the significance of the problem, not re-tell history.",
+          "status": "✅",
+          "explanation": "This section follows the rule by highlighting a specific gap ('lack of standardized frameworks') that directly supports the problem's significance."
+        }
+      ]
+    },
+    {
+      "title": "Related Work",
+      "rules": [
+        {
+          "rule": "Include this section",
+          "status": "❌",
+          "explanation": "This section is missing. Normally required because it contextualizes the work by comparing it to prior research and explicitly highlighting the gap the paper aims to fill."
+        }
+      ]
+    },
+    {
+      "title": "Problem Statement",
+      "rules": [
+        {
+          "rule": "Clearly articulate the scientific or technical gap.",
+          "status": "✅",
+          "explanation": "This section follows the rule, clearly identifying gaps such as data inconsistency, lack of regulatory oversight, and inconsistent use."
+        },
+        {
+          "rule": "Ensure alignment between stated objectives and actual contributions.",
+          "status": "✅",
+          "explanation": "This section follows the rule; the problems identified align well with the paper's contribution of a new framework and system."
+        },
+        {
+          "rule": "Avoid clichés or obvious claims.",
+          "status": "✅",
+          "explanation": "This section follows the rule by presenting specific, well-defined problems in the domain rather than vague statements."
+        }
+      ]
+    },
+    {
+      "title": "Problem Formulation",
+      "rules": [
+        {
+          "rule": "Include this section",
+          "status": "❌",
+          "explanation": "This section is missing. Normally required because it would formally define the variables, assumptions, and models used in the evaluation framework, improving clarity and rigor."
+        }
+      ]
+    },
+    {
+      "title": "System Overview",
+      "rules": [
+        {
+          "rule": "Use diagrams and high-level descriptions.",
+          "status": "⚠️",
+          "explanation": "Partially follows: It provides a good high-level description of the system components but lacks a diagram, which would significantly improve clarity."
+        },
+        {
+          "rule": "Focus on novel components of the system.",
+          "status": "✅",
+          "explanation": "This section follows the rule by describing the proposed modular framework, which is the novel architectural contribution."
+        },
+        {
+          "rule": "Provide top-down clarity, not low-level technicalities first.",
+          "status": "✅",
+          "explanation": "This section follows the rule, successfully presenting the system's architecture from a high level before the subsequent sections dive into details."
+        }
+      ]
+    },
+    {
+      "title": "Technical Approach",
+      "rules": [
+        {
+          "rule": "Present methods and reasoning clearly.",
+          "status": "✅",
+          "explanation": "This section follows the rule by clearly explaining the use of PPG, accelerometers, filtering, and duty-cycling."
+        },
+        {
+          "rule": "Justify design choices.",
+          "status": "✅",
+          "explanation": "This section follows the rule by justifying choices like duty-cycled sampling to extend battery life."
+        },
+        {
+          "rule": "Organize by topic, not by the sequence of experimentation.",
+          "status": "✅",
+          "explanation": "This section follows the rule, as it is organized logically by function (measurement, noise removal, power management)."
+        },
+        {
+          "rule": "Use clear and precise language for complex processes.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        }
+      ]
+    },
+    {
+      "title": "Implementation",
+      "rules": [
+        {
+          "rule": "Focus on what’s critical for reproducibility.",
+          "status": "✅",
+          "explanation": "This section follows the rule by mentioning the specific hardware (Arduino Nano BLE, MAX30102) and testing setup, which are essential for reproducibility."
+        },
+        {
+          "rule": "Omit unimportant details.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        },
+        {
+          "rule": "Be systematic and ordered; avoid narrative of lab work.",
+          "status": "✅",
+          "explanation": "This section follows the rule, presenting the implementation steps logically from prototype construction to testing."
+        },
+        {
+          "rule": "Mention tools, frameworks, and libraries used.",
+          "status": "⚠️",
+          "explanation": "Partially follows: It mentions key hardware components and a cloud platform but could be more specific by naming software libraries or frameworks used."
+        }
+      ]
+    },
+    {
+      "title": "Evaluation",
+      "rules": [
+        {
+          "rule": "Focus on figures, tables, and data—use text to explain them.",
+          "status": "✅",
+          "explanation": "This section follows the rule by being centered on quantitative results (accuracy, latency, battery life) and qualitative feedback."
+        },
+        {
+          "rule": "Start with the most important results, not chronological order.",
+          "status": "✅",
+          "explanation": "This section follows the rule, leading with the key performance metrics of the system."
+        },
+        {
+          "rule": "Include measurements, comparisons, and interpretation.",
+          "status": "⚠️",
+          "explanation": "Partially follows: It includes clear measurements and a brief interpretation, but it lacks comparisons to other systems or a baseline, which would strengthen the results."
+        },
+        {
+          "rule": "Discuss negative or null results transparently.",
+          "status": "✅",
+          "explanation": "This section follows the rule by transparently reporting negative user feedback regarding strap discomfort."
+        }
+      ]
+    },
+    {
+      "title": "Discussion",
+      "rules": [
+        {
+          "rule": "Add interpretation beyond what’s in Results.",
+          "status": "✅",
+          "explanation": "This section follows the rule by interpreting the results to identify specific limitations, such as the lack of ECG-level diagnostics."
+        },
+        {
+          "rule": "Emphasize the meaning and implications.",
+          "status": "✅",
+          "explanation": "This section follows the rule by discussing the implications of the system's limitations and proposing concrete future work."
+        },
+        {
+          "rule": "Don’t just restate results—discuss their relevance.",
+          "status": "✅",
+          "explanation": "This section follows the rule; it analyzes weaknesses rather than restating the performance metrics from the Evaluation section."
+        },
+        {
+          "rule": "Consider alternative interpretations or limitations.",
+          "status": "✅",
+          "explanation": "This section follows the rule, as its primary focus is on the system's limitations."
+        }
+      ]
+    },
+    {
+      "title": "Conclusion",
+      "rules": [
+        {
+          "rule": "Give high-level takeaways, not summaries.",
+          "status": "✅",
+          "explanation": "This section follows the rule by providing high-level takeaways about the potential of wearables and the remaining challenges."
+        },
+        {
+          "rule": "Emphasize the significance of findings.",
+          "status": "✅",
+          "explanation": "This section follows the rule by reiterating the transformative significance of the technology."
+        },
+        {
+          "rule": "Answer: What did I learn? Why does it matter?",
+          "status": "✅",
+          "explanation": "This section follows the rule by concluding that while the technology is powerful, key issues must be solved for it to matter at a large scale."
+        },
+        {
+          "rule": "Avoid introducing new results or concepts.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        }
+      ]
+    },
+    {
+      "title": "Reference",
+      "rules": [
+        {
+          "rule": "Follow journal guidelines (e.g., ACS, IEEE, APA style).",
+          "status": "✅",
+          "explanation": "This section follows the rule, as the entries appear to conform to a standard style like IEEE."
+        },
+        {
+          "rule": "Study past papers in your group or journal.",
+          "status": "🚫",
+          "explanation": "Not applicable: This rule pertains to the writing process and cannot be verified from the final text."
+        },
+        {
+          "rule": "Ensure accuracy and relevance; don’t over-cite.",
+          "status": "✅",
+          "explanation": "This section follows the rule; the listed references are relevant to the topic of health wearables."
+        },
+        {
+          "rule": "Only include references cited in the text.",
+          "status": "❌",
+          "explanation": "Does not follow: No in-text citations (e.g., [1], [2]) are present anywhere in the provided sections, making the reference list disconnected from the paper's claims."
+        }
+      ]
+    },
+    {
+      "title": "Acknowledgement",
+      "rules": [
+        {
+          "rule": "Credit contributions appropriately (non-authors, funding).",
+          "status": "✅",
+          "explanation": "This section follows the rule by properly crediting an individual for support and a funding agency."
+        },
+        {
+          "rule": "Be brief and professional.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        },
+        {
+          "rule": "Avoid unnecessary praise or excessive detail.",
+          "status": "✅",
+          "explanation": "This section follows the rule."
+        }
+      ]
+    },
+    {
+      "title": "Appendix",
+      "rules": [
+        {
+          "rule": "Include this section",
+          "status": "❌",
+          "explanation": "This section is missing. While not always required, an appendix could have been used for supplementary data, user questionnaires, or detailed schematics."
+        }
+      ]
+    }
+  ],
+  "timestamp": "2025-10-28T17:18:42.790778"
+}

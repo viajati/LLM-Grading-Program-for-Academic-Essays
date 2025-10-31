@@ -267,22 +267,26 @@ async def save_history(request: Request):
 
         print(f"📂 Loaded {len(grammar_issues)} grammar issues and {len(section_feedback)} section feedbacks from source files.")
 
-        # 2️⃣ Apply backend filtering logic (block removed feedback)
-        filtered_grammar, filtered_section = filter_removed_from_issues(grammar_issues, section_feedback)
+        # Normalize section feedback (dict → list)
+        if isinstance(section_feedback, dict):
+            section_feedback = [
+                {"title": title, "rules": data.get("rules", [])}
+                for title, data in section_feedback.items()
+            ]
 
-        # 3️⃣ Build history payload
+        # 2️⃣ Build payload (raw data, no filtering here)
         payload = {
             "user": user,
             "essay_id": essay_id,
             "score": overall_score,
             "overallSummary": overall_summary,
             "policy": policy,
-            "grammarIssues": filtered_grammar,
-            "sectionFeedback": filtered_section,
+            "grammarIssues": grammar_issues,
+            "sectionFeedback": section_feedback,
             "timestamp": datetime.utcnow().isoformat(),
         }
 
-        # 4️⃣ Save to history.json using process_history_action
+        # 3️⃣ Delegate filtering + saving to history_manager
         result = process_history_action("save", payload)
         print(f"✅ Saved history entry for essay: {essay_id}")
         return result
@@ -292,37 +296,189 @@ async def save_history(request: Request):
         return {"status": "error", "message": str(e)}
 
 
-@app.get("/api/debug_history")
-async def debug_history():
-    """Return the latest saved history entry."""
-    return process_history_action("debug")
 
 
-@app.post("/api/filter_removed_feedback")
-async def filter_removed_feedback(payload: dict):
-    """Return feedback after filtering out removed suggestions."""
-    return process_history_action("filter", payload)
+@app.get("/api/get_history")
+async def get_history():
+    """Return the full list of saved history entries."""
+    history_path = Path("output/history.json")
+    if not history_path.exists():
+        return {"status": "empty", "data": []}
 
+    try:
+        with open(history_path, "r", encoding="utf-8") as f:
+            history_data = json.load(f)
+        return {"status": "success", "data": history_data}
+    except Exception as e:
+        print(f"❌ Error reading history file: {e}")
+        return {"status": "error", "message": str(e)}
+
+
+@app.get("/api/get_history_list")
+async def get_history_list():
+    """List all saved history files (with metadata)."""
+    history_dir = Path("output/history")
+    if not history_dir.exists():
+        return {"status": "empty", "data": []}
+
+    entries = []
+    for file in sorted(history_dir.glob("*.json"), reverse=True):
+        try:
+            data = json.loads(file.read_text(encoding="utf-8"))
+            entries.append({
+                "essay_id": data.get("essay_id", "Untitled Essay"),
+                "timestamp": data.get("timestamp", ""),
+                "file_name": file.name
+            })
+        except Exception as e:
+            print(f"⚠️ Failed to read {file.name}: {e}")
+            continue
+
+    return {"status": "success", "data": entries}
+
+@app.get("/api/get_history_entry/{filename}")
+async def get_history_entry(filename: str):
+    """Return a single saved feedback file for detailed view."""
+    file_path = Path("output/history") / filename
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="History file not found")
+
+    try:
+        data = json.loads(file_path.read_text(encoding="utf-8"))
+        return {"status": "success", "data": data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error reading file: {e}")
 
 # ===============================================================
-# 🗑️ Optional: Delete History Entry
+# 🗑️ Delete History Entry (with strong debugging + file removal)
 # ===============================================================
+from fastapi import Request
+import re
+
+def _dbg(msg: str):
+    print(f"[DELETE_HISTORY] {msg}")
+
 @app.delete("/api/delete_history_entry")
 async def delete_history_entry(request: Request):
-    """Delete a specific history entry by index."""
+    """
+    Deletes a history entry by index from output/history.json AND
+    removes its corresponding per-entry files from output/history/ and summary/.
+    """
+
     try:
         data = await request.json()
-        index = data.get("index", 0)
-        history_path = Path("output/history.json")
-        if not history_path.exists():
+        index = data.get("index")
+        print("\n==================== 🗑️ DELETE HISTORY DEBUG ====================")
+        print(f"Incoming delete request for index: {index}")
+
+        # 1️⃣ Ensure index is valid
+        if index is None:
+            print("❌ Missing index parameter")
+            return {"status": "error", "message": "Missing index parameter"}
+
+        # 2️⃣ Resolve key paths
+        OUTPUT_DIR = BASE_DIR / "output"
+        HISTORY_JSON = OUTPUT_DIR / "history.json"
+        HISTORY_DIR = OUTPUT_DIR / "history"
+        SUMMARY_DIR = BASE_DIR.parent / "summary"
+
+        print(f"📁 BASE_DIR: {BASE_DIR}")
+        print(f"📁 HISTORY_JSON: {HISTORY_JSON}")
+        print(f"📁 HISTORY_DIR: {HISTORY_DIR}")
+        print(f"📁 SUMMARY_DIR: {SUMMARY_DIR}")
+
+        # 3️⃣ Load history.json
+        if not HISTORY_JSON.exists():
+            print("❌ No history.json found.")
             return {"status": "error", "message": "No history file found"}
-        existing = json.loads(history_path.read_text(encoding="utf-8"))
-        if index >= len(existing):
+
+        try:
+            with open(HISTORY_JSON, "r", encoding="utf-8") as f:
+                history_data = json.load(f)
+        except Exception as e:
+            print(f"❌ Error reading history.json: {e}")
+            return {"status": "error", "message": "Failed to read history.json"}
+
+        print(f"📊 Found {len(history_data)} entries in history.json")
+
+        # 4️⃣ Pop target entry
+        if not isinstance(index, int) or index < 0 or index >= len(history_data):
+            print(f"❌ Index {index} is out of range")
             return {"status": "error", "message": "Index out of range"}
-        deleted = existing.pop(index)
-        history_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"🗑️ Deleted history entry for essay: {deleted.get('essay_id', 'Unknown')}")
-        return {"status": "success", "message": "History entry deleted successfully"}
+
+        deleted_entry = history_data.pop(index)
+        essay_id = deleted_entry.get("essay_id", "Unknown")
+        timestamp = deleted_entry.get("timestamp", "").replace(":", "-")
+        file_name = deleted_entry.get("file_name")
+        summary_file = deleted_entry.get("summary_file")
+
+        print(f"🧾 Deleting entry #{index}: essay_id={essay_id}")
+        print(f"⏰ Timestamp: {timestamp}")
+        print(f"📄 file_name: {file_name}")
+        print(f"📝 summary_file: {summary_file}")
+
+        # 5️⃣ Save updated history.json
+        try:
+            with open(HISTORY_JSON, "w", encoding="utf-8") as f:
+                json.dump(history_data, f, indent=2, ensure_ascii=False)
+            print(f"✅ Updated history.json (remaining {len(history_data)} entries)")
+        except Exception as e:
+            print(f"❌ Failed to write updated history.json: {e}")
+            return {"status": "error", "message": "Failed to update history.json"}
+
+        # 6️⃣ Delete per-entry JSON from /output/history
+        deleted_files = []
+        if HISTORY_DIR.exists():
+            if file_name:
+                file_path = HISTORY_DIR / file_name
+                if file_path.exists():
+                    file_path.unlink()
+                    deleted_files.append(file_path.name)
+                    print(f"🗑️ Deleted specific history file: {file_path}")
+                else:
+                    print(f"⚠️ File not found for deletion: {file_path}")
+            else:
+                print("⚠️ No 'file_name' in entry, scanning folder for pattern match.")
+                for p in HISTORY_DIR.glob("*.json"):
+                    if essay_id in p.name or timestamp in p.name:
+                        p.unlink()
+                        deleted_files.append(p.name)
+                        print(f"🗑️ Deleted matching file: {p}")
+
+        else:
+            print("⚠️ HISTORY_DIR does not exist, skipping file deletion.")
+
+        # 7️⃣ Delete Markdown from /summary
+        if SUMMARY_DIR.exists():
+            if summary_file:
+                s_path = SUMMARY_DIR / summary_file
+                if s_path.exists():
+                    s_path.unlink()
+                    deleted_files.append(s_path.name)
+                    print(f"🗑️ Deleted summary file: {s_path}")
+                else:
+                    print(f"⚠️ Summary file not found: {s_path}")
+            else:
+                print("⚠️ No 'summary_file' in entry, scanning for pattern match.")
+                for p in SUMMARY_DIR.glob("*.md"):
+                    if essay_id in p.name or timestamp in p.name:
+                        p.unlink()
+                        deleted_files.append(p.name)
+                        print(f"🗑️ Deleted matching summary: {p}")
+
+        else:
+            print("⚠️ SUMMARY_DIR not found, skipping markdown deletion.")
+
+        print(f"✅ Deleted files: {deleted_files}")
+        print("============================================================\n")
+
+        return {
+            "status": "success",
+            "message": f"Entry '{essay_id}' deleted successfully.",
+            "deleted_files": deleted_files,
+        }
+
     except Exception as e:
-        print(f"❌ Failed to delete history entry: {e}")
+        print(f"❌ UNHANDLED ERROR during deletion: {e}")
+        print("============================================================\n")
         return {"status": "error", "message": str(e)}

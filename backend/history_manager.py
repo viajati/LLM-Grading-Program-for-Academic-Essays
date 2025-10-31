@@ -66,74 +66,191 @@ def load_removed_feedback():
     return load_json_file(REMOVED_LOG_PATH, default=[])
 
 
+# history_manager.py
+
 def filter_removed_from_issues(grammar_issues, section_feedback):
-    """Filter out issues and section rules that match removed feedback entries."""
+    """Filter out issues and section rules that match removed feedback entries, with detailed debug logging."""
     removed_list = load_removed_feedback()
     print(f"🧹 Filtering {len(removed_list)} removed feedback entries...")
 
-    def match_removed(entry_type, line_text, mistake_text=""):
+    # Normalize helper
+    def normalize(text):
+        text = re.sub(r"[.,!?;:'\"()\[\]]", "", text.lower())
+        text = re.sub(r"\s+", " ", text).strip()
+        return text
+
+    def word_overlap(a, b):
+        """Rough similarity score (0.0–1.0) between two strings."""
+        set_a, set_b = set(a.split()), set(b.split())
+        if not set_a or not set_b:
+            return 0
+        return len(set_a & set_b) / min(len(set_a), len(set_b))
+
+    def match_removed(entry_type, line_text, mistake_text="", issue_id=None):
+        """Return True if this issue or feedback matches an entry in removed_feedback.json."""
         for r in removed_list:
-            if r.get("type") == entry_type:
-                if normalize_text(r.get("line_text", "")) in normalize_text(line_text):
-                    if mistake_text:
-                        if normalize_text(r.get("mistake_text", "")) in normalize_text(mistake_text):
-                            return True
-                    else:
-                        return True
+            if r.get("type") != entry_type:
+                continue
+
+            removed_line = normalize(r.get("line_text", ""))
+            removed_mistake = normalize(r.get("mistake_text", ""))
+            current_line = normalize(line_text or "")
+            current_mistake = normalize(mistake_text or "")
+
+            # Direct ID match
+            if issue_id and r.get("issue_id") == issue_id:
+                print(f"✅ Direct ID match ({entry_type}) → {issue_id}")
+                return True
+
+            # Compare both directions + fuzzy overlap
+            line_match = (
+                removed_line in current_line
+                or current_line in removed_line
+                or word_overlap(removed_line, current_line) >= 0.6
+            )
+            mistake_match = (
+                not removed_mistake
+                or not current_mistake
+                or removed_mistake in current_mistake
+                or current_mistake in removed_mistake
+                or word_overlap(removed_mistake, current_mistake) >= 0.5
+            )
+
+            if line_match and mistake_match:
+                print(f"🔍 Matched removed {entry_type}:")
+                print(f"   ↳ line: {r.get('line_text', '')[:60]}...")
+                if mistake_text:
+                    print(f"   ↳ mistake: {r.get('mistake_text', '')[:80]}...")
+                return True
         return False
 
-    # Filter grammar/stylistic issues
+    # =============================
+    # 🧩 Grammar & Stylistic Filtering
+    # =============================
     filtered_grammar = []
+    removed_grammar_count = 0
+    removed_sw_count = 0
+    removed_ieee_count = 0
+
     for issue in grammar_issues:
-        if match_removed("grammar", issue.get("text", "")):
-            continue
-        for field in ["S&W", "IEEE"]:
-            if isinstance(issue.get(field), list):
-                issue[field] = [
-                    s for s in issue[field]
-                    if not match_removed(field, issue.get("text", ""), s)
-                ]
+        issue_id = issue.get("id", "")
+        text = issue.get("text", "")
+
+        if isinstance(issue.get("grammar"), list):
+            original_grammar = len(issue["grammar"])
+            kept_grammar = []
+            for g in issue["grammar"]:
+                if match_removed("grammar", text, g, issue_id=issue_id):
+                    print(f"🚫 Removed grammar suggestion → {g[:90]}...")
+                    removed_grammar_count += 1
+                else:
+                    kept_grammar.append(g)
+            issue["grammar"] = kept_grammar
+
+
+        # --- Filter S&W ---
+        if isinstance(issue.get("S&W"), list):
+            original_sw = len(issue["S&W"])
+            kept_sw = []
+            for s in issue["S&W"]:
+                if match_removed("S&W", text, s, issue_id=issue_id):
+                    print(f"🚫 Removed S&W suggestion → {s[:90]}...")
+                    removed_sw_count += 1
+                else:
+                    kept_sw.append(s)
+            issue["S&W"] = kept_sw
+
+        # --- Filter IEEE ---
+        if isinstance(issue.get("IEEE"), list):
+            original_ieee = len(issue["IEEE"])
+            kept_ieee = []
+            for s in issue["IEEE"]:
+                if match_removed("IEEE", text, s, issue_id=issue_id):
+                    print(f"🚫 Removed IEEE suggestion → {s[:90]}...")
+                    removed_ieee_count += 1
+                else:
+                    kept_ieee.append(s)
+            issue["IEEE"] = kept_ieee
+
+        # --- Mark empty issue
+        if not issue.get("grammar") and not issue.get("S&W") and not issue.get("IEEE"):
+            issue["removed"] = True
+
         filtered_grammar.append(issue)
 
-    # Filter structure feedback
+    # =============================
+    # 🧩 Structure Feedback Filtering
+    # =============================
     filtered_section = []
+    removed_structure_count = 0
     for section in section_feedback:
-        filtered_rules = [
-            rule for rule in section.get("rules", [])
-            if not match_removed("structure", section.get("title", ""), rule.get("explanation", ""))
-        ]
-        section["rules"] = filtered_rules
+        title = section.get("title", "")
+        rules = section.get("rules", [])
+        kept_rules = []
+        for rule in rules:
+            if match_removed("structure", title, rule.get("explanation", "")):
+                print(f"🚫 Removed structure rule → {rule.get('rule', '')[:80]}...")
+                removed_structure_count += 1
+            else:
+                kept_rules.append(rule)
+        section["rules"] = kept_rules
         filtered_section.append(section)
 
-    return filtered_grammar, filtered_section
+    print("🧾 Filter summary:")
+    print(f"   • Grammar issues removed: {removed_grammar_count}")
+    print(f"   • S&W suggestions removed: {removed_sw_count}")
+    print(f"   • IEEE suggestions removed: {removed_ieee_count}")
+    print(f"   • Structure rules removed: {removed_structure_count}")
+
+    metrics = {
+        "issues_removed": removed_grammar_count,
+        "sw_removed": removed_sw_count,
+        "ieee_removed": removed_ieee_count,
+        "structure_removed": removed_structure_count,
+    }
+    return filtered_grammar, filtered_section, metrics
+
 
 
 def save_history_entry(payload: dict):
-    """Save a new entry to history.json after cleaning removed feedback."""
-    history_data = load_json_file(HISTORY_PATH, default=[])
+    """Save filtered essay feedback as an individual file (not append to one big JSON)."""
+    import copy
+    from datetime import datetime
 
-    # Clean data before saving
-    grammar_issues = payload.get("grammarIssues", [])
-    section_feedback = payload.get("sectionFeedback", [])
-    filtered_grammar, filtered_section = filter_removed_from_issues(grammar_issues, section_feedback)
+    # Deep copy
+    gg = copy.deepcopy(payload.get("grammarIssues", []) or [])
+    ss = copy.deepcopy(payload.get("sectionFeedback", []) or [])
+    filtered_grammar, filtered_section, metrics = filter_removed_from_issues(gg, ss)
 
+    # Write filtered payload
     payload["grammarIssues"] = filtered_grammar
     payload["sectionFeedback"] = filtered_section
     payload["timestamp"] = payload.get("timestamp", datetime.utcnow().isoformat())
 
-    total = len(grammar_issues)
-    removed = total - len(filtered_grammar)
-    print(f"💾 Saving to history: {len(filtered_grammar)}/{total} grammar issues retained ({removed} removed).")
+    # Make filename safe
+    essay_id = payload.get("essay_id", "untitled").replace(" ", "_").replace("/", "_")
+    timestamp_str = datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%S")
 
-    history_data.insert(0, payload)
-    save_json_file(HISTORY_PATH, history_data)
-    print("✅ History saved successfully.")
+    # Save directory: /output/history/
+    history_dir = Path("output/history")
+    history_dir.mkdir(parents=True, exist_ok=True)
+    file_path = history_dir / f"{essay_id}_{timestamp_str}.json"
 
-    
-    # ✅ Now clear the removed feedback log
+    # Save entry as its own file
+    file_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(f"✅ Saved individual history file: {file_path.name}")
+
+    # (Optional) also append metadata into history.json for index use
+    index_path = Path("output/history_index.json")
+    index = load_json_file(index_path, default=[])
+    index.insert(0, {"essay_id": essay_id, "file": file_path.name, "timestamp": payload["timestamp"]})
+    save_json_file(index_path, index)
+
+    # Clean up blacklist
     clear_removed_feedback()
 
-    return {"status": "success", "message": "History saved successfully"}
+    return {"status": "success", "message": f"Saved {file_path.name}"}
 
 
 def debug_latest_history():
@@ -163,21 +280,22 @@ def process_history_action(action: str, payload: dict = None):
             return load_removed_feedback()
 
         elif action == "filter":
-            if not payload:
-                raise ValueError("Payload required for 'filter' action.")
             grammar = payload.get("grammarIssues", [])
             section = payload.get("sectionFeedback", [])
-            filtered_grammar, filtered_section = filter_removed_from_issues(grammar, section)
+            filtered_grammar, filtered_section, metrics = filter_removed_from_issues(grammar, section)
             return {
                 "status": "success",
                 "filteredGrammar": filtered_grammar,
-                "filteredSection": filtered_section
+                "filteredSection": filtered_section,
+                "metrics": metrics
             }
+
 
         elif action == "save":
             if not payload:
                 raise ValueError("Payload required for 'save' action.")
             return save_history_entry(payload)
+
 
         elif action == "debug":
             return debug_latest_history()
