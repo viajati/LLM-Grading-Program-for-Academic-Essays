@@ -14,6 +14,8 @@ import os
 import json
 import time
 from pathlib import Path
+from google.genai.types import Content, Part
+
 
 
 # =========================
@@ -100,15 +102,13 @@ Hard requirements:
 
     # 3️⃣ Send request to Gemini
     print("🚀 Sending grammar analysis request to Gemini...")
+    file_ref = client.files.get(name=essay_uri)
+
     response = client.models.generate_content(
         model="gemini-2.5-pro",
-        contents=[
-            {"role": "user", "parts": [
-                {"text": prompt},
-                {"file_data": {"file_uri": essay_uri, "mime_type": essay_mime}}
-            ]}
-        ],
-        config={"temperature": 0.0}
+        # ✅ Correct structure: text string + File reference object
+        contents=[prompt, file_ref],
+        config={"temperature": 0.0},
     )
 
     if not hasattr(response, "text") or not response.text:

@@ -352,124 +352,69 @@ async def get_history_entry(filename: str):
 # ===============================================================
 # 🗑️ Delete History Entry (with strong debugging + file removal)
 # ===============================================================
-from fastapi import Request
-import re
-
 def _dbg(msg: str):
     print(f"[DELETE_HISTORY] {msg}")
 
 @app.delete("/api/delete_history_entry")
 async def delete_history_entry(request: Request):
-    """
-    Deletes a history entry by index from output/history.json AND
-    removes its corresponding per-entry files from output/history/ and summary/.
-    """
-
     try:
         data = await request.json()
         index = data.get("index")
         print("\n==================== 🗑️ DELETE HISTORY DEBUG ====================")
         print(f"Incoming delete request for index: {index}")
 
-        # 1️⃣ Ensure index is valid
         if index is None:
-            print("❌ Missing index parameter")
             return {"status": "error", "message": "Missing index parameter"}
 
-        # 2️⃣ Resolve key paths
         OUTPUT_DIR = BASE_DIR / "output"
-        HISTORY_JSON = OUTPUT_DIR / "history.json"
         HISTORY_DIR = OUTPUT_DIR / "history"
+        HISTORY_INDEX = OUTPUT_DIR / "history_index.json"
         SUMMARY_DIR = BASE_DIR.parent / "summary"
 
-        print(f"📁 BASE_DIR: {BASE_DIR}")
-        print(f"📁 HISTORY_JSON: {HISTORY_JSON}")
+        print(f"📁 HISTORY_INDEX: {HISTORY_INDEX}")
         print(f"📁 HISTORY_DIR: {HISTORY_DIR}")
-        print(f"📁 SUMMARY_DIR: {SUMMARY_DIR}")
 
-        # 3️⃣ Load history.json
-        if not HISTORY_JSON.exists():
-            print("❌ No history.json found.")
-            return {"status": "error", "message": "No history file found"}
+        # 1️⃣ Load index
+        if not HISTORY_INDEX.exists():
+            return {"status": "error", "message": "No history index found"}
 
-        try:
-            with open(HISTORY_JSON, "r", encoding="utf-8") as f:
-                history_data = json.load(f)
-        except Exception as e:
-            print(f"❌ Error reading history.json: {e}")
-            return {"status": "error", "message": "Failed to read history.json"}
+        with open(HISTORY_INDEX, "r", encoding="utf-8") as f:
+            index_data = json.load(f)
 
-        print(f"📊 Found {len(history_data)} entries in history.json")
-
-        # 4️⃣ Pop target entry
-        if not isinstance(index, int) or index < 0 or index >= len(history_data):
-            print(f"❌ Index {index} is out of range")
+        if not (0 <= index < len(index_data)):
             return {"status": "error", "message": "Index out of range"}
 
-        deleted_entry = history_data.pop(index)
-        essay_id = deleted_entry.get("essay_id", "Unknown")
+        deleted_entry = index_data.pop(index)
+        essay_id = deleted_entry.get("essay_id")
+        file_name = deleted_entry.get("file")
         timestamp = deleted_entry.get("timestamp", "").replace(":", "-")
-        file_name = deleted_entry.get("file_name")
-        summary_file = deleted_entry.get("summary_file")
 
-        print(f"🧾 Deleting entry #{index}: essay_id={essay_id}")
-        print(f"⏰ Timestamp: {timestamp}")
-        print(f"📄 file_name: {file_name}")
-        print(f"📝 summary_file: {summary_file}")
-
-        # 5️⃣ Save updated history.json
-        try:
-            with open(HISTORY_JSON, "w", encoding="utf-8") as f:
-                json.dump(history_data, f, indent=2, ensure_ascii=False)
-            print(f"✅ Updated history.json (remaining {len(history_data)} entries)")
-        except Exception as e:
-            print(f"❌ Failed to write updated history.json: {e}")
-            return {"status": "error", "message": "Failed to update history.json"}
-
-        # 6️⃣ Delete per-entry JSON from /output/history
+        print(f"🧾 Deleting entry #{index}: {essay_id}")
         deleted_files = []
-        if HISTORY_DIR.exists():
-            if file_name:
-                file_path = HISTORY_DIR / file_name
-                if file_path.exists():
-                    file_path.unlink()
-                    deleted_files.append(file_path.name)
-                    print(f"🗑️ Deleted specific history file: {file_path}")
-                else:
-                    print(f"⚠️ File not found for deletion: {file_path}")
+
+        # 2️⃣ Delete the JSON file from /output/history/
+        if file_name:
+            target = HISTORY_DIR / file_name
+            if target.exists():
+                target.unlink()
+                deleted_files.append(target.name)
+                print(f"🗑️ Deleted file: {target}")
             else:
-                print("⚠️ No 'file_name' in entry, scanning folder for pattern match.")
-                for p in HISTORY_DIR.glob("*.json"):
-                    if essay_id in p.name or timestamp in p.name:
-                        p.unlink()
-                        deleted_files.append(p.name)
-                        print(f"🗑️ Deleted matching file: {p}")
+                print(f"⚠️ Not found: {target}")
 
-        else:
-            print("⚠️ HISTORY_DIR does not exist, skipping file deletion.")
-
-        # 7️⃣ Delete Markdown from /summary
+        # 3️⃣ Delete markdown summary (if exists)
         if SUMMARY_DIR.exists():
-            if summary_file:
-                s_path = SUMMARY_DIR / summary_file
-                if s_path.exists():
-                    s_path.unlink()
-                    deleted_files.append(s_path.name)
-                    print(f"🗑️ Deleted summary file: {s_path}")
-                else:
-                    print(f"⚠️ Summary file not found: {s_path}")
-            else:
-                print("⚠️ No 'summary_file' in entry, scanning for pattern match.")
-                for p in SUMMARY_DIR.glob("*.md"):
-                    if essay_id in p.name or timestamp in p.name:
-                        p.unlink()
-                        deleted_files.append(p.name)
-                        print(f"🗑️ Deleted matching summary: {p}")
+            for p in SUMMARY_DIR.glob("*.md"):
+                if essay_id in p.name or timestamp in p.name:
+                    p.unlink()
+                    deleted_files.append(p.name)
+                    print(f"🗑️ Deleted summary: {p}")
 
-        else:
-            print("⚠️ SUMMARY_DIR not found, skipping markdown deletion.")
+        # 4️⃣ Save updated index
+        with open(HISTORY_INDEX, "w", encoding="utf-8") as f:
+            json.dump(index_data, f, indent=2, ensure_ascii=False)
+        print(f"✅ Updated history_index.json (remaining {len(index_data)} entries)")
 
-        print(f"✅ Deleted files: {deleted_files}")
         print("============================================================\n")
 
         return {
