@@ -9,20 +9,20 @@ import rehypeRaw from "rehype-raw";
 // ✅ Helper function to generate markdown from cleaned data
 const generateMarkdownFromData = (data: any) => {
   console.log("🔍 DEBUG: Generating markdown from data:", data);
-  
+
   let markdown = `# Essay Feedback\n\n`;
   markdown += `**Score:** ${data.score}%\n\n`;
-  
+
   // Debug logging
   console.log("📊 Grammar issues count:", data.grammarIssues?.length || 0);
   console.log("📊 Section feedback count:", data.sectionFeedback?.length || 0);
-  
+
   if (data.grammarIssues && data.grammarIssues.length > 0) {
     markdown += `## Grammar Issues\n\n`;
     data.grammarIssues.forEach((issue: any, index: number) => {
       markdown += `### Issue ${index + 1}\n`;
       markdown += `**Text:** ${issue.text}\n\n`;
-      
+
       if (issue.grammar && issue.grammar.length > 0) {
         markdown += `**Grammar Suggestions:**\n`;
         issue.grammar.forEach((suggestion: string) => {
@@ -30,7 +30,7 @@ const generateMarkdownFromData = (data: any) => {
         });
         markdown += `\n`;
       }
-      
+
       if (issue["S&W"] && issue["S&W"].length > 0) {
         markdown += `**Strunk & White Suggestions:**\n`;
         issue["S&W"].forEach((suggestion: string) => {
@@ -38,7 +38,7 @@ const generateMarkdownFromData = (data: any) => {
         });
         markdown += `\n`;
       }
-      
+
       if (issue.IEEE && issue.IEEE.length > 0) {
         markdown += `**IEEE Suggestions:**\n`;
         issue.IEEE.forEach((suggestion: string) => {
@@ -50,7 +50,7 @@ const generateMarkdownFromData = (data: any) => {
   } else {
     markdown += `## Grammar Issues\n\nNo grammar issues found.\n\n`;
   }
-  
+
   if (data.sectionFeedback && data.sectionFeedback.length > 0) {
     markdown += `## Section Feedback\n\n`;
     data.sectionFeedback.forEach((section: any) => {
@@ -65,7 +65,7 @@ const generateMarkdownFromData = (data: any) => {
   } else {
     markdown += `## Section Feedback\n\nNo section feedback found.\n\n`;
   }
-  
+
   console.log("📝 Generated markdown length:", markdown.length);
   return markdown;
 };
@@ -88,47 +88,27 @@ export default function FeedbackPage() {
 
   useEffect(() => {
     if (!filename) return;
-    
+
     setIsLoading(true); // ✅ Start loading
-    console.log("🔍 DEBUG: FeedbackPage loading for filename:", filename);
-    
-    // ✅ NEW: Try to get data from sessionStorage first (from View History)
-    const cleanedData = sessionStorage.getItem("cleanedAnalysis");
-    console.log("🔍 DEBUG: SessionStorage data:", cleanedData ? "Found" : "Not found");
-    
-    if (cleanedData) {
-      try {
-        const data = JSON.parse(cleanedData);
-        console.log("🔍 DEBUG: Parsed sessionStorage data:", data);
-        // Generate markdown from the cleaned data
-        const markdown = generateMarkdownFromData(data);
-        setMd(markdown);
-        setIsLoading(false); // ✅ Stop loading
-        return;
-      } catch (e) {
-        console.warn("Failed to parse cleaned data from sessionStorage:", e);
-      }
-    }
-    
-    // ✅ FALLBACK: Get from backend history
-    console.log("🔍 DEBUG: Fetching from backend history...");
-    fetch(`http://localhost:8000/api/debug_history`)
-      .then(r => r.json())
-      .then(data => {
-        console.log("🔍 DEBUG: Backend history data:", data);
-        if (data.latest_entry) {
-          const markdown = generateMarkdownFromHistory(data.latest_entry);
+    // ✅ NEW: Fetch the specific saved history entry from backend
+    console.log("🔍 DEBUG: Fetching history file:", filename);
+
+    fetch(`/api/get_history_entry/${filename}.json`)
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("🔍 DEBUG: Loaded history entry:", data);
+        if (data.status === "success" && data.data) {
+          const markdown = generateMarkdownFromData(data.data);
           setMd(markdown);
         } else {
-          setMd(`# No history found`);
+          setMd(`# No history found for ${filename}`);
         }
-        setIsLoading(false); // ✅ Stop loading
       })
       .catch((error) => {
-        console.error("🔍 DEBUG: Backend fetch failed:", error);
-        setMd(`# Not found\nFile \`${filename}.md\` not found on server.`);
-        setIsLoading(false); // ✅ Stop loading
-      });
+        console.error("❌ Failed to fetch history entry:", error);
+        setMd(`# Not found\nFile \`${filename}.json\` not found on server.`);
+      })
+      .finally(() => setIsLoading(false));
   }, [filename]);
 
   // Palette

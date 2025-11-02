@@ -17,56 +17,36 @@ const HistoryPage: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // ✅ Load history from backend instead of localStorage
-    const loadHistoryFromBackend = async () => {
+    const loadHistoryList = async () => {
       try {
-        const response = await fetch('/api/debug_history');
-        const data = await response.json();
-        
-        if (data.latest_entry) {
-          // Convert backend format to frontend format
-          const historyEntries: HistoryEntry[] = [{
-            essayTitle: data.latest_entry.essay_id || "Unknown Essay",
-            date: new Date().toISOString().slice(0, 10), // Use current date
-            markdownFile: "overall_feedback"
-          }];
-          setHistoryData(historyEntries);
+        const res = await fetch("/api/get_history_list");
+        const data = await res.json();
+
+        if (data.status === "success" && Array.isArray(data.data)) {
+          const entries = data.data.map((item: any) => ({
+            essayTitle: item.essay_id,
+            date: item.timestamp.slice(0, 10),
+            markdownFile: item.file_name.replace(".json", "")
+          }));
+          setHistoryData(entries);
         } else {
-          // Fallback to sample data if no backend history
-          const sample: HistoryEntry[] = [
-            {
-              essayTitle: "The Role of Smart Wearables in Future Healthcare",
-              date: "2024-06-01",
-              markdownFile: "overall_feedback",
-            },
-          ];
-          setHistoryData(sample);
+          setHistoryData([]);
         }
-      } catch (error) {
-        console.error('Failed to load history from backend:', error);
-        // Fallback to sample data
-        const sample: HistoryEntry[] = [
-          {
-            essayTitle: "The Role of Smart Wearables in Future Healthcare",
-            date: "2024-06-01",
-            markdownFile: "overall_feedback",
-          },
-        ];
-        setHistoryData(sample);
+      } catch (err) {
+        console.error("Failed to fetch history list:", err);
+        setHistoryData([]);
       }
     };
 
-    loadHistoryFromBackend();
+    loadHistoryList();
   }, []);
 
   const goToFeedback = (entry: HistoryEntry) => {
-    const filename =
-      entry.markdownFile ||
-      entry.essayTitle.replace(/[^a-z0-9]/gi, "_").toLowerCase();
-    navigate(`/feedback/${filename}`, {
-      state: { title: entry.essayTitle, date: entry.date },
-    });
-  };
+  navigate(`/feedback/${entry.markdownFile}`, {
+    state: { title: entry.essayTitle, date: entry.date }
+  });
+};
+
 
   const handleDelete = async (index: number) => {
     try {

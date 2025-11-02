@@ -316,48 +316,48 @@ function loadPolicy(): Policy | null {
     );
   };
 
-  const handleSaveToHistory = async () => {
-  setIsSaving(true);
-  setSaveMessage("");
+  const handleSave = async (redirectTo: "home" | "history") => {
+    setIsSaving(true);
+    setSaveMessage("");
 
-  // 🧾 Just send metadata; backend handles feedback + filtering
-  const payload = {
-    user: user?.email || "guest",
-    essay_id: essayData?.file?.name || "untitled",
-    score: overallScore,
-    overallSummary,
-    policy,
+    const payload = {
+      user: user?.email || "guest",
+      essay_id: essayData?.file?.name || "untitled",
+      score: overallScore,
+      overallSummary,
+      policy,
+    };
+
+    console.log("💾 Sending history save request:", payload);
+
+    try {
+      const response = await fetch("/api/save_history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (result.status === "success") {
+        setSaveMessage("✅ Saved successfully!");
+
+        // 🧭 Decide where to go next
+        setTimeout(() => {
+          if (redirectTo === "home") navigate("/home");
+          else if (redirectTo === "history") navigate("/history");
+        }, 1000);
+      } else {
+        setSaveMessage("⚠️ Failed to save history.");
+      }
+    } catch (err) {
+      console.error("❌ Error saving history:", err);
+      setSaveMessage("❌ Error saving history.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  console.log("💾 Sending history save request to backend with metadata:", payload);
-
-  try {
-    const response = await fetch("/api/save_history", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    const result = await response.json();
-
-    if (result.status === "success") {
-      setSaveMessage("✅ Saved successfully!");
-      // if user clicked "Save & Return Home"
-      setTimeout(() => navigate("/home"), 1000);
-    } else {
-      setSaveMessage("⚠️ Failed to save history.");
-    }
-  } catch (err) {
-    console.error("❌ Error saving history:", err);
-    setSaveMessage("❌ Error saving history.");
-  } finally {
-    setIsSaving(false);
-  }
-};
-
-const handleViewHistory = async () => {
-  navigate("/history");
-};
 
   const renderHighlightedText = () => {
     if (!essayContent) return null;
@@ -878,42 +878,48 @@ const handleViewHistory = async () => {
 
 
                 {/* Action Buttons */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   <button
-                    onClick={handleSaveToHistory}
+                    onClick={() => handleSave("home")}
                     disabled={isSaving}
                     style={{
-                      width: '100%',
-                      padding: '12px',
-                      fontSize: '16px',
-                      background: isSaving ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.1)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      cursor: isSaving ? 'not-allowed' : 'pointer',
-                      transition: 'background 0.3s ease'
+                      width: "100%",
+                      padding: "12px",
+                      fontSize: "16px",
+                      background: isSaving
+                        ? "rgba(255,255,255,0.2)"
+                        : "rgba(255,255,255,0.1)",
+                      border: "1px solid rgba(255,255,255,0.2)",
+                      borderRadius: "8px",
+                      color: "#fff",
+                      cursor: isSaving ? "not-allowed" : "pointer",
+                      transition: "background 0.3s ease",
                     }}
                   >
-                    {isSaving ? 'Saving...' : '💾 Save & Return Home'}
+                    {isSaving ? "Saving..." : "💾 Save & Return Home"}
                   </button>
 
                   <button
-                    onClick={handleViewHistory}
+                    onClick={() => handleSave("history")}
+                    disabled={isSaving}
                     style={{
-                      width: '100%',
-                      padding: '12px',
-                      fontSize: '16px',
-                      background: 'rgba(255, 255, 255, 0.1)',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      cursor: 'pointer',
-                      transition: 'background 0.3s ease'
+                      width: "100%",
+                      padding: "12px",
+                      fontSize: "16px",
+                      background: "rgba(255, 255, 255, 0.1)",
+                      border: "1px solid rgba(255, 255, 255, 0.2)",
+                      borderRadius: "8px",
+                      color: "#fff",
+                      cursor: isSaving ? "not-allowed" : "pointer",
+                      transition: "background 0.3s ease",
                     }}
                   >
-                    📜 View History
+                    📜 Save & View History
                   </button>
 
+                  {saveMessage && (
+                    <p style={{ color: "#ccc", marginTop: 10 }}>{saveMessage}</p>
+                  )}
                 </div>
               </div>
             </div>
