@@ -8,7 +8,7 @@ from grammar_checker import analyze_grammar
 # =========================
 # CONFIGURATION
 # =========================
-API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyBcwgBn7KZvgvYwz0daCPrzhb_G1EtUE44")
+API_KEY = os.getenv("GEMINI_API_KEY", "**********************")
 MODEL_NAME = "gemini-2.5-pro"
 
 # Initialize Gemini client once
