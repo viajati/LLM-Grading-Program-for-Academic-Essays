@@ -1,3 +1,0 @@
-# · Overview-Based Semantic Extraction:
-
-Demonstrates that focusing exclusively on the 'Overview' section of datasheets yields robust and efficient semantic extraction. Unlike retrieval-based approaches that risk introducing irrelevant noise, this strategy leverages the high semantic density of the Overview to achieve both accuracy and traceability-each extracted item can be directly verified against its source sentence. This design simplifies the pipeline while ensuring the structured outputs remain reliable inputs for the Sysmaker framework.

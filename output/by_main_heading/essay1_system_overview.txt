@@ -1,1 +1,0 @@
-System Overview This chapter outlines Sysmaker's overall architecture. It first introduces the motivation, hierarchical strategy, and constraint modeling framework that enable explainable, automation-ready embedded system design. It then presents the component library modeling layer, including its structure and the scope of this work.

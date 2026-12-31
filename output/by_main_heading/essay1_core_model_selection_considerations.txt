@@ -1,1 +1,0 @@
-Core Model Selection Considerations This section overviews our language model selection process, including a comparative analysis of well-known models such as Llama and GPT. We then elaborate on the criteria that led to our final decision to implement Gemini.

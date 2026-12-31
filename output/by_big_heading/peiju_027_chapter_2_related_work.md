@@ -1,3 +1,0 @@
-# Chapter 2 Related Work
-
-This chapter reviews three areas of related research that inform our work: (1) information extraction and semantic modeling of electronic components, (2) LLMs and contextual learning in engineering domains, and (3) symbolic constraint modeling in system design. Our approach contributes a RAGbased pipeline for extracting intermediate, constraint-aware representations from COTS component datasheets, thereby facilitating downstream processes such as symbolic reasoning, component selection, and feature schema generation.

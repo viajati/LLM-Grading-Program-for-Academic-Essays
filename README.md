@@ -1,152 +1,77 @@
-# Getting Started with Create React App
+# LLM-Assisted Academic Essay Feedback
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A research prototype for academic writing assessment using Google Gemini, Python, FastAPI and React.
 
-## Available Scripts
+Developed as an academic research project at National Tsing Hua University (NTHU). The project received first place in a research poster presentation; the poster will be added to the documentation.
 
-In the project directory, you can run:
+## Overview
 
-```bash
-npm start
+The system explores how large language models can assist with academic writing by applying writing guidelines, identifying grammar issues and presenting structured feedback for review. It combines experimental notebooks with a web application.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Essay and writing guidelines] --> B[Document registration]
+    B --> C[Gemini analysis]
+    C --> D[Structured feedback]
+    D --> E[Scoring and review]
+    E --> F[Web interface and history]
 ```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Essay upload and document registration
+- Grammar analysis using Gemini
+- Writing guidelines based on IEEE, Strunk and White, and Whitesides
+- Feedback scoring, review and history management
+- React and TypeScript interface with Firebase integration
 
-```bash
-npm test
-```
+## Repository structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Path | Purpose |
+| --- | --- |
+| `backend/` | FastAPI application and Python analysis modules |
+| `essay-feedback-platform/` | React and TypeScript frontend |
+| `rules/` | Academic writing guidelines |
+| `*.ipynb` | Research experiments and notebook versions |
+| `src/`, `public/` | Earlier frontend implementation retained for reference |
+| `docs/` | Research presentation materials |
 
-```bash
-npm run build
-```
+## Local development
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-```bash
-npm run eject
-```
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-# 🚀 GitHub Push & Pull Guide for Shared Server (LLM Essay Feedback Project)
-
-This guide explains how to collaborate on the GitHub repository from a shared server. Follow the steps below to **pull updates**, **make changes**, and **push your work** safely.
-
----
-
-## ✅ One-Time Setup (Per User)
-
-Each user should configure their Git identity so GitHub can show the correct name on commits.
-
-```bash
-git config --global user.name "Your Full Name"
-git config --global user.email "your@email.com"
-```
-
-## 📦 Cloning the GitHub Repository (First-Time Only)
-
-Run this once to download the repo from GitHub:
+Python 3.10 and Node.js are recommended starting points.
 
 ```bash
 git clone https://github.com/viajati/LLM-Grading-Program-for-Academic-Essays.git
 cd LLM-Grading-Program-for-Academic-Essays
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your-key"
+mkdir -p backend/essay backend/manifest backend/output backend/summary essay manifest output pdf summary
+cd backend
+uvicorn app:app --reload
 ```
 
-## 🔄 Daily Workflow: Pull → Edit → Push
-
-### 📥 1. Pull the Latest Changes
-
-**Always do this first before making any edits:**
+In a separate terminal, from the repository root:
 
 ```bash
-git pull origin main
+cd essay-feedback-platform
+npm ci
+npm start
 ```
 
-**If your local folder was created separately and Git complains about unrelated histories, use:**
-```bash
-git pull origin main --allow-unrelated-histories --no-rebase
-```
+The prototype may require additional Firebase, model, research input and local service configuration. These setup steps have not been integration-tested. Supply your own authorized sample documents and never commit credentials.
 
-### ✍️ 2. Make Your Changes
+## Research poster
 
-Edit files, add new features, fix bugs, or organize folders.
+See [research materials](docs/README.md). The original poster and evaluation details are pending upload.
 
-> 💡 Example: You can combine feedback files, update logic, or adjust the markdown outputs.
+## Limitations
 
----
+This is a research prototype rather than a validated substitute for human grading. Model-generated feedback requires human review. Only use academic documents with appropriate permission.
 
-### ➕ 3. Stage Your Changes
+## Contributors
 
-To add **all changes**:
-
-```bash
-git add .
-```
-
-Or to add specific files only:
-```bash
-git add src/cleaner.py feedback/output.md
-```
-
-### 📝 4. Commit Your Changes
-
-Write a clear commit message that describes what you changed:
-
-```bash
-git commit -m "Combine grammar and structure feedback into single markdown"
-```
-
-### ☁️ 5. Push Changes to GitHub
-
-```bash
-git push origin main
-```
+Collaborative academic research; full author credits and individual contributions will be documented from the original poster.

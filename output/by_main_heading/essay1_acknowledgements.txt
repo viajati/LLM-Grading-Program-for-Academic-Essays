@@ -1,1 +1,0 @@
-Acknowledgments I would like to express my sincere gratitude to my advisor, Prof. Pai H. Chou , for his guidance and support throughout this research. I also thank my labmates at the Embedded Platform Lab (EPL) for their assistance and encouragement during the completion of this thesis.

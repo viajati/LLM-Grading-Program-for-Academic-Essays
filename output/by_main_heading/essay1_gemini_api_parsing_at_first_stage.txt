@@ -1,1 +1,0 @@
-Gemini API Parsing at First Stage This section primarily introduces the first-stage parsing process, which converts tables extracted from datasheet PDF images into a basic yet complete JSON structure.

@@ -1,1 +1,0 @@
-Yes. Parameters are explicitly classified as assumptions or guarantees.

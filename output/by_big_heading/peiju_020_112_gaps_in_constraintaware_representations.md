@@ -1,7 +1,0 @@
-# 1.1.2 Gaps in Constraint-Aware Representations
-
-Constraint-aware modeling in system-level electronic design necessitates not only the extraction of parameter values, but also the capture of structured semantic context and conditional dependencies. Accurate reasoning about component compatibility, timing, power behavior, or signal integrity requires formal representations that encode relationships between parameters-such as the dependency of an ADC's effective resolution on its supply voltage, reference configuration, or sampling mode. Similarly, certain features may only be available under specific operational conditions, such as particular clock polarities or power domains.
-
-Symbolic modeling frameworks, including tools like Sysmaker, rely on representations that explicitly define value domains, inter-parameter constraints, and requirement-provision mappings to perform tasks such as satisfiability checking, design validation, and configuration space exploration. However, such relational semantics are rarely stated explicitly in COTS datasheets. Instead, they are often implied through natural language phrasing or distributed across disconnected tables and notes.
-
-As a result, even when individual fields are successfully extracted, the resulting data is typically semantically incomplete and structurally incompatible with constraint-aware modeling workflows. This misalignment presents a major barrier to the direct integration of datasheet information into formal reasoning systems.

@@ -1,1 +1,0 @@
-Challenges in Structuring Test Conditions into Key-Value Pairs Test conditions found in datasheets exhibit a wide variety of syntactic forms, making it challenging to structure them into key-value pairs uniformly.

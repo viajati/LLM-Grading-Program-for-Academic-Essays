@@ -1,1 +1,0 @@
-We built a prototype using an Arduino Nano BLE board, integrated with a MAX30102 sensor. The device was tested on 10 users in real-world scenarios. Data were collected for a 24-hour period and uploaded to our cloud platform. Clinicians were able to view dashboards via a web portal.

@@ -1,7 +1,0 @@
-# 7.1 Conclusions
-
-This thesis presents a semantic extraction framework for transforming unstructured COTS datasheets into structured, constraint-aware representations. By leveraging the high-density content found in Overview sections, the proposed method bypasses document-wide retrieval and enables precise, fieldaligned extraction via a two-stage pipeline. This pipeline combines Gemini-based supervision for QA generation with fine-tuned LLaMA models for schema-compliant JSON synthesis, achieving both structural fidelity and interpretability.
-
-Empirical results demonstrate that the extracted representations capture key electrical and interface characteristics with high accuracy, while remaining compatible with symbolic reasoning frameworks such as Sysmaker. The designed schema supports the expression of value domains, conditional constraints, and configuration-specific attributes, facilitating downstream applications including design validation, feature composition, and constraint checking.
-
-Overall, this work contributes to the broader goal of automating design knowledge acquisition from technical documentation. It demonstrates the viability of using fixed-context language models for constraint-oriented modeling, and establishes a methodology that balances robustness, transparency, and deployment flexibility-providing a foundation for future extensions toward generalizable, machine-interpretable engineering specifications.

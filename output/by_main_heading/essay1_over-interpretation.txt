@@ -1,1 +1,0 @@
-Over-interpretation The model infers a feature or capability (e.g., OffsetCalibration) based on vague or indirect phrasing, without direct evidence.

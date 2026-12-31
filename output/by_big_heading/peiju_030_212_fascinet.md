@@ -1,5 +1,0 @@
-# 2.1.2 FASCINET
-
-Fayazi et al. [FCBEY + 22] present FASCINET, a neural network-based tool for automatically generating single-board computer (SBC) schematics from high-level user requirements. A core element of their system is the datasheet scrubber-a CNN-based extractor that performs category recognition, table extraction, and pin functionality identification from COTS component datasheets. The extracted data populates a component database, which supports optimization-based component selection and schematic generation.
-
-FASCINET highlights the feasibility of using neural networks to automate component-level information extraction from datasheets. However, its focus lies primarily in table-based extraction and schematic synthesis. In contrast, our approach targets constraint-aware abstraction of datasheet content, emphasizing symbolic representations that encode interface semantics, usage conditions, and parameter dependencies. These representations are designed to support downstream reasoning tasks such as feature modeling and design-space exploration.

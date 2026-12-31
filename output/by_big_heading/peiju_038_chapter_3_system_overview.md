@@ -1,3 +1,0 @@
-# Chapter 3 System Overview
-
-This chapter provides a high-level overview of the Sysmaker framework, which structures the technical approach of this work into a modular system architecture. It begins by motivating the need for a constraint-aware, explainable design methodology for COTS-based embedded systems, and introduces the rationale behind the core architectural principles. The subsequent sections describe the major components of the framework, their functional roles, and how they interact to support symbolic reasoning, design validation, and human-in-the-loop refinement. While implementation details are presented in later chapters, the focus here is on establishing the conceptual organization that underlies the system's design.

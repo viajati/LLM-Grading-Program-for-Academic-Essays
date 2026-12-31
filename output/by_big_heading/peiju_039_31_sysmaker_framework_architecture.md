@@ -1,3 +1,0 @@
-# 3.1 Sysmaker Framework Architecture
-
-This section introduces the architectural structure of the Sysmaker framework, which is designed to support the construction and validation of embedded systems composed of COTS components. The framework adopts a modular organization that reflects distinct stages of the design process, including semantic interpretation, constraint modeling, system-level reasoning, and user-guided refinement. The discussion emphasizes structural considerations, including the roles and interactions of system modules within the design pipeline.

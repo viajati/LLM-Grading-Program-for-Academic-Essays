@@ -1,3 +1,0 @@
-# 6.3 JSON-Schema Model Evaluation
-
-This section evaluates the second stage of our system: generating structured JSON outputs based on QA results. Whereas the QA model focuses on factual correctness and evidential traceability, the JSON-schema model is responsible for converting these answers into semantically faithful and schema-conformant representations. This evaluation assesses whether the generated outputs accurately reflect the intended field values and satisfy the structural constraints required for downstream integration in constraint-based modeling systems such as Sysmaker.

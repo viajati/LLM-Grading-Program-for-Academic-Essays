@@ -1,3 +1,0 @@
-# 5.2 LLaMA-Based Pipeline
-
-This section presents the implementation of a fully local, LLaMA-based pipeline for structured datasheet parsing. In contrast to the Gemini API workflow, our method employs two independently fine-tuned models-QA-LLaMA and JSON-LLaMA-to achieve interpretable, schema-conforming extraction. We begin with a system overview and training data construction process, followed by finetuning procedures for both models. Finally, we describe the two-stage inference pipeline and output validation logic that ensure type safety, fallback compliance, and structural correctness.

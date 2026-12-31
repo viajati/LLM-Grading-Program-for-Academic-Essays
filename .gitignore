@@ -1,23 +1,32 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# production
-/build
-
-# misc
+# Dependencies and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+build/
+dist/
+coverage/
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+# Credentials
+.env
+.env.*
+!.env.example
+# Runtime data and uploaded documents
+/essay/
+/manifest/
+/output/
+/outputdocling/
+/pdf/
+/summary/
+/backend/essay/
+/backend/manifest/
+/backend/output/
+/backend/summary/
+/backend/scoring_summary.json
+/overall_feedback.md
+/parsed_sample.xml
+/raw_grobid_output.xml
+/section_feedback.json
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*

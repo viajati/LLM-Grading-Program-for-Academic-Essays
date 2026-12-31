@@ -1,1 +1,0 @@
-# A ADC Prompt Specification 73 B List of Evaluated Components 76

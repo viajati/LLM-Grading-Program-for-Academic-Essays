@@ -1,1 +1,0 @@
-Although the framework performs well, some limitations exist. The device lacks capability for ECG-level diagnostics. Moreover, data transmission might be unstable in areas with interference. Future work should include cellular fallback or mesh networking options.
