@@ -1,22 +1,31 @@
-# LLM-Assisted Academic Essay Feedback
+# LLM Engineering Essay Grading Feedback System
+
+*A High-Precision, Multi-Stage Platform for Customizable Academic Writing Evaluation*
 
 A research prototype for academic writing assessment using Google Gemini, Python, FastAPI and React.
 
-Developed as an academic research project at National Tsing Hua University (NTHU). The project received first place in a research poster presentation; the poster will be added to the documentation.
+**Winner — 2025 NTHU Undergraduate Academic Poster Competition**
+
+National Tsing Hua University · Interdisciplinary Program of EECS
 
 ## Overview
 
 The system explores how large language models can assist with academic writing by applying writing guidelines, identifying grammar issues and presenting structured feedback for review. It combines experimental notebooks with a web application.
 
+## Research findings
+
+The original poster reports over 80% accuracy for grammar and style using section-aware feedback. Feedback follows a structured sequence: detected sentence, rule reference, explanation, and suggested correction. The poster does not specify the evaluation sample size or metric definition, so this result should be interpreted as a reported prototype finding.
+
+Key innovations include context-aware rules, adaptive scoring, feedback management, reduced token usage, and file URI reuse.
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Essay and writing guidelines] --> B[Document registration]
-    B --> C[Gemini analysis]
-    C --> D[Structured feedback]
-    D --> E[Scoring and review]
-    E --> F[Web interface and history]
+    A[Document ingestion and parsing] --> B[Grammar correction: Gemini 2.5 Flash]
+    B --> C[Paper structure analysis]
+    C --> D[Stylistic verification: IEEE and custom rules]
+    D --> E[Feedback and scoring]
 ```
 
 ## Features
@@ -74,4 +83,13 @@ This is a research prototype rather than a validated substitute for human gradin
 
 ## Contributors
 
-Collaborative academic research; full author credits and individual contributions will be documented from the original poster.
+**Authors:** Julianna, Via (Najma Previa Jati), Quaneisha, Winnie.
+
+**Advisor:** Prof. Pai-Hsiang Chou (周百祥).
+
+## Future work
+
+- Firebase integration for essay storage
+- Multimodal parsing of images, equations and tables
+- Runtime optimization through Docling improvements
+- Retrieval-augmented generation for efficient rule retrieval
